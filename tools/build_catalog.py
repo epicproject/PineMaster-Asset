@@ -1,0 +1,300 @@
+"""Makes catalog.json, the list the PineMaster app reads, from what is in assets/ and models/.
+
+    python tools/build_catalog.py           checks everything and writes catalog.json and thumbs/
+    python tools/build_catalog.py --check   checks only
+
+An asset is a file: assets/<kind>/<Category>/<Name>.<ext>. A template is a folder: assets/templates/<Category>/<Name>/.
+If anything is wrong nothing is written, so the app keeps the last good list.
+"""
+import datetime
+import hashlib
+import json
+import os
+import re
+import sys
+import unicodedata
+from pathlib import Path
+from urllib.parse import quote
+
+ROOT = Path(__file__).resolve().parent.parent
+MB = 1024 * 1024
+KINDS = {  # folder: (kind in the app, allowed endings, largest size in MB)
+    "stickers": ("sticker", {".png", ".webp"}, 5),
+    "images": ("image", {".jpg", ".jpeg", ".png", ".webp"}, 15),
+    "videos": ("video", {".mp4", ".webm"}, 60),
+    "music": ("music", {".m4a", ".mp3", ".ogg", ".wav"}, 25),
+    "sfx": ("sfx", {".m4a", ".mp3", ".ogg", ".wav"}, 5),
+    "fonts": ("font", {".ttf", ".otf"}, 20),
+    "filters": ("filter", {".json"}, 1),
+}
+TEMPLATE_FILES = ("template.json", "film.mp4", "music.m4a", "cover.jpg")
+FONT_GROUPS = {"sans", "serif", "display", "hand", "ne", "ar", "ko", "ja", "zh-s", "zh-t"}
+LOOK = re.compile(r"^\s*((saturate|grayscale|sepia|brightness|contrast|hue-rotate|invert)\(-?[\d.]+(deg|%)?\)\s*)+$")
+NAME = re.compile(r"^[^\\/:*?\"<>|#%\x00-\x1f]{1,60}$")
+problems, notes = [], []
+
+
+def rel(path):
+    return path.relative_to(ROOT).as_posix()
+
+
+def digest(path):
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        while block := f.read(1 << 20):
+            h.update(block)
+    return h.hexdigest()
+
+
+def address(path):
+    """Where the file is, with the start of its SHA-256: a changed file is a new address, and the app checks what it gets."""
+    return quote(rel(path)) + "?v=" + digest(path)[:16]
+
+
+def slug(text):
+    plain = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
+    clean = re.sub(r"[^a-z0-9]+", "-", plain).strip("-")
+    return clean if clean and plain.strip() == text.lower().strip() else (clean + "-" + hashlib.sha1(text.encode()).hexdigest()[:8]).strip("-")
+
+
+def good_name(path, text):
+    if not NAME.match(text) or ".." in text or text != text.strip():
+        problems.append(f"{rel(path)}: use a shorter, plain name")
+        return False
+    return True
+
+
+def details(path):
+    """What the file beside the asset says about it: {"credit", "license", "source", "tags", ...}."""
+    side = path.with_suffix(path.suffix + ".json")
+    if not side.exists():
+        return {}
+    try:
+        data = json.loads(side.read_text(encoding="utf-8"))
+        assert isinstance(data, dict)
+        return data
+    except (ValueError, AssertionError):
+        problems.append(f"{rel(side)}: is not a JSON object")
+        return {}
+
+
+def paid(path, data):
+    if data.get("pro") or data.get("premium"):
+        problems.append(f"{rel(path)}: PRO assets must not be put here, this repository is public and anyone could take them")
+
+
+def picture(path, target, sticker):
+    """Checks that a picture opens and makes its small copy."""
+    from PIL import Image
+
+    with Image.open(path) as im:
+        im.load()
+        if max(im.size) > 6000:
+            problems.append(f"{rel(path)}: is larger than 6000 pixels")
+        if sticker and im.mode not in ("RGBA", "LA", "PA") and "transparency" not in im.info:
+            notes.append(f"{rel(path)}: has no see-through background")
+        small = im.convert("RGBA" if sticker else "RGB")
+        small.thumbnail((240, 240) if sticker else (480, 480))
+        if sticker:  # the app shows stickers in squares: none of a wide one may be cut off
+            if getattr(im, "n_frames", 1) > 1:
+                notes.append(f"{rel(path)}: moves, but the app will show it still")
+            square = Image.new("RGBA", (240, 240))
+            square.paste(small, ((240 - small.width) // 2, (240 - small.height) // 2))
+            small = square
+        save(small, target)
+
+
+def save(small, target):
+    if "--check" in sys.argv:
+        return
+    target.parent.mkdir(parents=True, exist_ok=True)
+    small.save(target, quality=82, method=6)
+
+
+def sound_or_film(path, target=None):
+    """The length in seconds; for a film also its small picture."""
+    import av
+
+    with av.open(str(path)) as box:
+        if not (box.streams.video if target else box.streams.audio):
+            raise ValueError("has no picture" if target else "has no sound")
+        seconds = (box.duration or 0) / 1_000_000
+        if target:
+            for i, frame in enumerate(box.decode(video=0)):
+                if frame.time is None or frame.time >= seconds * 0.3 or i > 400:
+                    break
+            small = frame.to_image()
+            small.thumbnail((480, 480))
+            save(small, target)
+    if seconds <= 0:
+        raise ValueError("has no length")
+    return round(seconds, 2)
+
+
+def one(path, kind, endings, limit, category):
+    if path.suffix.lower() not in endings:
+        problems.append(f"{rel(path)}: a {kind} must be {', '.join(sorted(endings))}")
+        return None
+    if path.stat().st_size > limit * MB:
+        problems.append(f"{rel(path)}: is larger than {limit} MB")
+        return None
+    if not good_name(path, path.stem):
+        return None
+    ident = f"hub-{kind}-{slug(category)}-{slug(path.stem)}"
+    entry = {"id": ident, "kind": kind, "category": category, "name": path.stem}
+    thumb = ROOT / "thumbs" / f"{ident}.webp"
+    meta = {}
+    try:
+        if kind == "filter":
+            data = json.loads(path.read_text(encoding="utf-8"))
+            paid(path, data)
+            look = str(data.get("look", ""))
+            if not LOOK.match(look):
+                raise ValueError('needs a "look" such as "saturate(1.2) contrast(1.05)"')
+            meta["look"] = look.strip()
+            entry["size"] = 0
+        else:
+            data = details(path)
+            paid(path, data)
+            if kind in ("sticker", "image"):
+                picture(path, thumb, kind == "sticker")
+            elif kind == "video":
+                meta["duration"] = sound_or_film(path, thumb)
+            elif kind in ("music", "sfx"):
+                meta["duration"] = sound_or_film(path)
+            elif kind == "font":
+                if path.read_bytes()[:4] not in (b"\x00\x01\x00\x00", b"OTTO", b"true"):
+                    raise ValueError("is not a font the phone can read")
+                if not data.get("license"):
+                    raise ValueError(f'needs {path.name}.json beside it with its "license"')
+                group = data.get("group", "display")
+                if group not in FONT_GROUPS:
+                    raise ValueError(f"group must be one of {', '.join(sorted(FONT_GROUPS))}")
+                meta.update(font=path.stem, sample=path.stem, group=group)
+            entry["url"] = address(path)
+            entry["size"] = path.stat().st_size
+            if kind in ("sticker", "image", "video") and "--check" not in sys.argv:
+                entry["cover"] = address(thumb)
+    except Exception as e:  # a broken file of any sort
+        problems.append(f"{rel(path)}: {e}")
+        return None
+    for key, name in (("credit", "artist"), ("license", "license"), ("source", "source"), ("tags", "tags"), ("featured", "featured")):
+        if data.get(key):
+            meta[name] = data[key]
+    entry["meta"] = meta
+    return entry
+
+
+def template(folder, category):
+    missing = [n for n in TEMPLATE_FILES if not (folder / n).is_file()]
+    if missing:
+        problems.append(f"{rel(folder)}: {', '.join(missing)} missing")
+        return None
+    if not good_name(folder, folder.name):
+        return None
+    try:
+        data = json.loads((folder / "template.json").read_text(encoding="utf-8"))
+        paid(folder, data)
+        photos, seconds = int(data["photos"]), int(data["seconds"])
+        if not 1 <= photos <= 50 or seconds < 1:
+            raise ValueError("photos and seconds must be sensible numbers")
+        slots = [c["media"] for c in data["file"]["main"]]
+        if not slots or any(not re.fullmatch(r"slot:\d+", str(s)) or int(s[5:]) >= photos for s in slots):
+            raise ValueError("every main clip must be slot:0 to slot:%d" % (photos - 1))
+        for layer in data["file"]["layers"]:
+            media = str(layer.get("media") or "")
+            if media and media != "music" and not (re.fullmatch(r"photo:\d+", media) and int(media[6:]) < photos):
+                raise ValueError(f"a layer has the unknown media {media!r}")
+        sound_or_film(folder / "music.m4a")
+        meta = {
+            "about": str(data["about"]), "photos": photos, "videos": bool(data["videos"]), "duration": seconds,
+            "film": address(folder / "film.mp4"), "music": address(folder / "music.m4a"),
+        }
+        return {
+            "id": f"hub-template-{slug(category)}-{slug(folder.name)}", "kind": "template", "category": category, "name": folder.name,
+            "url": address(folder / "template.json"), "cover": address(folder / "cover.jpg"),
+            "size": sum((folder / n).stat().st_size for n in TEMPLATE_FILES), "meta": meta,
+        }
+    except Exception as e:
+        problems.append(f"{rel(folder)}: {e!r}")
+        return None
+
+
+def folders(path):
+    for p in sorted(path.iterdir()) if path.is_dir() else []:
+        if p.name.startswith(".") or p.name == "README.md":
+            continue
+        if p.is_dir():
+            yield p
+        else:
+            problems.append(f"{rel(p)}: must be inside a category folder")
+
+
+def main():
+    found = []
+    base = ROOT / "assets"
+    for p in folders(base):
+        if p.name not in KINDS and p.name != "templates":
+            problems.append(f"{rel(p)}: unknown kind; use {', '.join([*KINDS, 'templates'])}")
+    for name, (kind, endings, limit) in KINDS.items():
+        for category in folders(base / name):
+            if not good_name(category, category.name):
+                continue
+            files = [f for f in sorted(category.iterdir()) if not f.name.startswith(".")]
+            for f in files:
+                if f.is_dir():
+                    problems.append(f"{rel(f)}: a category has no folders inside it")
+                elif f.suffix == ".json" and kind != "filter":
+                    if f.with_suffix("") not in files:
+                        problems.append(f"{rel(f)}: the asset it describes is not there")
+                elif entry := one(f, kind, endings, limit, category.name):
+                    found.append(entry)
+    for category in folders(base / "templates"):
+        for f in folders(category):
+            if entry := template(f, category.name):
+                found.append(entry)
+    seen = {}
+    for e in found:
+        if e["id"] in seen:
+            problems.append(f"{e['category']}/{e['name']}: there are two of these")
+        seen[e["id"]] = e
+    models = {}
+    for f in sorted((ROOT / "models").glob("*.onnx")):
+        if f.stat().st_size > 95 * MB:
+            problems.append(f"{rel(f)}: GitHub takes no file above 100 MB in a repository; use Releases")
+        models[f.stem] = {"url": rel(f), "size": f.stat().st_size, "sha256": digest(f)}
+
+    for n in notes:
+        print("note:", n)
+    if problems:
+        print(f"\n{len(problems)} to put right, catalog.json is left as it was:")
+        for p in problems:
+            print(" -", p)
+        if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
+            Path(summary).write_text("### To put right\n\n" + "\n".join(f"- {p}" for p in problems) + "\n", encoding="utf-8")
+        return 1
+    target = ROOT / "catalog.json"
+    old = {}
+    if target.exists():
+        old = {a["id"]: a.get("added") for a in json.loads(target.read_text(encoding="utf-8"))["assets"]}
+    today = datetime.date.today().isoformat()
+    for e in found:
+        e["added"] = old.get(e["id"]) or today
+    found.sort(key=lambda e: (e["kind"], e["category"], e["name"]))
+    found.sort(key=lambda e: e["added"], reverse=True)
+    counts = {}
+    for e in found:
+        counts[e["kind"]] = counts.get(e["kind"], 0) + 1
+    print(f"{len(found)} assets:", ", ".join(f"{n} {k}" for k, n in sorted(counts.items())))
+    if "--check" not in sys.argv:
+        text = json.dumps({"version": 1, "assets": found, "models": models}, ensure_ascii=False, indent=1) + "\n"
+        target.write_text(text, encoding="utf-8", newline="\n")
+        keep = {f"{e['id']}.webp" for e in found if e["kind"] in ("sticker", "image", "video")}
+        for t in (ROOT / "thumbs").glob("*.webp"):
+            if t.name not in keep:
+                t.unlink()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,669 @@
+{
+ "version": 1,
+ "assets": [
+  {
+   "id": "hub-filter-mood-candy",
+   "kind": "filter",
+   "category": "Mood",
+   "name": "Candy",
+   "size": 0,
+   "meta": {
+    "look": "saturate(1.7) brightness(1.06) contrast(.95)"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-filter-mood-ink",
+   "kind": "filter",
+   "category": "Mood",
+   "name": "Ink",
+   "size": 0,
+   "meta": {
+    "look": "grayscale(1) contrast(1.3)"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-filter-mood-late-night",
+   "kind": "filter",
+   "category": "Mood",
+   "name": "Late Night",
+   "size": 0,
+   "meta": {
+    "look": "saturate(.8) contrast(1.18) brightness(.88) hue-rotate(10deg)"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-filter-mood-old-letter",
+   "kind": "filter",
+   "category": "Mood",
+   "name": "Old Letter",
+   "size": 0,
+   "meta": {
+    "look": "sepia(.45) contrast(.94) brightness(1.03)"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-filter-mood-soft-milk",
+   "kind": "filter",
+   "category": "Mood",
+   "name": "Soft Milk",
+   "size": 0,
+   "meta": {
+    "look": "brightness(1.1) contrast(.86) saturate(.85)"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-filter-travel-golden-trip",
+   "kind": "filter",
+   "category": "Travel",
+   "name": "Golden Trip",
+   "size": 0,
+   "meta": {
+    "look": "sepia(.22) saturate(1.35) brightness(1.04)"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-filter-travel-island-blue",
+   "kind": "filter",
+   "category": "Travel",
+   "name": "Island Blue",
+   "size": 0,
+   "meta": {
+    "look": "saturate(1.25) contrast(1.06) hue-rotate(-6deg)"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-filter-travel-mountain-air",
+   "kind": "filter",
+   "category": "Travel",
+   "name": "Mountain Air",
+   "size": 0,
+   "meta": {
+    "look": "saturate(1.1) contrast(1.12) brightness(1.02) hue-rotate(4deg)"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-image-backgrounds-deep-space",
+   "kind": "image",
+   "category": "Backgrounds",
+   "name": "Deep Space",
+   "url": "assets/images/Backgrounds/Deep%20Space.jpg?v=bac03773e4e18e05",
+   "size": 33766,
+   "cover": "thumbs/hub-image-backgrounds-deep-space.webp?v=e6e73d0364baf38d",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-image-backgrounds-dots",
+   "kind": "image",
+   "category": "Backgrounds",
+   "name": "Dots",
+   "url": "assets/images/Backgrounds/Dots.jpg?v=32bd8dcbfa77f1e7",
+   "size": 213298,
+   "cover": "thumbs/hub-image-backgrounds-dots.webp?v=fa0c736ce5249a42",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-image-backgrounds-mint-glow",
+   "kind": "image",
+   "category": "Backgrounds",
+   "name": "Mint Glow",
+   "url": "assets/images/Backgrounds/Mint%20Glow.jpg?v=dd83edff8f8a610d",
+   "size": 39897,
+   "cover": "thumbs/hub-image-backgrounds-mint-glow.webp?v=e6065d69e07ce92e",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-image-backgrounds-paper",
+   "kind": "image",
+   "category": "Backgrounds",
+   "name": "Paper",
+   "url": "assets/images/Backgrounds/Paper.jpg?v=3d137c22ad82a25b",
+   "size": 55842,
+   "cover": "thumbs/hub-image-backgrounds-paper.webp?v=8970f45266cf4a27",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-image-backgrounds-peach-sky",
+   "kind": "image",
+   "category": "Backgrounds",
+   "name": "Peach Sky",
+   "url": "assets/images/Backgrounds/Peach%20Sky.jpg?v=cb3d2db491c55874",
+   "size": 25813,
+   "cover": "thumbs/hub-image-backgrounds-peach-sky.webp?v=b1f723f79f12e9e1",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-image-backgrounds-studio-grey",
+   "kind": "image",
+   "category": "Backgrounds",
+   "name": "Studio Grey",
+   "url": "assets/images/Backgrounds/Studio%20Grey.jpg?v=21f29eca72b8190f",
+   "size": 43414,
+   "cover": "thumbs/hub-image-backgrounds-studio-grey.webp?v=baa263bfef788e2a",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-image-places-balloons",
+   "kind": "image",
+   "category": "Places",
+   "name": "Balloons",
+   "url": "assets/images/Places/Balloons.jpg?v=8a3a5ee5405d9e12",
+   "size": 71070,
+   "cover": "thumbs/hub-image-places-balloons.webp?v=7d732afe049bf479",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-image-places-city-night",
+   "kind": "image",
+   "category": "Places",
+   "name": "City Night",
+   "url": "assets/images/Places/City%20Night.jpg?v=deacdb3e222bc95e",
+   "size": 111166,
+   "cover": "thumbs/hub-image-places-city-night.webp?v=d9360a69537f36dd",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-image-places-desert-walk",
+   "kind": "image",
+   "category": "Places",
+   "name": "Desert Walk",
+   "url": "assets/images/Places/Desert%20Walk.jpg?v=6b597c1dc9536639",
+   "size": 49555,
+   "cover": "thumbs/hub-image-places-desert-walk.webp?v=c73032d3c88e222c",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-image-places-mountain-sunrise",
+   "kind": "image",
+   "category": "Places",
+   "name": "Mountain Sunrise",
+   "url": "assets/images/Places/Mountain%20Sunrise.jpg?v=8eb139cff14b86cc",
+   "size": 60928,
+   "cover": "thumbs/hub-image-places-mountain-sunrise.webp?v=de9dba0c41056ebd",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-image-places-northern-lights",
+   "kind": "image",
+   "category": "Places",
+   "name": "Northern Lights",
+   "url": "assets/images/Places/Northern%20Lights.jpg?v=b6f32e578e622e69",
+   "size": 79572,
+   "cover": "thumbs/hub-image-places-northern-lights.webp?v=77b9c0af5f2c438b",
+   "meta": {
+    "artist": "PineMaster",
+    "license": "Free to use in videos made with PineMaster",
+    "featured": true
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-image-places-pine-forest",
+   "kind": "image",
+   "category": "Places",
+   "name": "Pine Forest",
+   "url": "assets/images/Places/Pine%20Forest.jpg?v=930fc774883a5ec8",
+   "size": 59545,
+   "cover": "thumbs/hub-image-places-pine-forest.webp?v=a72a0ddd7ceaf2ea",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-image-places-quiet-beach",
+   "kind": "image",
+   "category": "Places",
+   "name": "Quiet Beach",
+   "url": "assets/images/Places/Quiet%20Beach.jpg?v=80b57e74582f917e",
+   "size": 70818,
+   "cover": "thumbs/hub-image-places-quiet-beach.webp?v=562af14f4f01ca38",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-image-places-sunset-sea",
+   "kind": "image",
+   "category": "Places",
+   "name": "Sunset Sea",
+   "url": "assets/images/Places/Sunset%20Sea.jpg?v=0438a3af033a2b85",
+   "size": 57737,
+   "cover": "thumbs/hub-image-places-sunset-sea.webp?v=8cb0bd2bb5f15391",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-music-cinematic-slow-dawn",
+   "kind": "music",
+   "category": "Cinematic",
+   "name": "Slow Dawn",
+   "url": "assets/music/Cinematic/Slow%20Dawn.m4a?v=37e2e3ab820fa074",
+   "size": 527736,
+   "meta": {
+    "duration": 32.02
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-music-dance-night-drive",
+   "kind": "music",
+   "category": "Dance",
+   "name": "Night Drive",
+   "url": "assets/music/Dance/Night%20Drive.m4a?v=db2c1eaa6cc7271f",
+   "size": 410134,
+   "meta": {
+    "duration": 24.02,
+    "artist": "PineMaster",
+    "license": "Free to use in videos made with PineMaster",
+    "featured": true
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-music-vlog-morning-coffee",
+   "kind": "music",
+   "category": "Vlog",
+   "name": "Morning Coffee",
+   "url": "assets/music/Vlog/Morning%20Coffee.m4a?v=44abe1ce50c15a71",
+   "size": 474669,
+   "meta": {
+    "duration": 28.02
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-music-vlog-sunny-steps",
+   "kind": "music",
+   "category": "Vlog",
+   "name": "Sunny Steps",
+   "url": "assets/music/Vlog/Sunny%20Steps.m4a?v=af8b07dc509ce642",
+   "size": 407930,
+   "meta": {
+    "duration": 24.02
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sfx-bell-ding",
+   "kind": "sfx",
+   "category": "Bell",
+   "name": "Ding",
+   "url": "assets/sfx/Bell/Ding.m4a?v=a6cccdb7c517875e",
+   "size": 20117,
+   "meta": {
+    "duration": 1.62
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sfx-bell-success",
+   "kind": "sfx",
+   "category": "Bell",
+   "name": "Success",
+   "url": "assets/sfx/Bell/Success.m4a?v=e311fa6f1ab16136",
+   "size": 20254,
+   "meta": {
+    "duration": 1.42
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sfx-hit-deep-boom",
+   "kind": "sfx",
+   "category": "Hit",
+   "name": "Deep Boom",
+   "url": "assets/sfx/Hit/Deep%20Boom.m4a?v=7eaeb1d0fcfa4e9d",
+   "size": 22467,
+   "meta": {
+    "duration": 1.42
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sfx-hit-riser",
+   "kind": "sfx",
+   "category": "Hit",
+   "name": "Riser",
+   "url": "assets/sfx/Hit/Riser.m4a?v=9a6752fe314694a8",
+   "size": 33422,
+   "meta": {
+    "duration": 2.02
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sfx-pop-bubble-pop",
+   "kind": "sfx",
+   "category": "Pop",
+   "name": "Bubble Pop",
+   "url": "assets/sfx/Pop/Bubble%20Pop.m4a?v=e38441b00ddfbece",
+   "size": 3637,
+   "meta": {
+    "duration": 0.18
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sfx-pop-double-pop",
+   "kind": "sfx",
+   "category": "Pop",
+   "name": "Double Pop",
+   "url": "assets/sfx/Pop/Double%20Pop.m4a?v=cfdcaf7443248970",
+   "size": 5568,
+   "meta": {
+    "duration": 0.3
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sfx-whoosh-fast-whoosh",
+   "kind": "sfx",
+   "category": "Whoosh",
+   "name": "Fast Whoosh",
+   "url": "assets/sfx/Whoosh/Fast%20Whoosh.m4a?v=7be751e09a6a5615",
+   "size": 6739,
+   "meta": {
+    "duration": 0.37
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sfx-whoosh-soft-whoosh",
+   "kind": "sfx",
+   "category": "Whoosh",
+   "name": "Soft Whoosh",
+   "url": "assets/sfx/Whoosh/Soft%20Whoosh.m4a?v=867f54c4af66b3d6",
+   "size": 12261,
+   "meta": {
+    "duration": 0.72
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-arrows-and-marks-circle-it",
+   "kind": "sticker",
+   "category": "Arrows and Marks",
+   "name": "Circle It",
+   "url": "assets/stickers/Arrows%20and%20Marks/Circle%20It.png?v=c7e3c4b3d3f8b4af",
+   "size": 23169,
+   "cover": "thumbs/hub-sticker-arrows-and-marks-circle-it.webp?v=e0d6123c51579944",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-arrows-and-marks-curved-arrow",
+   "kind": "sticker",
+   "category": "Arrows and Marks",
+   "name": "Curved Arrow",
+   "url": "assets/stickers/Arrows%20and%20Marks/Curved%20Arrow.png?v=b045afd2ac8ec398",
+   "size": 15431,
+   "cover": "thumbs/hub-sticker-arrows-and-marks-curved-arrow.webp?v=793e8ab087dca119",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-arrows-and-marks-look-down",
+   "kind": "sticker",
+   "category": "Arrows and Marks",
+   "name": "Look Down",
+   "url": "assets/stickers/Arrows%20and%20Marks/Look%20Down.png?v=a8c947ac457ead5d",
+   "size": 10293,
+   "cover": "thumbs/hub-sticker-arrows-and-marks-look-down.webp?v=53aadb357f243be3",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-arrows-and-marks-love",
+   "kind": "sticker",
+   "category": "Arrows and Marks",
+   "name": "Love",
+   "url": "assets/stickers/Arrows%20and%20Marks/Love.png?v=2cc43ba0acf7e55e",
+   "size": 14768,
+   "cover": "thumbs/hub-sticker-arrows-and-marks-love.webp?v=1af09fcbc72c7554",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-arrows-and-marks-no",
+   "kind": "sticker",
+   "category": "Arrows and Marks",
+   "name": "No",
+   "url": "assets/stickers/Arrows%20and%20Marks/No.png?v=9a6cacc3719e6e2a",
+   "size": 10702,
+   "cover": "thumbs/hub-sticker-arrows-and-marks-no.webp?v=082babc2fe318af1",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-arrows-and-marks-sparkle",
+   "kind": "sticker",
+   "category": "Arrows and Marks",
+   "name": "Sparkle",
+   "url": "assets/stickers/Arrows%20and%20Marks/Sparkle.png?v=380a8f13043a5152",
+   "size": 22408,
+   "cover": "thumbs/hub-sticker-arrows-and-marks-sparkle.webp?v=f8382fae089b6ad2",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-arrows-and-marks-underline",
+   "kind": "sticker",
+   "category": "Arrows and Marks",
+   "name": "Underline",
+   "url": "assets/stickers/Arrows%20and%20Marks/Underline.png?v=f6035dbd4acab902",
+   "size": 12037,
+   "cover": "thumbs/hub-sticker-arrows-and-marks-underline.webp?v=d30f22026f5aa583",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-arrows-and-marks-yes",
+   "kind": "sticker",
+   "category": "Arrows and Marks",
+   "name": "Yes",
+   "url": "assets/stickers/Arrows%20and%20Marks/Yes.png?v=b20c759a8ddef4d2",
+   "size": 11038,
+   "cover": "thumbs/hub-sticker-arrows-and-marks-yes.webp?v=d5e97333f95abbd0",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-cute-friends-happy-cloud",
+   "kind": "sticker",
+   "category": "Cute Friends",
+   "name": "Happy Cloud",
+   "url": "assets/stickers/Cute%20Friends/Happy%20Cloud.png?v=f57161cad38173b6",
+   "size": 13446,
+   "cover": "thumbs/hub-sticker-cute-friends-happy-cloud.webp?v=9dd169a1deedf52e",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-cute-friends-hot-tea",
+   "kind": "sticker",
+   "category": "Cute Friends",
+   "name": "Hot Tea",
+   "url": "assets/stickers/Cute%20Friends/Hot%20Tea.png?v=41418e9304d1d55c",
+   "size": 14983,
+   "cover": "thumbs/hub-sticker-cute-friends-hot-tea.webp?v=d63751d2f5843f16",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-cute-friends-little-pine",
+   "kind": "sticker",
+   "category": "Cute Friends",
+   "name": "Little Pine",
+   "url": "assets/stickers/Cute%20Friends/Little%20Pine.png?v=a7c8d99ea5147f57",
+   "size": 14813,
+   "cover": "thumbs/hub-sticker-cute-friends-little-pine.webp?v=e9f6b096b517543e",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-cute-friends-momo",
+   "kind": "sticker",
+   "category": "Cute Friends",
+   "name": "Momo",
+   "url": "assets/stickers/Cute%20Friends/Momo.png?v=5f27f949fccd22b0",
+   "size": 18487,
+   "cover": "thumbs/hub-sticker-cute-friends-momo.webp?v=53ce12e28aa7c344",
+   "meta": {
+    "artist": "PineMaster",
+    "license": "Free to use in videos made with PineMaster",
+    "featured": true
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-cute-friends-star-buddy",
+   "kind": "sticker",
+   "category": "Cute Friends",
+   "name": "Star Buddy",
+   "url": "assets/stickers/Cute%20Friends/Star%20Buddy.png?v=2cd2499b3c67b069",
+   "size": 18331,
+   "cover": "thumbs/hub-sticker-cute-friends-star-buddy.webp?v=a85cd577213300f9",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-cute-friends-sunny",
+   "kind": "sticker",
+   "category": "Cute Friends",
+   "name": "Sunny",
+   "url": "assets/stickers/Cute%20Friends/Sunny.png?v=69c12eac8b9aec62",
+   "size": 20984,
+   "cover": "thumbs/hub-sticker-cute-friends-sunny.webp?v=80ac961bfc0e143a",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-vlog-words-day-one",
+   "kind": "sticker",
+   "category": "Vlog Words",
+   "name": "Day One",
+   "url": "assets/stickers/Vlog%20Words/Day%20One.png?v=5ad53bc5e93ce955",
+   "size": 25701,
+   "cover": "thumbs/hub-sticker-vlog-words-day-one.webp?v=6a0f60f7c1c61bde",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-vlog-words-hello",
+   "kind": "sticker",
+   "category": "Vlog Words",
+   "name": "Hello",
+   "url": "assets/stickers/Vlog%20Words/Hello.png?v=ac2ecdec53f68d10",
+   "size": 40535,
+   "cover": "thumbs/hub-sticker-vlog-words-hello.webp?v=ee449e2368423dc0",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-vlog-words-new-video",
+   "kind": "sticker",
+   "category": "Vlog Words",
+   "name": "New Video",
+   "url": "assets/stickers/Vlog%20Words/New%20Video.png?v=76f0a0e189984834",
+   "size": 38642,
+   "cover": "thumbs/hub-sticker-vlog-words-new-video.webp?v=2145d84f1d6214d4",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-vlog-words-thank-you",
+   "kind": "sticker",
+   "category": "Vlog Words",
+   "name": "Thank You",
+   "url": "assets/stickers/Vlog%20Words/Thank%20You.png?v=04b56755b14a4aa7",
+   "size": 49715,
+   "cover": "thumbs/hub-sticker-vlog-words-thank-you.webp?v=1e35c344f0f4135a",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-vlog-words-the-end",
+   "kind": "sticker",
+   "category": "Vlog Words",
+   "name": "The End",
+   "url": "assets/stickers/Vlog%20Words/The%20End.png?v=6e62895767d9272c",
+   "size": 36586,
+   "cover": "thumbs/hub-sticker-vlog-words-the-end.webp?v=d6701532cc58f941",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-vlog-words-travel-day",
+   "kind": "sticker",
+   "category": "Vlog Words",
+   "name": "Travel Day",
+   "url": "assets/stickers/Vlog%20Words/Travel%20Day.png?v=bf3a6f7c66d72f13",
+   "size": 38122,
+   "cover": "thumbs/hub-sticker-vlog-words-travel-day.webp?v=50457c5620fd18c4",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-vlog-words-wow",
+   "kind": "sticker",
+   "category": "Vlog Words",
+   "name": "Wow",
+   "url": "assets/stickers/Vlog%20Words/Wow.png?v=9e0500bd1829600a",
+   "size": 30295,
+   "cover": "thumbs/hub-sticker-vlog-words-wow.webp?v=7519e9d26d7eee11",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-vlog-words-yummy",
+   "kind": "sticker",
+   "category": "Vlog Words",
+   "name": "Yummy",
+   "url": "assets/stickers/Vlog%20Words/Yummy.png?v=2acf2807d7a98839",
+   "size": 38529,
+   "cover": "thumbs/hub-sticker-vlog-words-yummy.webp?v=a4bd1101acf7febb",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-template-city-city-lights",
+   "kind": "template",
+   "category": "City",
+   "name": "City Lights",
+   "url": "assets/templates/City/City%20Lights/template.json?v=e2107e609d76d897",
+   "cover": "assets/templates/City/City%20Lights/cover.jpg?v=b064d7dc0d39e6b9",
+   "size": 820459,
+   "meta": {
+    "about": "Late night city reel, on the beat",
+    "photos": 5,
+    "videos": true,
+    "duration": 10,
+    "film": "assets/templates/City/City%20Lights/film.mp4?v=7235d09794d3ed57",
+    "music": "assets/templates/City/City%20Lights/music.m4a?v=1cf8defefef65d66"
+   },
+   "added": "2026-12-30"
+  }
+ ],
+ "models": {
+  "silueta": {
+   "url": "models/silueta.onnx",
+   "size": 44173029,
+   "sha256": "75da6c8d2f8096ec743d071951be73b4a8bc7b3e51d9a6625d63644f90ffeedb"
+  }
+ }
+}
