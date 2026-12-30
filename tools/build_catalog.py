@@ -21,6 +21,7 @@ MB = 1024 * 1024
 KINDS = {  # folder: (kind in the app, allowed endings, largest size in MB)
     "stickers": ("sticker", {".png", ".webp"}, 5),
     "png": ("png", {".png", ".webp"}, 8),
+    "object": ("object", {".png", ".webp"}, 8),
     "images": ("image", {".jpg", ".jpeg", ".png", ".webp"}, 15),
     "videos": ("video", {".mp4", ".webm"}, 60),
     "music": ("music", {".m4a", ".mp3", ".ogg", ".wav"}, 25),
@@ -44,6 +45,7 @@ STYLE = {  # what a text effect may set, and what it must be
     **dict.fromkeys(("outlineWeight", "shadowAngle", "shadowDistance", "shadowSize", "shadowSpread", "glowSize", "glowSpread", "extrude", "outline2", "letterSpacing"), "number"),
     "gradient": "colours", "font": "font",
 }
+MOTIONS = ("Wind", "Wheels", "Roll", "Float", "Swim", "Flag", "Swing", "Alive")  # the order of the app's own list
 COLOUR = re.compile(r"^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$")
 TEMPLATE_FILES = ("template.json", "film.mp4", "music.m4a", "cover.jpg")
 FONT_GROUPS = {"sans", "serif", "display", "hand", "ne", "ar", "ko", "ja", "zh-s", "zh-t"}
@@ -105,7 +107,7 @@ def picture(path, target, kind):
     """Checks that a picture opens and makes its small copy."""
     from PIL import Image
 
-    sticker, cut = kind == "sticker", kind == "png"
+    sticker, cut = kind == "sticker", kind in ("png", "object")
     with Image.open(path) as im:
         im.load()
         if cut and im.convert("RGBA").getchannel("A").getextrema()[0] > 0:
@@ -206,6 +208,33 @@ def outline(data):
     return {"faces": out, **({"corners": True} if data.get("corners") is True else {})}
 
 
+def motion(data):
+    """How a living object moves: one of MOTIONS, its sliders from 0 to 100, and its points as fractions of the picture."""
+    if not isinstance(data, dict) or data.get("kind") not in MOTIONS:
+        raise ValueError(f'needs a "motion" with a "kind": {", ".join(MOTIONS)}')
+    out = {"kind": data["kind"]}
+    for key, value in data.items():
+        if key in ("power", "pace", "detail", "seed"):
+            if not isinstance(value, (int, float)) or isinstance(value, bool) or not 0 <= value <= (9999 if key == "seed" else 100):
+                raise ValueError(f"{key} must be from 0 to 100")
+            out[key] = value
+        elif key == "left":
+            if not isinstance(value, bool):
+                raise ValueError("left must be true or false")
+            out[key] = value
+        elif key in ("wheels", "limbs", "root"):
+            each = {"wheels": 3, "limbs": 4, "root": 2}[key]
+            groups = [[float(n) for n in g.split(",")] for g in str(value).split(";")]
+            if len(groups) > (1 if key == "root" else 8) or any(len(g) != each or not all(0 <= n <= 1 for n in g) for g in groups):
+                raise ValueError(f"{key} must be groups of {each} numbers from 0 to 1, such as {';'.join([','.join(['0.5'] * each)])}")
+            out[key] = value
+        elif key != "kind":
+            raise ValueError(f"motion has no {key}")
+    if out["kind"] == "Wheels" and "wheels" not in out:
+        raise ValueError('needs its "wheels": "x,y,radius;…"')
+    return out
+
+
 def table(path):
     """A .cube colour table must have as many colours as it says."""
     size, rows = 0, 0
@@ -254,8 +283,10 @@ def one(path, kind, endings, limit, category):
         else:
             data = details(path)
             paid(path, data)
-            if kind in ("sticker", "image", "png"):
+            if kind in ("sticker", "image", "png", "object"):
                 picture(path, thumb, kind)
+                if kind == "object":
+                    meta["motion"] = motion(data.get("motion"))
             elif kind == "video":
                 meta["duration"] = sound_or_film(path, thumb)
             elif kind in ("music", "sfx"):
@@ -277,7 +308,7 @@ def one(path, kind, endings, limit, category):
                     raise ValueError("is not a locked Seed file")
             entry["url"] = address(path)
             entry["size"] = path.stat().st_size
-            if kind in ("sticker", "image", "video", "png") and "--check" not in sys.argv:
+            if kind in ("sticker", "image", "video", "png", "object") and "--check" not in sys.argv:
                 entry["cover"] = address(thumb)
         if kind == "video" and data.get("blend"):
             if data["blend"] not in ("Screen", "Multiply", "Overlay", "Darken", "Lighten"):
@@ -409,7 +440,7 @@ def main():
     if "--check" not in sys.argv:
         text = json.dumps({"version": 1, "assets": found, "models": models}, ensure_ascii=False, indent=1) + "\n"
         target.write_text(text, encoding="utf-8", newline="\n")
-        keep = {f"{e['id']}.webp" for e in found if e["kind"] in ("sticker", "image", "video", "png")}
+        keep = {f"{e['id']}.webp" for e in found if e["kind"] in ("sticker", "image", "video", "png", "object")}
         for t in (ROOT / "thumbs").glob("*.webp"):
             if t.name not in keep:
                 t.unlink()

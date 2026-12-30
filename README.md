@@ -18,6 +18,7 @@ The file's name is the name people see, the folder's name is its category.
 |---|---|---|---|
 | `assets/stickers/<Category>/` | `.png` `.webp`, see-through background, square, 512 px | 5 MB | Stickers: each category is a pack |
 | `assets/png/<Category>/` | `.png` `.webp`, one person or thing cut out, see-through background, trimmed, about 1000 px | 8 MB | PNG: each category is a button |
+| `assets/object/<Category>/` | the same, and beside it `<file>.json` that says how it moves | 8 MB | Object, under Ready: they move by themselves |
 | `assets/images/<Category>/` | `.jpg` `.png` `.webp` | 15 MB | Stock pictures |
 | `assets/videos/<Category>/` | `.mp4` `.webm` | 60 MB | Stock videos |
 | `assets/music/<Category>/` | `.m4a` `.mp3` `.ogg` `.wav` | 25 MB | Music |
@@ -46,6 +47,18 @@ A file beside it with `.json` added to its name, such as `Momo.png.json`. All of
 `featured` puts it in the Store's banner. `group` is for fonts: `sans`, `serif`, `display`, `hand`, `ne`, `ar`, `ko`, `ja`, `zh-s` or `zh-t`.
 
 A video made on black (snow, confetti) gets `{"blend": "Screen"}`: added as a layer, only its light is seen.
+
+### Objects that move
+
+An object is one still picture; the app's engine moves it. `Driving car.webp` has `Driving car.webp.json` beside it:
+
+```json
+{"license": "CC0", "motion": {"kind": "Wheels", "power": 65, "pace": 50, "detail": 40, "wheels": "0.21,0.77,0.10;0.79,0.77,0.10"}}
+```
+
+`kind` is `Wind`, `Wheels`, `Roll`, `Float`, `Swim`, `Flag`, `Swing` or `Alive`. `power` (how strong), `pace` (how fast, 50 is as in life) and `detail` go from
+0 to 100; `"left": true` turns it round. Points are fractions of the picture, x of its width and y of its height: `wheels` are `x,y,radius` (the radius of the
+width), `limbs` are an arm, leg or tail from its joint to its far end, `x,y,x,y`, and `root` is where it stands, `x,y`. Several are parted by `;`.
 
 ### Effects, transitions, text effects, shapes and LUTs
 
@@ -84,7 +97,7 @@ python tools/build_catalog.py --check
 
 ## Licences
 
-The stickers, PNG cut-outs, pictures, videos, tunes, sounds, effects, transitions, text effects, shapes, LUTs, filters and templates here now were made for PineMaster. The words on stickers and in
+The stickers, PNG cut-outs, living objects, pictures, videos, tunes, sounds, effects, transitions, text effects, shapes, LUTs, filters and templates here now were made for PineMaster. The words on stickers and in
 pictures are drawn with free fonts: Anton, Pacifico, Bangers, Fredoka, Laila, Baloo 2 and the others the app has (SIL Open Font License, or Apache License 2.0).
 
 `models/silueta.onnx` (Remove Background, 44 MB, SHA-256 `75da6c8d2f8096ec743d071951be73b4a8bc7b3e51d9a6625d63644f90ffeedb`)
