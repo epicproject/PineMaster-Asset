@@ -31,9 +31,10 @@ KINDS = {  # folder: (kind in the app, allowed endings, largest size in MB)
     "transitions": ("transition", {".json"}, 1),
     "textstyles": ("textstyle", {".json"}, 1),
     "luts": ("lut", {".cube"}, 4),
+    "shapes": ("shape", {".json"}, 1),
 }
-COVERED = {"effect", "transition", "textstyle", "lut"}  # each has its picture beside it: <Name>.webp
-IN_LIST = {"filter", "effect", "transition", "textstyle"}  # what they are is in the list itself, there is no file to download
+COVERED = {"effect", "transition", "textstyle", "lut", "shape"}  # each has its picture beside it: <Name>.webp
+IN_LIST = {"filter", "effect", "transition", "textstyle", "shape"}  # what they are is in the list itself, there is no file to download
 OPENING = {"effect": "vec3 fx(vec2 uv) {", "transition": "vec3 design(vec2 uv) {"}
 LOOP = re.compile(r"for \(int (\w+) = (-?\d+); \1 (<=?) (-?\d+); \1\+\+\)")
 STYLE = {  # what a text effect may set, and what it must be
@@ -183,6 +184,24 @@ def style(data):
     return data
 
 
+def outline(data):
+    """A shape: one to sixty faces, each an SVG path in a box 100 by 100, darker (below 0) or lighter (above 0) than the fill."""
+    faces = data.get("faces")
+    if not isinstance(faces, list) or not 1 <= len(faces) <= 60 or len(json.dumps(faces)) > 20000:
+        raise ValueError("needs 1 to 60 faces, and at most 20000 letters")
+    out = []
+    for face in faces:
+        path, shade = face.get("d"), face.get("shade", 0)
+        if not isinstance(path, str) or not re.fullmatch(r"M[MLHVACQSTZmlhvacqstz\d .,-]+", path):
+            raise ValueError("every d must be an SVG path that starts with M")
+        if any(abs(float(n)) > 200 for n in re.findall(r"-?\d*\.?\d+", path)):
+            raise ValueError("a shape must stay in its box, 100 by 100")
+        if not isinstance(shade, (int, float)) or isinstance(shade, bool) or abs(shade) > 1:
+            raise ValueError("shade must be from -1 to 1")
+        out.append({"d": path, "shade": shade, **({"hole": True} if face.get("hole") is True else {})})
+    return {"faces": out, **({"corners": True} if data.get("corners") is True else {})}
+
+
 def table(path):
     """A .cube colour table must have as many colours as it says."""
     size, rows = 0, 0
@@ -223,6 +242,8 @@ def one(path, kind, endings, limit, category):
             if kind == "textstyle":
                 meta["style"] = style(data)
                 data = {}
+            elif kind == "shape":
+                meta["shape"] = outline(data)
             else:
                 meta["glsl"] = shader(data.get("glsl", ""), kind)
             entry["size"] = 0

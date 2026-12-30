@@ -26,6 +26,7 @@ The file's name is the name people see, the folder's name is its category.
 | `assets/effects/<Category>/` | `.json`: `{"glsl": "…"}` and its picture `.webp` | | Video effects |
 | `assets/transitions/<Category>/` | the same | | Transitions |
 | `assets/textstyles/<Category>/` | `.json` and its picture `.webp` | | Text effects, in Preset |
+| `assets/shapes/<Category>/` | `.json` and its picture `.webp` | | Shapes: each category is a button of the wheel |
 | `assets/luts/<Category>/` | `.cube` and its picture `.webp` | 4 MB | LUT |
 | `assets/seeds/<Category>/` | `.pine`, made by PineMaster's own program | 1 MB | Seed |
 | `assets/templates/<Category>/<Name>/` | `template.json` `film.mp4` `music.m4a` `cover.jpg` | | Templates |
@@ -45,7 +46,7 @@ A file beside it with `.json` added to its name, such as `Momo.png.json`. All of
 
 A video made on black (snow, confetti) gets `{"blend": "Screen"}`: added as a layer, only its light is seen.
 
-### Effects, transitions, text effects and LUTs
+### Effects, transitions, text effects, shapes and LUTs
 
 Each has a picture of the same name beside it (`Snowfall.json`, `Snowfall.webp`, 480 × 320). Their names must differ from the app's own:
 of two alike the app's own is used.
@@ -58,6 +59,10 @@ and functions of their own written before it. Loops only as `for (int i = 0; i <
 A **text effect** sets `font` (one of the app's), `color`, and any of `gradient` (`"#top,#bottom"`), `outlineOn` `outlineColor` `outlineWeight`,
 `outline2` `outline2Color` (a second edge), `extrude` `extrudeColor` (depth), `glowOn` `glowColor` `glowSize` `glowSpread`, `shadowOn` `shadowColor`
 `shadowDistance` `shadowSize` `shadowAngle`, `bold`, `letterSpacing`.
+
+A **shape** is `{"faces": [{"d": "M50 3L97 90H3Z", "shade": 0}]}`: SVG paths in a box 100 × 100, laid one over the other. The person chooses the
+colour; `shade` makes a face darker (down to -1) or lighter (up to 1) than it. `"hole": true` leaves open what is drawn twice, and
+`"corners": true` beside `faces` lets its corners be rounded.
 
 ### Seeds
 
@@ -78,7 +83,7 @@ python tools/build_catalog.py --check
 
 ## Licences
 
-The stickers, pictures, videos, tunes, sounds, effects, transitions, text effects, LUTs, filters and templates here now were made for PineMaster. The words on stickers and in
+The stickers, pictures, videos, tunes, sounds, effects, transitions, text effects, shapes, LUTs, filters and templates here now were made for PineMaster. The words on stickers and in
 pictures are drawn with free fonts: Anton, Pacifico, Bangers, Fredoka, Laila, Baloo 2 and the others the app has (SIL Open Font License, or Apache License 2.0).
 
 `models/silueta.onnx` (Remove Background, 44 MB, SHA-256 `75da6c8d2f8096ec743d071951be73b4a8bc7b3e51d9a6625d63644f90ffeedb`)
