@@ -104,3 +104,9 @@ pictures are drawn with free fonts: Anton, Pacifico, Bangers, Fredoka, Laila, Ba
 is a smaller version of [U-2-Net](https://github.com/xuebinqin/U-2-Net) (Apache License 2.0), as published by
 [rembg](https://github.com/danielgatis/rembg) (MIT License), unchanged. Both licences are in `models/`. The app has its address and SHA-256
 fixed: do not move or change it, give another model a new name.
+
+`models/joints-person.onnx` (27 MB, SHA-256 `5b2437830cf77e2c31d15da920e64ea020f9a7edc1e7aa23779ee64e4e10f618`) and `models/joints-animal.onnx` (27 MB, SHA-256
+`524027e5ce3a979be2b687e462544a00376610544e53536fa78ced928d7659a6`) find the joints of a person and of an animal for Object. They are RTMPose-m (body, 17 points of COCO; and
+AP-10K, 17 points of animals) of [MMPose](https://github.com/open-mmlab/mmpose/tree/main/projects/rtmpose) (Apache License 2.0, in `models/LICENSE-mmpose.txt`),
+as OpenMMLab publishes them for ONNX, changed only by storing their numbers in half precision, which makes them half as large. The
+animal one was taught with the pictures of [AP-10K](https://github.com/AlexTheBad/AP-10K) (CC BY 4.0).
