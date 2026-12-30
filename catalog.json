@@ -4233,6 +4233,16 @@
   }
  ],
  "models": {
+  "joints-animal": {
+   "url": "models/joints-animal.onnx",
+   "size": 27252850,
+   "sha256": "524027e5ce3a979be2b687e462544a00376610544e53536fa78ced928d7659a6"
+  },
+  "joints-person": {
+   "url": "models/joints-person.onnx",
+   "size": 27179113,
+   "sha256": "5b2437830cf77e2c31d15da920e64ea020f9a7edc1e7aa23779ee64e4e10f618"
+  },
   "silueta": {
    "url": "models/silueta.onnx",
    "size": 44173029,
