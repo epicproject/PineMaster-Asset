@@ -23,6 +23,7 @@ The file's name is the name people see, the folder's name is its category.
 | `assets/sfx/<Category>/` | the same | 5 MB | Sound effects |
 | `assets/fonts/<Category>/` | `.ttf` `.otf` | 20 MB | Text fonts |
 | `assets/filters/<Category>/` | `.json`: `{"look": "saturate(1.2) contrast(1.05)"}` | | Filters |
+| `assets/seeds/<Category>/` | `.pine`, made by PineMaster's own program | 1 MB | Seed |
 | `assets/templates/<Category>/<Name>/` | `template.json` `film.mp4` `music.m4a` `cover.jpg` | | Templates |
 | `models/` | `.onnx` | 95 MB | AI models, not shown in the Store |
 
@@ -37,6 +38,11 @@ A file beside it with `.json` added to its name, such as `Momo.png.json`. All of
 ```
 
 `featured` puts it in the Store's banner. `group` is for fonts: `sans`, `serif`, `display`, `hand`, `ne`, `ar`, `ko`, `ja`, `zh-s` or `zh-t`.
+
+### Seeds
+
+A Seed is PineMaster's own kind of media: not a picture, video, sound or sticker, but something that grows over the video and
+moves with its music. A `.pine` file is locked, and only PineMaster can open it. Everything else here is ordinary files.
 
 ## What must not be put here
 

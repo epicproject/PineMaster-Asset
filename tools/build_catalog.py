@@ -26,6 +26,7 @@ KINDS = {  # folder: (kind in the app, allowed endings, largest size in MB)
     "sfx": ("sfx", {".m4a", ".mp3", ".ogg", ".wav"}, 5),
     "fonts": ("font", {".ttf", ".otf"}, 20),
     "filters": ("filter", {".json"}, 1),
+    "seeds": ("seed", {".pine"}, 1),
 }
 TEMPLATE_FILES = ("template.json", "film.mp4", "music.m4a", "cover.jpg")
 FONT_GROUPS = {"sans", "serif", "display", "hand", "ne", "ar", "ko", "ja", "zh-s", "zh-t"}
@@ -171,6 +172,10 @@ def one(path, kind, endings, limit, category):
                 if group not in FONT_GROUPS:
                     raise ValueError(f"group must be one of {', '.join(sorted(FONT_GROUPS))}")
                 meta.update(font=path.stem, sample=path.stem, group=group)
+            elif kind == "seed":
+                # locked: only the app can open it, so only its outside can be checked here
+                if path.read_bytes()[:6] != b"PINE\x01\x01" or path.stat().st_size < 60:
+                    raise ValueError("is not a locked Seed file")
             entry["url"] = address(path)
             entry["size"] = path.stat().st_size
             if kind in ("sticker", "image", "video") and "--check" not in sys.argv:
