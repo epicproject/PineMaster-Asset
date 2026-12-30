@@ -1,4 +1,4 @@
-# When something in assets/ or models/ changes: check it, then write catalog.json, the list the app reads.
+# When something in assets/ or models/ changes: check it, then write db/, the database the app reads, and catalog.json.
 name: Catalog
 on:
   push:
@@ -20,6 +20,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r tools/requirements.txt
+      - run: python tools/test_tools.py
       - name: Check only
         if: github.event_name == 'pull_request'
         run: python tools/build_catalog.py --check
@@ -27,7 +28,7 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           python tools/build_catalog.py
-          git add -A catalog.json thumbs
+          git add -A db catalog.json thumbs
           if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

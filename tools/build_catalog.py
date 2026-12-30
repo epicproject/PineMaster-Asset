@@ -1,6 +1,7 @@
-"""Makes catalog.json, the list the PineMaster app reads, from what is in assets/ and models/.
+"""Makes the database the PineMaster app reads (db/, see database.py) from what is in assets/ and models/, and catalog.json,
+the same as one list, which older versions of the app read.
 
-    python tools/build_catalog.py           checks everything and writes catalog.json and thumbs/
+    python tools/build_catalog.py           checks everything and writes db/, catalog.json and thumbs/
     python tools/build_catalog.py --check   checks only
 
 An asset is a file: assets/<kind>/<Category>/<Name>.<ext>. A template is a folder: assets/templates/<Category>/<Name>/.
@@ -15,6 +16,9 @@ import sys
 import unicodedata
 from pathlib import Path
 from urllib.parse import quote
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import database
 
 ROOT = Path(__file__).resolve().parent.parent
 MB = 1024 * 1024
@@ -45,7 +49,8 @@ STYLE = {  # what a text effect may set, and what it must be
     **dict.fromkeys(("outlineWeight", "shadowAngle", "shadowDistance", "shadowSize", "shadowSpread", "glowSize", "glowSpread", "extrude", "outline2", "letterSpacing"), "number"),
     "gradient": "colours", "font": "font",
 }
-MOTIONS = ("Wind", "Wheels", "Roll", "Float", "Swim", "Flag", "Swing", "Alive")  # the order of the app's own list
+PARTS = ("Arm", "Leg", "Tail", "Wing", "Head", "Other")
+MOTIONS = ("Wind", "Wheels", "Roll", "Float", "Swim", "Flag", "Swing", "Alive", "Walk")  # the order of the app's own list
 COLOUR = re.compile(r"^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$")
 TEMPLATE_FILES = ("template.json", "film.mp4", "music.m4a", "cover.jpg")
 FONT_GROUPS = {"sans", "serif", "display", "hand", "ne", "ar", "ko", "ja", "zh-s", "zh-t"}
@@ -228,11 +233,31 @@ def motion(data):
             if len(groups) > (1 if key == "root" else 8) or any(len(g) != each or not all(0 <= n <= 1 for n in g) for g in groups):
                 raise ValueError(f"{key} must be groups of {each} numbers from 0 to 1, such as {';'.join([','.join(['0.5'] * each)])}")
             out[key] = value
+        elif key == "chains":
+            chains = [c.split("/") for c in str(value).split(";")]
+            points = [[float(n) for n in c[2].split(",")] if len(c) == 3 else [] for c in chains]
+            if len(chains) > 8 or any(len(c) != 3 or c[0] not in PARTS or c[1] not in ("", "behind", "twin") or not 4 <= len(p) <= 12 or len(p) % 2 or not all(0 <= n <= 1 for n in p) for c, p in zip(chains, points)):
+                raise ValueError("chains must be parts such as Leg/twin/0.5,0.5,0.5,0.7,0.5,0.9")
+            out[key] = value
         elif key != "kind":
             raise ValueError(f"motion has no {key}")
+    if out["kind"] == "Walk" and "chains" not in out:
+        raise ValueError('needs its "chains": its legs, from the hip to the foot')
     if out["kind"] == "Wheels" and "wheels" not in out:
         raise ValueError('needs its "wheels": "x,y,radius;…"')
     return out
+
+
+def tags(data):
+    """The words people may look for it by: at most 24, in small letters."""
+    words = data.get("tags") or []
+    words = words.replace(",", " ").split() if isinstance(words, str) else words
+    if not isinstance(words, list) or not all(isinstance(w, str) and 0 < len(w.strip()) <= 30 for w in words):
+        raise ValueError('tags must be words: ["rain", "loop"]')
+    words = list(dict.fromkeys(w.strip().lower() for w in words))
+    if len(words) > 24:
+        raise ValueError("has more than 24 tags")
+    return words
 
 
 def table(path):
@@ -323,10 +348,14 @@ def one(path, kind, endings, limit, category):
             with Image.open(cover) as im:
                 im.load()
             entry["cover"] = address(cover)
+        if words := tags(data):
+            meta["tags"] = words
+        if kind == "music" and data.get("bpm"):
+            meta["bpm"] = float(data["bpm"])
     except Exception as e:  # a broken file of any sort
         problems.append(f"{rel(path)}: {e}")
         return None
-    for key, name in (("credit", "artist"), ("license", "license"), ("source", "source"), ("tags", "tags"), ("featured", "featured")):
+    for key, name in (("credit", "artist"), ("license", "license"), ("source", "source"), ("featured", "featured")):
         if data.get(key):
             meta[name] = data[key]
     entry["meta"] = meta
@@ -440,6 +469,11 @@ def main():
     if "--check" not in sys.argv:
         text = json.dumps({"version": 1, "assets": found, "models": models}, ensure_ascii=False, indent=1) + "\n"
         target.write_text(text, encoding="utf-8", newline="\n")
+        gone = database.write(ROOT / "db", found, models)
+        if wrong := database.check(ROOT / "db", found):
+            print("The database is not right:", *wrong, sep="\n - ")
+            return 1
+        print("db/:", json.loads((ROOT / "db/index.json").read_text(encoding="utf-8"))["revision"], f"({len(gone)} old files taken away)" if gone else "")
         keep = {f"{e['id']}.webp" for e in found if e["kind"] in ("sticker", "image", "video", "png", "object")}
         for t in (ROOT / "thumbs").glob("*.webp"):
             if t.name not in keep:

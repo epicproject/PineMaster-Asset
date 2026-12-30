@@ -8,7 +8,7 @@ and keeps it on the phone.
 
 1. Open [`assets`](assets) and go to the folder of its kind, then to a category (or make a new one).
 2. **Add file → Upload files**, drop the file in, **Commit changes**.
-3. A minute later the [Catalog](../../actions/workflows/catalog.yml) run has checked it and written `catalog.json`.
+3. A minute later the [Catalog](../../actions/workflows/catalog.yml) run has checked it and written the database (`db/`).
    A green tick: it is in the app within about ten minutes, with no app update. A red cross: open it to read what to put right;
    until then the app keeps the last good list.
 
@@ -41,10 +41,10 @@ To change one, upload a file with the same name. To take one away, delete it; ph
 A file beside it with `.json` added to its name, such as `Momo.png.json`. All of it is optional, except a font's licence:
 
 ```json
-{"credit": "Who made it", "license": "CC0", "source": "https://…", "featured": true, "group": "display"}
+{"credit": "Who made it", "license": "CC0", "source": "https://…", "featured": true, "tags": ["rain", "loop"], "group": "display"}
 ```
 
-`featured` puts it in the Store's banner. `group` is for fonts: `sans`, `serif`, `display`, `hand`, `ne`, `ar`, `ko`, `ja`, `zh-s` or `zh-t`.
+`tags` are words the search finds it by, besides its name and category. `featured` puts it in the Store's banner. `group` is for fonts: `sans`, `serif`, `display`, `hand`, `ne`, `ar`, `ko`, `ja`, `zh-s` or `zh-t`.
 
 A video made on black (snow, confetti) gets `{"blend": "Screen"}`: added as a layer, only its light is seen.
 
@@ -56,9 +56,11 @@ An object is one still picture; the app's engine moves it. `Driving car.webp` ha
 {"license": "CC0", "motion": {"kind": "Wheels", "power": 65, "pace": 50, "detail": 40, "wheels": "0.21,0.77,0.10;0.79,0.77,0.10"}}
 ```
 
-`kind` is `Wind`, `Wheels`, `Roll`, `Float`, `Swim`, `Flag`, `Swing` or `Alive`. `power` (how strong), `pace` (how fast, 50 is as in life) and `detail` go from
+`kind` is `Wind`, `Wheels`, `Roll`, `Float`, `Swim`, `Flag`, `Swing`, `Alive` or `Walk`. `power` (how strong), `pace` (how fast, 50 is as in life) and `detail` go from
 0 to 100; `"left": true` turns it round. Points are fractions of the picture, x of its width and y of its height: `wheels` are `x,y,radius` (the radius of the
 width), `limbs` are an arm, leg or tail from its joint to its far end, `x,y,x,y`, and `root` is where it stands, `x,y`. Several are parted by `;`.
+`chains` are parts with joints, `Leg/twin/x,y,x,y,x,y`: `Arm`, `Leg`, `Tail`, `Wing`, `Head` or `Other`; then nothing, `twin` (a second one is hidden behind it, as
+in a figure seen from the side) or `behind`; then the joints from the body to the far end. `Walk` needs its legs.
 
 ### Effects, transitions, text effects, shapes and LUTs
 
@@ -88,16 +90,45 @@ moves with its music. A `.pine` file is locked, and only PineMaster can open it.
 Anyone can download everything in this repository. So: no PRO assets, nothing made by others without a licence that allows it,
 no private photos, no keys or passwords.
 
+## How the app reads it
+
+```
+db/index.json               3 KB: which kinds there are, their files with SHA-256 and size, categories with counts, the models
+db/<kind>-<checksum>.json   every asset of one kind: name, category, address, size, day it was added, tags and more
+assets/ thumbs/ models/     the files themselves; every address ends in ?v= and the start of the file's SHA-256
+catalog.json                the same as one list, for older versions of the app
+```
+
+The app asks for the index, then only for the kinds that have changed since, and checks every file it gets against its
+checksum: a file that is damaged or cut short is never used, and the last good list stays. With no internet it shows what is
+already on the phone. A file that was moved here is found again by its checksum, so old projects keep working.
+All of this is made by the Catalog run ([`tools/database.py`](tools/database.py)): never change `db/` by hand.
+
+## Look after it on a computer
+
+```
+python tools/assets.py stats                              how many of each kind and category
+python tools/assets.py find rain --kind sfx               look for one
+python tools/assets.py add song.m4a --to music/Travel --name "Open Road" --tags "car trip"
+python tools/assets.py move "music/Travel/Open Road.m4a" music/Vlog
+python tools/assets.py remove "sfx/Funny/Boing.m4a"
+python tools/assets.py doubles                            the same file twice
+```
+
+Then commit and push.
+
 ## Check on a computer
 
 ```
 pip install -r tools/requirements.txt
+python tools/test_tools.py
 python tools/build_catalog.py --check
 ```
 
 ## Licences
 
-The stickers, PNG cut-outs, living objects, pictures, videos, tunes, sounds, effects, transitions, text effects, shapes, LUTs, filters and templates here now were made for PineMaster. The words on stickers and in
+The tunes and sound effects were composed and worked out by PineMaster's own program, with nothing sampled and nothing copied; use them freely (CC0).
+The words and tune of "Happy Birthday to You" are in the public domain. The stickers, PNG cut-outs, living objects, pictures, videos, tunes, sounds, effects, transitions, text effects, shapes, LUTs, filters and templates here now were made for PineMaster. The words on stickers and in
 pictures are drawn with free fonts: Anton, Pacifico, Bangers, Fredoka, Laila, Baloo 2 and the others the app has (SIL Open Font License, or Apache License 2.0).
 
 `models/silueta.onnx` (Remove Background, 44 MB, SHA-256 `75da6c8d2f8096ec743d071951be73b4a8bc7b3e51d9a6625d63644f90ffeedb`)
