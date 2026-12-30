@@ -409,7 +409,7 @@ def main():
     if "--check" not in sys.argv:
         text = json.dumps({"version": 1, "assets": found, "models": models}, ensure_ascii=False, indent=1) + "\n"
         target.write_text(text, encoding="utf-8", newline="\n")
-        keep = {f"{e['id']}.webp" for e in found if e["kind"] in ("sticker", "image", "video")}
+        keep = {f"{e['id']}.webp" for e in found if e["kind"] in ("sticker", "image", "video", "png")}
         for t in (ROOT / "thumbs").glob("*.webp"):
             if t.name not in keep:
                 t.unlink()
