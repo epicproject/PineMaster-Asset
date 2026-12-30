@@ -575,6 +575,17 @@
    "added": "2026-12-30"
   },
   {
+   "id": "hub-sticker-vlog-words-namaste",
+   "kind": "sticker",
+   "category": "Vlog Words",
+   "name": "Namaste",
+   "url": "assets/stickers/Vlog%20Words/Namaste.png?v=bdd01139a752ba4a",
+   "size": 35076,
+   "cover": "thumbs/hub-sticker-vlog-words-namaste.webp?v=740b14889fd80ae7",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
    "id": "hub-sticker-vlog-words-new-video",
    "kind": "sticker",
    "category": "Vlog Words",
