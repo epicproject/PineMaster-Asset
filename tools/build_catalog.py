@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MB = 1024 * 1024
 KINDS = {  # folder: (kind in the app, allowed endings, largest size in MB)
     "stickers": ("sticker", {".png", ".webp"}, 5),
+    "png": ("png", {".png", ".webp"}, 8),
     "images": ("image", {".jpg", ".jpeg", ".png", ".webp"}, 15),
     "videos": ("video", {".mp4", ".webm"}, 60),
     "music": ("music", {".m4a", ".mp3", ".ogg", ".wav"}, 25),
@@ -100,18 +101,21 @@ def paid(path, data):
         problems.append(f"{rel(path)}: PRO assets must not be put here, this repository is public and anyone could take them")
 
 
-def picture(path, target, sticker):
+def picture(path, target, kind):
     """Checks that a picture opens and makes its small copy."""
     from PIL import Image
 
+    sticker, cut = kind == "sticker", kind == "png"
     with Image.open(path) as im:
         im.load()
+        if cut and im.convert("RGBA").getchannel("A").getextrema()[0] > 0:
+            raise ValueError("has no see-through background")
         if max(im.size) > 6000:
             problems.append(f"{rel(path)}: is larger than 6000 pixels")
         if sticker and im.mode not in ("RGBA", "LA", "PA") and "transparency" not in im.info:
             notes.append(f"{rel(path)}: has no see-through background")
-        small = im.convert("RGBA" if sticker else "RGB")
-        small.thumbnail((240, 240) if sticker else (480, 480))
+        small = im.convert("RGBA" if sticker or cut else "RGB")
+        small.thumbnail((240, 240) if sticker else (360, 360) if cut else (480, 480))
         if sticker:  # the app shows stickers in squares: none of a wide one may be cut off
             if getattr(im, "n_frames", 1) > 1:
                 notes.append(f"{rel(path)}: moves, but the app will show it still")
@@ -250,8 +254,8 @@ def one(path, kind, endings, limit, category):
         else:
             data = details(path)
             paid(path, data)
-            if kind in ("sticker", "image"):
-                picture(path, thumb, kind == "sticker")
+            if kind in ("sticker", "image", "png"):
+                picture(path, thumb, kind)
             elif kind == "video":
                 meta["duration"] = sound_or_film(path, thumb)
             elif kind in ("music", "sfx"):
@@ -273,7 +277,7 @@ def one(path, kind, endings, limit, category):
                     raise ValueError("is not a locked Seed file")
             entry["url"] = address(path)
             entry["size"] = path.stat().st_size
-            if kind in ("sticker", "image", "video") and "--check" not in sys.argv:
+            if kind in ("sticker", "image", "video", "png") and "--check" not in sys.argv:
                 entry["cover"] = address(thumb)
         if kind == "video" and data.get("blend"):
             if data["blend"] not in ("Screen", "Multiply", "Overlay", "Darken", "Lighten"):

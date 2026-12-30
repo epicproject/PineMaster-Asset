@@ -17,6 +17,7 @@ The file's name is the name people see, the folder's name is its category.
 | Folder | Files | Largest | Where in the app |
 |---|---|---|---|
 | `assets/stickers/<Category>/` | `.png` `.webp`, see-through background, square, 512 px | 5 MB | Stickers: each category is a pack |
+| `assets/png/<Category>/` | `.png` `.webp`, one person or thing cut out, see-through background, trimmed, about 1000 px | 8 MB | PNG: each category is a button |
 | `assets/images/<Category>/` | `.jpg` `.png` `.webp` | 15 MB | Stock pictures |
 | `assets/videos/<Category>/` | `.mp4` `.webm` | 60 MB | Stock videos |
 | `assets/music/<Category>/` | `.m4a` `.mp3` `.ogg` `.wav` | 25 MB | Music |
@@ -83,7 +84,7 @@ python tools/build_catalog.py --check
 
 ## Licences
 
-The stickers, pictures, videos, tunes, sounds, effects, transitions, text effects, shapes, LUTs, filters and templates here now were made for PineMaster. The words on stickers and in
+The stickers, PNG cut-outs, pictures, videos, tunes, sounds, effects, transitions, text effects, shapes, LUTs, filters and templates here now were made for PineMaster. The words on stickers and in
 pictures are drawn with free fonts: Anton, Pacifico, Bangers, Fredoka, Laila, Baloo 2 and the others the app has (SIL Open Font License, or Apache License 2.0).
 
 `models/silueta.onnx` (Remove Background, 44 MB, SHA-256 `75da6c8d2f8096ec743d071951be73b4a8bc7b3e51d9a6625d63644f90ffeedb`)
