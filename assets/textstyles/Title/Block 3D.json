@@ -1,0 +1,10 @@
+{
+ "font": "Bungee",
+ "color": "#FFFFFF",
+ "gradient": "#FFFFFF,#DDE7EE",
+ "extrude": 11,
+ "extrudeColor": "#1E6BFF",
+ "outlineOn": true,
+ "outlineColor": "#0B2A6B",
+ "outlineWeight": 6
+}

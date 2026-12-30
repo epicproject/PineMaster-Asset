@@ -1,0 +1,11 @@
+{
+ "font": "Playfair Display",
+ "bold": true,
+ "color": "#D7DEE6",
+ "gradient": "#FFFFFF,#C2CCD6,#6E7B88,#F2F6FA",
+ "outlineOn": true,
+ "outlineColor": "#2B343D",
+ "outlineWeight": 7,
+ "extrude": 3,
+ "extrudeColor": "#2B343D"
+}

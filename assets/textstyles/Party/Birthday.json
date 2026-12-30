@@ -1,0 +1,10 @@
+{
+ "font": "Lobster",
+ "color": "#FFC83D",
+ "gradient": "#FFF3A6,#FFC83D,#FF7A2F",
+ "outlineOn": true,
+ "outlineColor": "#4B1E78",
+ "outlineWeight": 20,
+ "extrude": 6,
+ "extrudeColor": "#A63BE0"
+}

@@ -1,0 +1,12 @@
+{
+ "font": "Luckiest Guy",
+ "color": "#FF5FA2",
+ "gradient": "#FFD1E8,#FF5FA2,#E0218A",
+ "outlineOn": true,
+ "outlineColor": "#FFFFFF",
+ "outlineWeight": 16,
+ "outline2": 8,
+ "outline2Color": "#7A1560",
+ "extrude": 5,
+ "extrudeColor": "#7A1560"
+}

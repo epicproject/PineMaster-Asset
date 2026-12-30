@@ -23,6 +23,10 @@ The file's name is the name people see, the folder's name is its category.
 | `assets/sfx/<Category>/` | the same | 5 MB | Sound effects |
 | `assets/fonts/<Category>/` | `.ttf` `.otf` | 20 MB | Text fonts |
 | `assets/filters/<Category>/` | `.json`: `{"look": "saturate(1.2) contrast(1.05)"}` | | Filters |
+| `assets/effects/<Category>/` | `.json`: `{"glsl": "…"}` and its picture `.webp` | | Video effects |
+| `assets/transitions/<Category>/` | the same | | Transitions |
+| `assets/textstyles/<Category>/` | `.json` and its picture `.webp` | | Text effects, in Preset |
+| `assets/luts/<Category>/` | `.cube` and its picture `.webp` | 4 MB | LUT |
 | `assets/seeds/<Category>/` | `.pine`, made by PineMaster's own program | 1 MB | Seed |
 | `assets/templates/<Category>/<Name>/` | `template.json` `film.mp4` `music.m4a` `cover.jpg` | | Templates |
 | `models/` | `.onnx` | 95 MB | AI models, not shown in the Store |
@@ -38,6 +42,22 @@ A file beside it with `.json` added to its name, such as `Momo.png.json`. All of
 ```
 
 `featured` puts it in the Store's banner. `group` is for fonts: `sans`, `serif`, `display`, `hand`, `ne`, `ar`, `ko`, `ja`, `zh-s` or `zh-t`.
+
+A video made on black (snow, confetti) gets `{"blend": "Screen"}`: added as a layer, only its light is seen.
+
+### Effects, transitions, text effects and LUTs
+
+Each has a picture of the same name beside it (`Snowfall.json`, `Snowfall.webp`, 480 × 320). Their names must differ from the app's own:
+of two alike the app's own is used.
+
+An **effect** is the GLSL function `vec3 fx(vec2 uv) { … }`: the colour at `uv` (0, 0 is the top left). It is given `S(q)` (the video's colour at `q`),
+`t` (seconds), `p` (0 to 1 over the layer), `amt` (Strength), `size` and `ratio`. A **transition** is `vec3 design(vec2 uv) { … }`, with `A(q)` and `B(q)`
+(the two clips), `k` (0 to 1), `size` and `ratio`; at 0 it must be the first clip and at 1 the second. Both may use `PI`, `in01(q)`, `rot(q, angle)`,
+and functions of their own written before it. Loops only as `for (int i = 0; i < 8; i++)`, and as few turns as will do: a phone draws this 30 times a second.
+
+A **text effect** sets `font` (one of the app's), `color`, and any of `gradient` (`"#top,#bottom"`), `outlineOn` `outlineColor` `outlineWeight`,
+`outline2` `outline2Color` (a second edge), `extrude` `extrudeColor` (depth), `glowOn` `glowColor` `glowSize` `glowSpread`, `shadowOn` `shadowColor`
+`shadowDistance` `shadowSize` `shadowAngle`, `bold`, `letterSpacing`.
 
 ### Seeds
 
@@ -58,8 +78,8 @@ python tools/build_catalog.py --check
 
 ## Licences
 
-The stickers, pictures, tunes, sounds, filters and templates here now were made for PineMaster. The words on stickers are drawn with
-Anton, Pacifico and Bangers (SIL Open Font License).
+The stickers, pictures, videos, tunes, sounds, effects, transitions, text effects, LUTs, filters and templates here now were made for PineMaster. The words on stickers and in
+pictures are drawn with free fonts: Anton, Pacifico, Bangers, Fredoka, Laila, Baloo 2 and the others the app has (SIL Open Font License, or Apache License 2.0).
 
 `models/silueta.onnx` (Remove Background, 44 MB, SHA-256 `75da6c8d2f8096ec743d071951be73b4a8bc7b3e51d9a6625d63644f90ffeedb`)
 is a smaller version of [U-2-Net](https://github.com/xuebinqin/U-2-Net) (Apache License 2.0), as published by

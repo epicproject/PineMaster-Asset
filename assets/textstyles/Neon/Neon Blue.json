@@ -1,0 +1,11 @@
+{
+ "font": "Righteous",
+ "color": "#E8FBFF",
+ "glowOn": true,
+ "glowColor": "#18B8FF",
+ "glowSize": 26,
+ "glowSpread": 22,
+ "outlineOn": true,
+ "outlineColor": "#66D9FF",
+ "outlineWeight": 4
+}

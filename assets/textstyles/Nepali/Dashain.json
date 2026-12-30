@@ -1,0 +1,11 @@
+{
+ "font": "Tillana Nepali",
+ "bold": true,
+ "color": "#FFD23F",
+ "gradient": "#FFF3B0,#FFB01F,#E0401B",
+ "outlineOn": true,
+ "outlineColor": "#7A0E12",
+ "outlineWeight": 16,
+ "extrude": 5,
+ "extrudeColor": "#7A0E12"
+}

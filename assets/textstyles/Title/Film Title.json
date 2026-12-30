@@ -1,0 +1,10 @@
+{
+ "font": "Cormorant Garamond",
+ "bold": true,
+ "color": "#F6EAD2",
+ "letterSpacing": 26,
+ "shadowOn": true,
+ "shadowColor": "#B3000000",
+ "shadowDistance": 4,
+ "shadowSize": 12
+}

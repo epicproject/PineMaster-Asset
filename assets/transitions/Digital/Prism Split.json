@@ -1,0 +1,3 @@
+{
+ "glsl": "vec3 design(vec2 uv) {\n  float v = sin(k * PI); float m = sm(k); vec2 d = vec2(0.16, 0.05) * v; float a = v * 0.12; vec2 r1 = rot((uv - 0.5) * vec2(ratio, 1.0), a) / vec2(ratio, 1.0) + 0.5; vec2 r2 = rot((uv - 0.5) * vec2(ratio, 1.0), -a) / vec2(ratio, 1.0) + 0.5; vec2 qr = clamp(r1 + d, 0.0, 1.0); vec2 qb = clamp(r2 - d, 0.0, 1.0);\n  float mr = sub(k, 0.15, 0.65); float mb = sub(k, 0.35, 0.85); return vec3(mix(A(qr).r, B(qr).r, sm(mr)), mix(A(uv).g, B(uv).g, m), mix(A(qb).b, B(qb).b, sm(mb))); }"
+}

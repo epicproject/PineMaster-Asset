@@ -27,7 +27,22 @@ KINDS = {  # folder: (kind in the app, allowed endings, largest size in MB)
     "fonts": ("font", {".ttf", ".otf"}, 20),
     "filters": ("filter", {".json"}, 1),
     "seeds": ("seed", {".pine"}, 1),
+    "effects": ("effect", {".json"}, 1),
+    "transitions": ("transition", {".json"}, 1),
+    "textstyles": ("textstyle", {".json"}, 1),
+    "luts": ("lut", {".cube"}, 4),
 }
+COVERED = {"effect", "transition", "textstyle", "lut"}  # each has its picture beside it: <Name>.webp
+IN_LIST = {"filter", "effect", "transition", "textstyle"}  # what they are is in the list itself, there is no file to download
+OPENING = {"effect": "vec3 fx(vec2 uv) {", "transition": "vec3 design(vec2 uv) {"}
+LOOP = re.compile(r"for \(int (\w+) = (-?\d+); \1 (<=?) (-?\d+); \1\+\+\)")
+STYLE = {  # what a text effect may set, and what it must be
+    **dict.fromkeys(("color", "outlineColor", "shadowColor", "glowColor", "backgroundColor", "extrudeColor", "outline2Color"), "colour"),
+    **dict.fromkeys(("bold", "italic", "outlineOn", "shadowOn", "glowOn", "backgroundOn"), "switch"),
+    **dict.fromkeys(("outlineWeight", "shadowAngle", "shadowDistance", "shadowSize", "shadowSpread", "glowSize", "glowSpread", "extrude", "outline2", "letterSpacing"), "number"),
+    "gradient": "colours", "font": "font",
+}
+COLOUR = re.compile(r"^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$")
 TEMPLATE_FILES = ("template.json", "film.mp4", "music.m4a", "cover.jpg")
 FONT_GROUPS = {"sans", "serif", "display", "hand", "ne", "ar", "ko", "ja", "zh-s", "zh-t"}
 LOOK = re.compile(r"^\s*((saturate|grayscale|sepia|brightness|contrast|hue-rotate|invert)\(-?[\d.]+(deg|%)?\)\s*)+$")
@@ -132,6 +147,54 @@ def sound_or_film(path, target=None):
     return round(seconds, 2)
 
 
+def shader(code, kind):
+    """The code of an effect or transition: only drawing, and never so much of it that a phone would hang."""
+    code = str(code).strip()
+    if not code.isascii() or len(code) > 8000:
+        raise ValueError("the glsl must be plain text of at most 8000 letters")
+    if code.count(OPENING[kind]) != 1:
+        raise ValueError(f'the glsl needs the function "{OPENING[kind]} ... }}"')
+    if code.count("{") != code.count("}") or code.count("(") != code.count(")"):
+        raise ValueError("the glsl has a bracket too many or too few")
+    if re.search(r"#|\b(while|do|texture2D|gl_\w+|uniform|varying|attribute|precision)\b", code):
+        raise ValueError("the glsl may only use what the app gives it (see README)")
+    turns = 1
+    for m in LOOP.finditer(code):
+        turns *= max(1, int(m[4]) - int(m[2]) + (m[3] == "<="))
+    if len(re.findall(r"\bfor\b", code)) != len(LOOP.findall(code)) or turns > 400:
+        raise ValueError("loops must be written for (int i = 0; i < 8; i++), and not turn too often")
+    return code
+
+
+def style(data):
+    """A text effect's settings, checked one by one."""
+    for key, value in data.items():
+        want = STYLE.get(key)
+        good = {
+            "colour": lambda: COLOUR.match(value), "switch": lambda: isinstance(value, bool),
+            "number": lambda: isinstance(value, (int, float)) and not isinstance(value, bool) and abs(value) <= 360,
+            "colours": lambda: 2 <= len(value.split(",")) <= 8 and all(COLOUR.match(c) for c in value.split(",")),
+            "font": lambda: isinstance(value, str) and value,
+        }.get(want)
+        if not good or not good():
+            raise ValueError(f"{key} cannot be {value!r}")
+    if "font" not in data or "color" not in data:
+        raise ValueError("needs a font and a color")
+    return data
+
+
+def table(path):
+    """A .cube colour table must have as many colours as it says."""
+    size, rows = 0, 0
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("LUT_3D_SIZE"):
+            size = int(line.split()[1])
+        elif re.match(r"^-?[\d.]", line):
+            rows += len([float(n) for n in line.split()]) == 3
+    if not 2 <= size <= 65 or rows != size ** 3:
+        raise ValueError(f"is not a whole 3D colour table ({rows} colours for size {size})")
+
+
 def one(path, kind, endings, limit, category):
     if path.suffix.lower() not in endings:
         problems.append(f"{rel(path)}: a {kind} must be {', '.join(sorted(endings))}")
@@ -154,6 +217,15 @@ def one(path, kind, endings, limit, category):
                 raise ValueError('needs a "look" such as "saturate(1.2) contrast(1.05)"')
             meta["look"] = look.strip()
             entry["size"] = 0
+        elif kind in IN_LIST:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            paid(path, data)
+            if kind == "textstyle":
+                meta["style"] = style(data)
+                data = {}
+            else:
+                meta["glsl"] = shader(data.get("glsl", ""), kind)
+            entry["size"] = 0
         else:
             data = details(path)
             paid(path, data)
@@ -172,6 +244,8 @@ def one(path, kind, endings, limit, category):
                 if group not in FONT_GROUPS:
                     raise ValueError(f"group must be one of {', '.join(sorted(FONT_GROUPS))}")
                 meta.update(font=path.stem, sample=path.stem, group=group)
+            elif kind == "lut":
+                table(path)
             elif kind == "seed":
                 # locked: only the app can open it, so only its outside can be checked here
                 if path.read_bytes()[:6] != b"PINE\x01\x01" or path.stat().st_size < 60:
@@ -180,6 +254,19 @@ def one(path, kind, endings, limit, category):
             entry["size"] = path.stat().st_size
             if kind in ("sticker", "image", "video") and "--check" not in sys.argv:
                 entry["cover"] = address(thumb)
+        if kind == "video" and data.get("blend"):
+            if data["blend"] not in ("Screen", "Multiply", "Overlay", "Darken", "Lighten"):
+                raise ValueError("blend must be Screen, Multiply, Overlay, Darken or Lighten")
+            meta["blend"] = data["blend"]
+        if kind in COVERED:
+            from PIL import Image
+
+            cover = path.with_suffix(".webp")
+            if not cover.is_file():
+                raise ValueError(f"needs its picture {cover.name} beside it")
+            with Image.open(cover) as im:
+                im.load()
+            entry["cover"] = address(cover)
     except Exception as e:  # a broken file of any sort
         problems.append(f"{rel(path)}: {e}")
         return None
@@ -249,7 +336,10 @@ def main():
             for f in files:
                 if f.is_dir():
                     problems.append(f"{rel(f)}: a category has no folders inside it")
-                elif f.suffix == ".json" and kind != "filter":
+                elif kind in COVERED and f.suffix == ".webp":
+                    if not any(f.with_suffix(e) in files for e in endings):
+                        problems.append(f"{rel(f)}: the asset it is the picture of is not there")
+                elif f.suffix == ".json" and kind not in IN_LIST:
                     if f.with_suffix("") not in files:
                         problems.append(f"{rel(f)}: the asset it describes is not there")
                 elif entry := one(f, kind, endings, limit, category.name):

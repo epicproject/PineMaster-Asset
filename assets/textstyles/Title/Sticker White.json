@@ -1,0 +1,14 @@
+{
+ "font": "Poppins",
+ "bold": true,
+ "color": "#14242E",
+ "outline2": 34,
+ "outline2Color": "#FFFFFF",
+ "shadowOn": true,
+ "shadowColor": "#66000000",
+ "shadowDistance": 5,
+ "shadowSize": 8,
+ "outlineOn": true,
+ "outlineColor": "#14242E",
+ "outlineWeight": 1
+}

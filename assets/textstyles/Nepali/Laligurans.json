@@ -1,0 +1,10 @@
+{
+ "font": "Rozha One Nepali",
+ "color": "#FF3D6E",
+ "gradient": "#FFC2D1,#FF3D6E,#A80C3A",
+ "outlineOn": true,
+ "outlineColor": "#FFFFFF",
+ "outlineWeight": 10,
+ "outline2": 12,
+ "outline2Color": "#5E0A25"
+}

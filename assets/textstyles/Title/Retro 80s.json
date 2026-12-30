@@ -1,0 +1,14 @@
+{
+ "font": "Black Ops One",
+ "color": "#FF6AD5",
+ "gradient": "#2DE2FF,#7A5CFF,#FF4FC3,#FFC371",
+ "outlineOn": true,
+ "outlineColor": "#FFFFFF",
+ "outlineWeight": 6,
+ "outline2": 9,
+ "outline2Color": "#2A0A52",
+ "glowOn": true,
+ "glowColor": "#A83CFF",
+ "glowSize": 18,
+ "glowSpread": 4
+}

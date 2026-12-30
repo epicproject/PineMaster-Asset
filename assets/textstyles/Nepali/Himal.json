@@ -1,0 +1,10 @@
+{
+ "font": "Yatra One Nepali",
+ "color": "#8CC9FF",
+ "gradient": "#FFFFFF,#CFEAFF,#4E8FD8",
+ "outlineOn": true,
+ "outlineColor": "#0E2C57",
+ "outlineWeight": 12,
+ "extrude": 4,
+ "extrudeColor": "#0E2C57"
+}

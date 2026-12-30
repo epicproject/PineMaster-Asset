@@ -1,0 +1,14 @@
+{
+ "font": "Abril Fatface",
+ "color": "#F2C14E",
+ "gradient": "#FFF6C9,#F2C14E,#A8670B,#FFE08A",
+ "outlineOn": true,
+ "outlineColor": "#5B3403",
+ "outlineWeight": 8,
+ "extrude": 3,
+ "extrudeColor": "#5B3403",
+ "shadowOn": true,
+ "shadowColor": "#80000000",
+ "shadowDistance": 8,
+ "shadowSize": 8
+}

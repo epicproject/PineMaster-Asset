@@ -1,0 +1,11 @@
+{
+ "font": "Fredoka",
+ "bold": true,
+ "color": "#3FE6A6",
+ "gradient": "#E9FFF6,#86F8C9,#22B67F",
+ "outlineOn": true,
+ "outlineColor": "#063B28",
+ "outlineWeight": 18,
+ "outline2": 14,
+ "outline2Color": "#FFFFFF"
+}

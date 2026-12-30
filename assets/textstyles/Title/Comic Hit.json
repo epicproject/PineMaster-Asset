@@ -1,0 +1,11 @@
+{
+ "font": "Bangers",
+ "color": "#FFE14A",
+ "gradient": "#FFF27A,#FFC21A",
+ "outlineOn": true,
+ "outlineColor": "#111111",
+ "outlineWeight": 20,
+ "extrude": 7,
+ "extrudeColor": "#E5262B",
+ "letterSpacing": 8
+}

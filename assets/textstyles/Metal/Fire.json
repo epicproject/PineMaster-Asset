@@ -1,0 +1,12 @@
+{
+ "font": "Anton",
+ "color": "#FF8A1E",
+ "gradient": "#FFF7B0,#FFC021,#FF5A14,#B3140B",
+ "glowOn": true,
+ "glowColor": "#FF4A0A",
+ "glowSize": 20,
+ "glowSpread": 10,
+ "outlineOn": true,
+ "outlineColor": "#5A0E05",
+ "outlineWeight": 7
+}

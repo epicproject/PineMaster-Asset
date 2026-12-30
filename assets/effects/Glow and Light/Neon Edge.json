@@ -1,0 +1,3 @@
+{
+ "glsl": "float lum(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }\nvec3 fx(vec2 uv) {\n  vec2 o = vec2(max(1.5, size.x / 640.0)) / size;\n  float gx = lum(S(uv + vec2(o.x, 0.0))) - lum(S(uv - vec2(o.x, 0.0)));\n  float gy = lum(S(uv + vec2(0.0, o.y))) - lum(S(uv - vec2(0.0, o.y)));\n  float e = smoothstep(0.04, 0.3, length(vec2(gx, gy)));\n  vec2 w = o * 3.0;\n  float far = abs(lum(S(uv + w)) - lum(S(uv - w))) + abs(lum(S(uv + vec2(w.x, -w.y))) - lum(S(uv + vec2(-w.x, w.y))));\n  vec3 ink = 0.55 + 0.45 * cos(6.2832 * (uv.x * 0.6 + uv.y * 0.35 - t * 0.12 + vec3(0.0, 0.36, 0.62)));\n  return clamp(S(uv) * 0.22 + ink * (e * 1.25 + far * 0.55) * amt, 0.0, 1.0); }"
+}

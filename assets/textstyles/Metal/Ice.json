@@ -1,0 +1,12 @@
+{
+ "font": "Russo One",
+ "color": "#9FE4FF",
+ "gradient": "#FFFFFF,#BDEBFF,#4BA8F0,#E3F7FF",
+ "outlineOn": true,
+ "outlineColor": "#0D3C73",
+ "outlineWeight": 9,
+ "glowOn": true,
+ "glowColor": "#7FD4FF",
+ "glowSize": 16,
+ "glowSpread": 4
+}

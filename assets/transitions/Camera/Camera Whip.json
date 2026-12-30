@@ -1,0 +1,3 @@
+{
+ "glsl": "vec3 design(vec2 uv) {\n  float e = sm(sm(k)); float v = sin(k * PI); float bl = v * v * 0.2; vec3 c = vec3(0.0);\n  for (int i = 0; i < 14; i++) { float x = uv.x + e * 3.0 + (float(i) / 13.0 - 0.5) * bl; float n = floor(x); float f = x - n; f = mod(n, 2.0) < 0.5 ? f : 1.0 - f; vec2 q = vec2(n > 2.5 ? x - 3.0 : f, uv.y); q.x = clamp(q.x, 0.0, 1.0); c += x < 1.5 ? A(q) : B(n > 2.5 ? q : vec2(1.0 - abs(1.0 - mod(3.0 - x, 2.0)), uv.y)); }\n  return k <= 0.0 ? A(uv) : k >= 1.0 ? B(uv) : c / 14.0; }"
+}

@@ -1,0 +1,3 @@
+{
+ "glsl": "vec3 fx(vec2 uv) {\n  vec2 at = vec2(0.5 + 0.2 * sin(t * 0.7), 0.52 + 0.08 * sin(t * 1.1)); vec2 v = (uv - at) * vec2(ratio, 1.15); float l = smoothstep(0.42, 0.2, length(v));\n  float beam = smoothstep(0.0, 1.0, uv.y / max(at.y, 0.1)); float x = mix(0.5, at.x, beam); float cone = smoothstep(0.02 + 0.3 * beam / ratio, 0.0, abs(uv.x - x)) * step(uv.y, at.y) * 0.16;\n  return clamp(S(uv) * (0.14 + 1.06 * l) * mix(vec3(0.75, 0.82, 1.1), vec3(1.08, 1.02, 0.9), l) + cone * vec3(1.0, 0.93, 0.76), 0.0, 1.0); }"
+}
