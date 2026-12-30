@@ -2,6 +2,294 @@
  "version": 1,
  "assets": [
   {
+   "id": "hub-effect-art-halftone-pop",
+   "kind": "effect",
+   "category": "Art",
+   "name": "Halftone Pop",
+   "size": 0,
+   "cover": "assets/effects/Art/Halftone%20Pop.webp?v=1a8474b1e461c0ba",
+   "meta": {
+    "glsl": "float lum(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }\nvec3 fx(vec2 uv) {\n  float cell = max(5.0, size.x / 110.0); vec2 q = rot(uv * size, 0.45) / cell; vec2 c2 = rot((floor(q) + 0.5) * cell, -0.45) / size; vec3 c = S(c2); float g = lum(c);\n  float r = sqrt(clamp(1.0 - g, 0.0, 1.0)) * 0.72; float dot2 = smoothstep(r + 0.07, r - 0.07, length(fract(q) - 0.5)); vec3 flat2 = clamp(saturateC(S(uv), 1.9), 0.0, 1.0);\n  flat2 = floor(flat2 * 3.0 + 0.5) / 3.0; vec3 paper = mix(flat2, vec3(1.0, 0.97, 0.88), 0.35); return mix(paper, flat2 * vec3(0.3, 0.2, 0.42), dot2 * 0.85); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-effect-art-kaleidoscope",
+   "kind": "effect",
+   "category": "Art",
+   "name": "Kaleidoscope",
+   "size": 0,
+   "cover": "assets/effects/Art/Kaleidoscope.webp?v=598c6d0332e63079",
+   "meta": {
+    "glsl": "vec3 fx(vec2 uv) {\n  vec2 v = (uv - 0.5) * vec2(ratio, 1.0); float a = atan(v.y, v.x) + t * 0.25; float r = length(v); float seg = PI / 3.0; a = abs(mod(a, seg) - seg * 0.5) - t * 0.08;\n  vec2 q = vec2(cos(a), sin(a)) * r * 0.9 + vec2(0.06 * sin(t * 0.4), 0.0); q = q / vec2(ratio, 1.0) + 0.5; q = abs(mod(q, 2.0) - 1.0); q = 1.0 - abs(1.0 - q); return S(q); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-effect-art-oil-paint",
+   "kind": "effect",
+   "category": "Art",
+   "name": "Oil Paint",
+   "size": 0,
+   "cover": "assets/effects/Art/Oil%20Paint.webp?v=deede1469d43f499",
+   "meta": {
+    "glsl": "vec3 fx(vec2 uv) {\n  vec2 o = vec2(max(1.6, size.x / 420.0)) / size; float a = sin(uv.x * 21.0 + cos(uv.y * 17.0) * 2.0) * 1.6; vec2 d = vec2(cos(a), sin(a)); vec3 best = vec3(0.0); float w = 0.0; vec3 c0 = S(uv);\n  for (int i = -4; i <= 4; i++) { for (int j = -1; j <= 1; j++) { vec2 q = d * float(i) + vec2(-d.y, d.x) * float(j) * 1.3; vec3 c = S(uv + q * o); float k = exp(-dot(c - c0, c - c0) * 9.0); best += c * k; w += k; } }\n  vec3 c = best / w; vec3 s = S(uv + vec2(-d.y, d.x) * o * 1.6) - S(uv - vec2(-d.y, d.x) * o * 1.6); float bump = dot(s, vec3(0.5)); \n  return clamp(saturateC(c, 1.35) + bump * 0.45, 0.0, 1.0); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-effect-art-pencil-sketch",
+   "kind": "effect",
+   "category": "Art",
+   "name": "Pencil Sketch",
+   "size": 0,
+   "cover": "assets/effects/Art/Pencil%20Sketch.webp?v=9577c7379751e7ff",
+   "meta": {
+    "glsl": "float h2(vec2 q) { return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); }\nfloat vn(vec2 q) { vec2 i = floor(q); vec2 f = fract(q); f = f * f * (3.0 - 2.0 * f);\n  return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y); }\nfloat fbm(vec2 q) { return vn(q) * 0.5 + vn(q * 2.03 + 7.1) * 0.27 + vn(q * 4.1 + 3.7) * 0.15 + vn(q * 8.2) * 0.08; }\nfloat lum(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }\nvec3 fx(vec2 uv) {\n  vec2 o = vec2(max(1.0, size.x / 760.0)) / size; float g = lum(S(uv)); float s = 0.0;\n  for (int i = 0; i < 8; i++) { float a = float(i) * 0.7854; s += lum(S(uv + vec2(cos(a), sin(a)) * o * 4.0)); }\n  float line = clamp(g / max(s / 8.0, 0.02), 0.0, 1.0); line = smoothstep(0.62, 0.99, line); vec2 q = uv * size / max(1.0, size.x / 640.0); float fr = floor(t * 6.0);\n  float h = sin((q.x + q.y) * 0.95 + vn(q * 0.05 + fr) * 3.0) * 0.5 + 0.5; float h3 = sin((q.x - q.y) * 0.95 + vn(q * 0.05 - fr) * 3.0) * 0.5 + 0.5;\n  float tone = mix(1.0, 0.45 + 0.55 * h, smoothstep(0.55, 0.25, g)) * mix(1.0, 0.4 + 0.6 * h3, smoothstep(0.3, 0.08, g)); float paper = 0.94 + 0.06 * vn(q * 0.7);\n  return mix(vec3(0.16, 0.17, 0.2), vec3(0.98, 0.97, 0.94), line * tone) * paper; }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-effect-film-and-retro-old-film",
+   "kind": "effect",
+   "category": "Film and Retro",
+   "name": "Old Film",
+   "size": 0,
+   "cover": "assets/effects/Film%20and%20Retro/Old%20Film.webp?v=536a725568296688",
+   "meta": {
+    "glsl": "float h2(vec2 q) { return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); }\nfloat vn(vec2 q) { vec2 i = floor(q); vec2 f = fract(q); f = f * f * (3.0 - 2.0 * f);\n  return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y); }\nfloat fbm(vec2 q) { return vn(q) * 0.5 + vn(q * 2.03 + 7.1) * 0.27 + vn(q * 4.1 + 3.7) * 0.15 + vn(q * 8.2) * 0.08; }\nfloat lum(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }\nvec3 fx(vec2 uv) {\n  float fr = floor(t * 14.0); vec2 q = uv + vec2(h2(vec2(fr, 1.0)) - 0.5, h2(vec2(fr, 2.0)) - 0.5) * 0.006 * amt;\n  float g = lum(S(q)); vec3 c = mix(vec3(g), S(q), 0.12) * vec3(1.1, 0.96, 0.74) * (0.92 + 0.12 * h2(vec2(fr, 3.0)));\n  c += (h2(floor(uv * size * 0.5) + fr) - 0.5) * 0.13;\n  for (int i = 0; i < 3; i++) { float x = h2(vec2(fr * 0.25 - fract(fr * 0.25), float(i) + 5.0)); float on = step(0.45, h2(vec2(fr, float(i) + 11.0)));\n    c += smoothstep(0.0016, 0.0, abs(uv.x - x - sin(uv.y * 5.0) * 0.001)) * on * 0.4; }\n  vec2 sp = vec2(uv.x * ratio, uv.y) * 6.0; vec2 id = floor(sp) + fr * 3.0; float dust = smoothstep(0.09, 0.03, length(fract(sp) - 0.2 - 0.6 * vec2(h2(id), h2(id + 1.0)))) * step(0.94, h2(id + 4.0));\n  c -= dust * 0.6; vec2 v = uv - 0.5; return clamp(c * (1.0 - dot(v, v) * 1.25), 0.0, 1.0); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-effect-film-and-retro-retro-tv",
+   "kind": "effect",
+   "category": "Film and Retro",
+   "name": "Retro TV",
+   "size": 0,
+   "cover": "assets/effects/Film%20and%20Retro/Retro%20TV.webp?v=e17ef3cda5a93317",
+   "meta": {
+    "glsl": "float h2(vec2 q) { return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); }\nfloat vn(vec2 q) { vec2 i = floor(q); vec2 f = fract(q); f = f * f * (3.0 - 2.0 * f);\n  return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y); }\nfloat fbm(vec2 q) { return vn(q) * 0.5 + vn(q * 2.03 + 7.1) * 0.27 + vn(q * 4.1 + 3.7) * 0.15 + vn(q * 8.2) * 0.08; }\nvec3 fx(vec2 uv) {\n  vec2 v = uv - 0.5; vec2 q = uv + v * dot(v, v) * 0.28; if (!in01(q)) return vec3(0.0);\n  float roll = smoothstep(0.08, 0.0, abs(fract(q.y - t * 0.16) - 0.5)); q.x += (h2(vec2(floor(q.y * 160.0), floor(t * 20.0))) - 0.5) * 0.012 * roll * amt;\n  vec3 c = vec3(S(q + vec2(0.0028, 0.0)).r, S(q).g, S(q - vec2(0.0028, 0.0)).b); float line = 0.84 + 0.16 * sin(q.y * 720.0);\n  float m = mod(floor(q.x * size.x / max(1.0, size.x / 640.0)), 3.0); vec3 mask = m < 0.5 ? vec3(1.12, 0.92, 0.92) : m < 1.5 ? vec3(0.92, 1.12, 0.92) : vec3(0.92, 0.92, 1.12);\n  c = c * line * mask * 1.16 + roll * 0.05; vec2 e = smoothstep(vec2(0.0), vec2(0.03), q) * smoothstep(vec2(0.0), vec2(0.03), 1.0 - q); return clamp(c * e.x * e.y, 0.0, 1.0); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-effect-film-and-retro-super-8",
+   "kind": "effect",
+   "category": "Film and Retro",
+   "name": "Super 8",
+   "size": 0,
+   "cover": "assets/effects/Film%20and%20Retro/Super%208.webp?v=dd4827d579dea6eb",
+   "meta": {
+    "glsl": "float h2(vec2 q) { return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); }\nfloat vn(vec2 q) { vec2 i = floor(q); vec2 f = fract(q); f = f * f * (3.0 - 2.0 * f);\n  return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y); }\nfloat fbm(vec2 q) { return vn(q) * 0.5 + vn(q * 2.03 + 7.1) * 0.27 + vn(q * 4.1 + 3.7) * 0.15 + vn(q * 8.2) * 0.08; }\nvec3 fx(vec2 uv) {\n  float fr = floor(t * 16.0); vec2 q = uv + vec2(0.0, (h2(vec2(fr, 2.0)) - 0.5) * 0.008); vec3 c = S(q); c = pow(c, vec3(0.92, 1.0, 1.12)); c = mix(vec3(0.07, 0.04, 0.05), vec3(1.0, 0.95, 0.82), c);\n  c += (h2(floor(uv * size * 0.45) + fr * 1.3) - 0.5) * 0.09; vec2 v = abs(uv - 0.5) * vec2(ratio, 1.0); vec2 b2 = vec2(ratio, 1.0) * 0.5 - 0.035; vec2 d = max(v - b2 + 0.07, 0.0);\n  float leak = smoothstep(0.55, 0.0, uv.x + 0.3 * vn(vec2(uv.y * 2.0, t))) * step(0.72, vn(vec2(t * 0.8, 3.0))); c += leak * vec3(0.7, 0.25, 0.05) * amt;\n  return clamp(c, 0.0, 1.0) * smoothstep(0.078, 0.066, length(d)); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-effect-glitch-and-colour-chroma-pulse",
+   "kind": "effect",
+   "category": "Glitch and Colour",
+   "name": "Chroma Pulse",
+   "size": 0,
+   "cover": "assets/effects/Glitch%20and%20Colour/Chroma%20Pulse.webp?v=f8880e0d8fbbd2ab",
+   "meta": {
+    "glsl": "vec3 fx(vec2 uv) {\n  float beat = exp(-fract(t * 1.7) * 5.0); vec2 v = uv - 0.5; float d = (0.006 + 0.045 * beat) * amt; float z = 1.0 - 0.04 * beat;\n  vec2 q = v * z + 0.5; return vec3(S(q - v * d * 1.6).r, S(q).g, S(q + v * d * 1.6).b); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-effect-glitch-and-colour-data-mosh",
+   "kind": "effect",
+   "category": "Glitch and Colour",
+   "name": "Data Mosh",
+   "size": 0,
+   "cover": "assets/effects/Glitch%20and%20Colour/Data%20Mosh.webp?v=2e99ae29b5c511ab",
+   "meta": {
+    "glsl": "float h2(vec2 q) { return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); }\nfloat vn(vec2 q) { vec2 i = floor(q); vec2 f = fract(q); f = f * f * (3.0 - 2.0 * f);\n  return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y); }\nfloat fbm(vec2 q) { return vn(q) * 0.5 + vn(q * 2.03 + 7.1) * 0.27 + vn(q * 4.1 + 3.7) * 0.15 + vn(q * 8.2) * 0.08; }\nvec3 fx(vec2 uv) {\n  float fr = floor(t * 9.0); float burst = step(0.35, h2(vec2(floor(t * 2.2), 4.0))); vec2 q = uv; float sh = 0.0;\n  for (int i = 0; i < 3; i++) { float f = float(i); vec2 g = vec2(3.0 + f * 4.0, 7.0 + f * 9.0); vec2 id = floor(uv * g); float n = h2(id + fr + f * 17.0); if (n > 0.86) { q.x += (h2(id + fr * 1.7) - 0.5) * 0.22 * burst * amt; sh += 0.012; } }\n  vec3 c = vec3(S(q + vec2(sh * burst, 0.0)).r, S(q).g, S(q - vec2(sh * burst, 0.0)).b); float bar = step(0.985, h2(vec2(floor(uv.y * 60.0), fr))) * burst; return clamp(mix(c, vec3(0.25, 1.0, 0.72), bar * 0.55), 0.0, 1.0); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-effect-glitch-and-colour-night-vision",
+   "kind": "effect",
+   "category": "Glitch and Colour",
+   "name": "Night Vision",
+   "size": 0,
+   "cover": "assets/effects/Glitch%20and%20Colour/Night%20Vision.webp?v=f361abc5258b4fd4",
+   "meta": {
+    "glsl": "float h2(vec2 q) { return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); }\nfloat vn(vec2 q) { vec2 i = floor(q); vec2 f = fract(q); f = f * f * (3.0 - 2.0 * f);\n  return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y); }\nfloat fbm(vec2 q) { return vn(q) * 0.5 + vn(q * 2.03 + 7.1) * 0.27 + vn(q * 4.1 + 3.7) * 0.15 + vn(q * 8.2) * 0.08; }\nfloat lum(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }\nvec3 fx(vec2 uv) {\n  float g = pow(lum(S(uv)), 0.72) * 1.15; g += (h2(floor(uv * size * 0.5) + floor(t * 20.0)) - 0.5) * 0.2; g *= 0.9 + 0.1 * sin(uv.y * 620.0); vec2 v = (uv - 0.5) * vec2(ratio, 1.0);\n  float e = smoothstep(0.62, 0.44, length(v)); vec2 a = abs(v); float cross2 = (step(a.x, 0.0014) * step(0.03, a.y) + step(a.y, 0.0014) * step(0.03, a.x)) * step(max(a.x, a.y), 0.09);\n  return clamp(vec3(0.12, 1.0, 0.36) * g + cross2 * vec3(0.5, 1.0, 0.6), 0.0, 1.0) * mix(0.1, 1.0, e); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-effect-glitch-and-colour-rainbow-prism",
+   "kind": "effect",
+   "category": "Glitch and Colour",
+   "name": "Rainbow Prism",
+   "size": 0,
+   "cover": "assets/effects/Glitch%20and%20Colour/Rainbow%20Prism.webp?v=05d22a475f39925c",
+   "meta": {
+    "glsl": "float h2(vec2 q) { return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); }\nfloat vn(vec2 q) { vec2 i = floor(q); vec2 f = fract(q); f = f * f * (3.0 - 2.0 * f);\n  return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y); }\nfloat fbm(vec2 q) { return vn(q) * 0.5 + vn(q * 2.03 + 7.1) * 0.27 + vn(q * 4.1 + 3.7) * 0.15 + vn(q * 8.2) * 0.08; }\nvec3 fx(vec2 uv) {\n  float w = vn(vec2(uv.x * 2.0 + t * 0.15, uv.y * 2.0)); vec2 d = vec2(0.012, 0.004) * amt * (0.5 + w); vec3 c = vec3(S(uv + d).r, S(uv).g, S(uv - d).b);\n  float b2 = uv.x * 0.9 + uv.y * 0.55 + w * 0.35 - t * 0.09; vec3 r = 0.5 + 0.5 * cos(6.2832 * (b2 * 1.4 + vec3(0.0, 0.33, 0.67))); float band = smoothstep(0.35, 0.95, sin(b2 * 7.5) * 0.5 + 0.5);\n  return clamp(1.0 - (1.0 - c) * (1.0 - r * band * 0.42), 0.0, 1.0); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-effect-glitch-and-colour-thermal-cam",
+   "kind": "effect",
+   "category": "Glitch and Colour",
+   "name": "Thermal Cam",
+   "size": 0,
+   "cover": "assets/effects/Glitch%20and%20Colour/Thermal%20Cam.webp?v=534d66a447c25eda",
+   "meta": {
+    "glsl": "float lum(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }\nvec3 fx(vec2 uv) {\n  float g = clamp(pow(lum(S(uv)), 0.9), 0.0, 1.0); vec3 c = mix(vec3(0.03, 0.0, 0.2), vec3(0.45, 0.02, 0.6), smoothstep(0.0, 0.3, g)); c = mix(c, vec3(0.95, 0.2, 0.22), smoothstep(0.25, 0.5, g));\n  c = mix(c, vec3(1.0, 0.72, 0.1), smoothstep(0.48, 0.76, g)); c = mix(c, vec3(1.0, 1.0, 0.86), smoothstep(0.76, 1.0, g)); return c * (0.96 + 0.04 * sin(uv.y * 500.0)); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-effect-glow-and-light-bokeh-lights",
+   "kind": "effect",
+   "category": "Glow and Light",
+   "name": "Bokeh Lights",
+   "size": 0,
+   "cover": "assets/effects/Glow%20and%20Light/Bokeh%20Lights.webp?v=787eedb1fc0e2f14",
+   "meta": {
+    "glsl": "float h2(vec2 q) { return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); }\nfloat vn(vec2 q) { vec2 i = floor(q); vec2 f = fract(q); f = f * f * (3.0 - 2.0 * f);\n  return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y); }\nfloat fbm(vec2 q) { return vn(q) * 0.5 + vn(q * 2.03 + 7.1) * 0.27 + vn(q * 4.1 + 3.7) * 0.15 + vn(q * 8.2) * 0.08; }\nvec3 fx(vec2 uv) {\n  vec3 c = S(uv); vec3 add = vec3(0.0);\n  for (int k = 0; k < 3; k++) { float f = float(k); vec2 q = vec2(uv.x * ratio + sin(t * 0.2 + f) * 0.1, uv.y + t * (0.02 + 0.015 * f)) * (2.4 + f * 1.5) + f * 4.7;\n    vec2 id = floor(q); vec2 d = q - id - 0.5 - (vec2(h2(id), h2(id + 4.0)) - 0.5) * 0.44; float r = 0.13 + 0.13 * h2(id + 8.0); float l = length(d);\n    float disc = smoothstep(r, r - 0.03, l) * (0.45 + 0.55 * smoothstep(r * 0.55, r, l)); float on = step(0.45, h2(id + 2.0)) * (0.55 + 0.45 * sin(t * 1.3 + h2(id) * 6.28));\n    add += disc * on * (0.55 + 0.45 * cos(6.2832 * (h2(id + 6.0) * 0.45 + vec3(0.0, 0.15, 0.4)))) * 0.42; }\n  return clamp(1.0 - (1.0 - c * 0.92) * (1.0 - clamp(add * amt, 0.0, 1.0)), 0.0, 1.0); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-effect-glow-and-light-dream-glow",
+   "kind": "effect",
+   "category": "Glow and Light",
+   "name": "Dream Glow",
+   "size": 0,
+   "cover": "assets/effects/Glow%20and%20Light/Dream%20Glow.webp?v=c5a79f45186e082f",
+   "meta": {
+    "glsl": "vec3 fx(vec2 uv) {\n  vec3 c = S(uv); vec3 g = vec3(0.0); float r = 0.018 * amt;\n  for (int i = 0; i < 16; i++) { float a = float(i) * 2.39996; float d = sqrt((float(i) + 0.5) / 16.0) * r;\n    vec3 s = S(uv + vec2(cos(a) / ratio, sin(a)) * d * 1.8); g += s * s; }\n  g /= 16.0; float breathe = 0.9 + 0.1 * sin(t * 1.6);\n  vec3 o = 1.0 - (1.0 - c) * (1.0 - g * vec3(1.0, 0.86, 0.92) * 0.85 * breathe);\n  return clamp(mix(o, o * vec3(1.05, 0.98, 1.04), 0.7), 0.0, 1.0); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-effect-glow-and-light-light-leak",
+   "kind": "effect",
+   "category": "Glow and Light",
+   "name": "Light Leak",
+   "size": 0,
+   "cover": "assets/effects/Glow%20and%20Light/Light%20Leak.webp?v=b9a80d86db3e0133",
+   "meta": {
+    "glsl": "float h2(vec2 q) { return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); }\nfloat vn(vec2 q) { vec2 i = floor(q); vec2 f = fract(q); f = f * f * (3.0 - 2.0 * f);\n  return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y); }\nfloat fbm(vec2 q) { return vn(q) * 0.5 + vn(q * 2.03 + 7.1) * 0.27 + vn(q * 4.1 + 3.7) * 0.15 + vn(q * 8.2) * 0.08; }\nvec3 fx(vec2 uv) {\n  vec3 c = S(uv); float w = vn(vec2(uv.y * 1.6 + t * 0.25, t * 0.35));\n  float side = smoothstep(0.62, 0.0, uv.x + w * 0.42 - 0.12 + 0.1 * sin(t * 0.7));\n  float right = smoothstep(0.5, 1.25, uv.x + vn(vec2(uv.y * 2.2 - t * 0.2, 5.0 + t * 0.2)) * 0.45 - 0.08 * sin(t * 0.9));\n  vec3 leak = side * mix(vec3(1.0, 0.24, 0.06), vec3(1.0, 0.72, 0.25), side) + right * vec3(1.0, 0.36, 0.3) * 0.55;\n  return clamp(1.0 - (1.0 - c) * (1.0 - clamp(leak * amt * 0.85, 0.0, 1.0)), 0.0, 1.0); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-effect-glow-and-light-neon-edge",
+   "kind": "effect",
+   "category": "Glow and Light",
+   "name": "Neon Edge",
+   "size": 0,
+   "cover": "assets/effects/Glow%20and%20Light/Neon%20Edge.webp?v=2061a71999478b44",
+   "meta": {
+    "glsl": "float lum(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }\nvec3 fx(vec2 uv) {\n  vec2 o = vec2(max(1.5, size.x / 640.0)) / size;\n  float gx = lum(S(uv + vec2(o.x, 0.0))) - lum(S(uv - vec2(o.x, 0.0)));\n  float gy = lum(S(uv + vec2(0.0, o.y))) - lum(S(uv - vec2(0.0, o.y)));\n  float e = smoothstep(0.04, 0.3, length(vec2(gx, gy)));\n  vec2 w = o * 3.0;\n  float far = abs(lum(S(uv + w)) - lum(S(uv - w))) + abs(lum(S(uv + vec2(w.x, -w.y))) - lum(S(uv + vec2(-w.x, w.y))));\n  vec3 ink = 0.55 + 0.45 * cos(6.2832 * (uv.x * 0.6 + uv.y * 0.35 - t * 0.12 + vec3(0.0, 0.36, 0.62)));\n  return clamp(S(uv) * 0.22 + ink * (e * 1.25 + far * 0.55) * amt, 0.0, 1.0); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-effect-glow-and-light-star-glints",
+   "kind": "effect",
+   "category": "Glow and Light",
+   "name": "Star Glints",
+   "size": 0,
+   "cover": "assets/effects/Glow%20and%20Light/Star%20Glints.webp?v=e47ba4fa1255e2f1",
+   "meta": {
+    "glsl": "float h2(vec2 q) { return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); }\nfloat vn(vec2 q) { vec2 i = floor(q); vec2 f = fract(q); f = f * f * (3.0 - 2.0 * f);\n  return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y); }\nfloat fbm(vec2 q) { return vn(q) * 0.5 + vn(q * 2.03 + 7.1) * 0.27 + vn(q * 4.1 + 3.7) * 0.15 + vn(q * 8.2) * 0.08; }\nfloat lum(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }\nvec3 fx(vec2 uv) {\n  vec3 c = S(uv); vec2 g = vec2(ratio, 1.0) * 7.0; vec3 add = vec3(0.0);\n  for (int k = 0; k < 2; k++) { float s = 1.0 + float(k) * 0.7; vec2 q = uv * g * s; vec2 id = floor(q);\n    vec2 at = vec2(h2(id + 3.0), h2(id + 9.0)) * 0.6 + 0.2; vec2 d = q - id - at;\n    float on = pow(max(0.0, sin(t * 2.2 + h2(id) * 6.2832)), 6.0) * smoothstep(0.42, 0.75, lum(S((id + at) / g / s)) + h2(id + 21.0) * 0.3);\n    float ray = exp(-abs(d.x) * 42.0) * exp(-abs(d.y) * 7.5) + exp(-abs(d.y) * 42.0) * exp(-abs(d.x) * 7.5) + exp(-dot(d, d) * 260.0);\n    add += ray * on * mix(vec3(1.0, 0.93, 0.75), vec3(0.8, 0.92, 1.0), h2(id + 5.0)); }\n  return clamp(c + add * amt, 0.0, 1.0); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-effect-lens-cinema-bars",
+   "kind": "effect",
+   "category": "Lens",
+   "name": "Cinema Bars",
+   "size": 0,
+   "cover": "assets/effects/Lens/Cinema%20Bars.webp?v=27d3b2c3626f5740",
+   "meta": {
+    "glsl": "vec3 fx(vec2 uv) {\n  float b2 = 0.115 * smoothstep(0.0, 0.18, p); vec2 q = (uv - 0.5) * (1.0 - 0.05 * p) + 0.5; vec3 c = S(q); float g = dot(c, vec3(0.299, 0.587, 0.114));\n  c = mix(c * vec3(0.86, 1.0, 1.1), c * vec3(1.12, 1.0, 0.86), smoothstep(0.2, 0.75, g)); c = clamp((c - 0.5) * 1.12 + 0.49, 0.0, 1.0); return c * step(b2, uv.y) * step(uv.y, 1.0 - b2); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-effect-lens-stage-spotlight",
+   "kind": "effect",
+   "category": "Lens",
+   "name": "Stage Spotlight",
+   "size": 0,
+   "cover": "assets/effects/Lens/Stage%20Spotlight.webp?v=d73da4bb9e16c557",
+   "meta": {
+    "glsl": "vec3 fx(vec2 uv) {\n  vec2 at = vec2(0.5 + 0.2 * sin(t * 0.7), 0.52 + 0.08 * sin(t * 1.1)); vec2 v = (uv - at) * vec2(ratio, 1.15); float l = smoothstep(0.42, 0.2, length(v));\n  float beam = smoothstep(0.0, 1.0, uv.y / max(at.y, 0.1)); float x = mix(0.5, at.x, beam); float cone = smoothstep(0.02 + 0.3 * beam / ratio, 0.0, abs(uv.x - x)) * step(uv.y, at.y) * 0.16;\n  return clamp(S(uv) * (0.14 + 1.06 * l) * mix(vec3(0.75, 0.82, 1.1), vec3(1.08, 1.02, 0.9), l) + cone * vec3(1.0, 0.93, 0.76), 0.0, 1.0); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-effect-lens-tilt-shift",
+   "kind": "effect",
+   "category": "Lens",
+   "name": "Tilt Shift",
+   "size": 0,
+   "cover": "assets/effects/Lens/Tilt%20Shift.webp?v=337ab92095677227",
+   "meta": {
+    "glsl": "vec3 fx(vec2 uv) {\n  float d = smoothstep(0.1, 0.46, abs(uv.y - 0.56)) * 0.02 * amt; vec3 c = vec3(0.0); float w = 0.0;\n  for (int i = 0; i < 24; i++) { float a = float(i) * 2.39996; float r = sqrt((float(i) + 0.5) / 24.0); vec3 s = S(uv + vec2(cos(a) / ratio, sin(a)) * r * d); float k = 1.0 + dot(s, vec3(0.6)); c += s * k; w += k; }\n  return clamp((saturateC(c / w, 1.45) - 0.5) * 1.1 + 0.52, 0.0, 1.0); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-effect-weather-heat-haze",
+   "kind": "effect",
+   "category": "Weather",
+   "name": "Heat Haze",
+   "size": 0,
+   "cover": "assets/effects/Weather/Heat%20Haze.webp?v=34e9b6a1968af347",
+   "meta": {
+    "glsl": "float h2(vec2 q) { return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); }\nfloat vn(vec2 q) { vec2 i = floor(q); vec2 f = fract(q); f = f * f * (3.0 - 2.0 * f);\n  return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y); }\nfloat fbm(vec2 q) { return vn(q) * 0.5 + vn(q * 2.03 + 7.1) * 0.27 + vn(q * 4.1 + 3.7) * 0.15 + vn(q * 8.2) * 0.08; }\nvec3 fx(vec2 uv) {\n  float up = smoothstep(0.0, 0.9, uv.y); vec2 w = vec2(vn(vec2(uv.x * 9.0, uv.y * 14.0 + t * 2.6)) - 0.5, vn(vec2(uv.x * 11.0 + 4.0, uv.y * 12.0 + t * 3.1)) - 0.5);\n  vec3 c = S(uv + w * 0.02 * up * amt); return clamp(c * mix(vec3(1.0), vec3(1.12, 1.0, 0.84), up * 0.8) + vec3(0.05, 0.02, 0.0) * up, 0.0, 1.0); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-effect-weather-morning-fog",
+   "kind": "effect",
+   "category": "Weather",
+   "name": "Morning Fog",
+   "size": 0,
+   "cover": "assets/effects/Weather/Morning%20Fog.webp?v=d2ed035feca16f52",
+   "meta": {
+    "glsl": "float h2(vec2 q) { return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); }\nfloat vn(vec2 q) { vec2 i = floor(q); vec2 f = fract(q); f = f * f * (3.0 - 2.0 * f);\n  return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y); }\nfloat fbm(vec2 q) { return vn(q) * 0.5 + vn(q * 2.03 + 7.1) * 0.27 + vn(q * 4.1 + 3.7) * 0.15 + vn(q * 8.2) * 0.08; }\nvec3 fx(vec2 uv) {\n  vec2 q = vec2(uv.x * ratio, uv.y) * 2.2; float f = fbm(q + vec2(t * 0.12, 0.0) + fbm(q * 0.8 - vec2(t * 0.07, 2.0)));\n  float low = smoothstep(0.05, 1.0, uv.y); float d = clamp(smoothstep(0.3, 0.72, f) * (0.35 + 0.65 * low) * 0.85 * min(amt, 1.15), 0.0, 0.92);\n  return mix(S(uv), vec3(0.9, 0.93, 0.96), d); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-effect-weather-rainy-window",
+   "kind": "effect",
+   "category": "Weather",
+   "name": "Rainy Window",
+   "size": 0,
+   "cover": "assets/effects/Weather/Rainy%20Window.webp?v=3e4943dec4f75d7f",
+   "meta": {
+    "glsl": "float h2(vec2 q) { return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); }\nfloat vn(vec2 q) { vec2 i = floor(q); vec2 f = fract(q); f = f * f * (3.0 - 2.0 * f);\n  return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y); }\nfloat fbm(vec2 q) { return vn(q) * 0.5 + vn(q * 2.03 + 7.1) * 0.27 + vn(q * 4.1 + 3.7) * 0.15 + vn(q * 8.2) * 0.08; }\nvec3 drops(vec2 p2, float z, float speed) {\n  vec2 q = p2 * vec2(z, z * 0.42); float col = floor(q.x); q.y -= t * speed * (0.5 + h2(vec2(col, 2.0))) - h2(vec2(col, 7.0)) * 9.0; vec2 id = floor(q); vec2 f = fract(q) - 0.5;\n  float n = h2(id + 1.7); vec2 at = vec2((n - 0.5) * 0.5, sin(t * (0.6 + n) + n * 6.0) * 0.12); vec2 d = (f - at) * vec2(1.0, 2.38);\n  float r = 0.18 + 0.14 * h2(id + 4.0); float m = smoothstep(r, r * 0.6, length(d)) * step(0.3, h2(id + 9.0));\n  float tail = smoothstep(0.05, 0.0, abs(f.x - at.x)) * step(f.y, at.y) * smoothstep(-0.5, at.y, f.y) * 0.35 * step(0.3, h2(id + 9.0));\n  return vec3(d / r * m, max(m, tail)); }\nvec3 fx(vec2 uv) {\n  vec2 p2 = vec2(uv.x * ratio, uv.y); vec3 a = drops(p2, 5.5, 0.24); vec3 b2 = drops(p2 + 3.1, 11.0, 0.13);\n  vec2 n = a.xy + b2.xy * 0.6; float m = clamp(a.z + b2.z, 0.0, 1.0); vec3 soft = vec3(0.0);\n  for (int i = 0; i < 12; i++) { float an = float(i) * 2.39996; float d = sqrt((float(i) + 0.5) / 12.0) * 0.012; soft += S(uv + vec2(cos(an) / ratio, sin(an)) * d); }\n  soft = soft / 12.0 * vec3(0.86, 0.93, 1.0); vec3 sharp = S(uv - n * 0.12) * 1.12; vec3 c = mix(soft, sharp, m);\n  return clamp(c + m * smoothstep(0.5, 0.95, dot(n, vec2(-0.6, -0.7))) * 0.5, 0.0, 1.0); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-effect-weather-snowfall",
+   "kind": "effect",
+   "category": "Weather",
+   "name": "Snowfall",
+   "size": 0,
+   "cover": "assets/effects/Weather/Snowfall.webp?v=b4e86bd26656b194",
+   "meta": {
+    "glsl": "float h2(vec2 q) { return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); }\nfloat vn(vec2 q) { vec2 i = floor(q); vec2 f = fract(q); f = f * f * (3.0 - 2.0 * f);\n  return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y); }\nfloat fbm(vec2 q) { return vn(q) * 0.5 + vn(q * 2.03 + 7.1) * 0.27 + vn(q * 4.1 + 3.7) * 0.15 + vn(q * 8.2) * 0.08; }\nvec3 fx(vec2 uv) {\n  vec3 c = S(uv); float snow = 0.0;\n  for (int k = 0; k < 5; k++) { float f = float(k); float z = 5.0 + f * 4.0;\n    vec2 q = vec2(uv.x * ratio + sin(uv.y * 3.0 + t * 0.6 + f * 1.7) * 0.03, uv.y - t * (0.26 - f * 0.032)) * z + f * 13.7; vec2 id = floor(q);\n    vec2 d = q - id - 0.5 - (vec2(h2(id), h2(id + 3.3)) - 0.5) * 0.6; float r = 0.05 + 0.09 * h2(id + 7.0);\n    snow += smoothstep(r, r * 0.25, length(d)) * step(0.35, h2(id + 1.9)) * (1.0 - f * 0.13); }\n  c = mix(c, c * vec3(0.9, 0.97, 1.08) + 0.02, 0.7);\n  return clamp(c + snow * 0.85 * min(amt, 1.4), 0.0, 1.0); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
    "id": "hub-filter-mood-candy",
    "kind": "filter",
    "category": "Mood",
@@ -248,6 +536,128 @@
    "added": "2026-12-30"
   },
   {
+   "id": "hub-lut-cinema-bleach",
+   "kind": "lut",
+   "category": "Cinema",
+   "name": "Bleach",
+   "url": "assets/luts/Cinema/Bleach.cube?v=4d74bd6bb33b3385",
+   "size": 103203,
+   "cover": "assets/luts/Cinema/Bleach.webp?v=4eacf0ffa01df03b",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-lut-cinema-night-blue",
+   "kind": "lut",
+   "category": "Cinema",
+   "name": "Night Blue",
+   "url": "assets/luts/Cinema/Night%20Blue.cube?v=b73b75bad0f484b6",
+   "size": 103207,
+   "cover": "assets/luts/Cinema/Night%20Blue.webp?v=2553c81bf3a524a3",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-lut-cinema-noir-silver",
+   "kind": "lut",
+   "category": "Cinema",
+   "name": "Noir Silver",
+   "url": "assets/luts/Cinema/Noir%20Silver.cube?v=67bd2228ea056138",
+   "size": 103208,
+   "cover": "assets/luts/Cinema/Noir%20Silver.webp?v=c1181408aefa712f",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-lut-cinema-teal-and-orange",
+   "kind": "lut",
+   "category": "Cinema",
+   "name": "Teal and Orange",
+   "url": "assets/luts/Cinema/Teal%20and%20Orange.cube?v=ac96b2b13bd93a8d",
+   "size": 103212,
+   "cover": "assets/luts/Cinema/Teal%20and%20Orange.webp?v=3db4591cedcb5cc2",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-lut-everyday-clean-bright",
+   "kind": "lut",
+   "category": "Everyday",
+   "name": "Clean Bright",
+   "url": "assets/luts/Everyday/Clean%20Bright.cube?v=ea6236c9046f22dd",
+   "size": 103209,
+   "cover": "assets/luts/Everyday/Clean%20Bright.webp?v=cf9bf47bd761f23a",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-lut-everyday-fresh-green",
+   "kind": "lut",
+   "category": "Everyday",
+   "name": "Fresh Green",
+   "url": "assets/luts/Everyday/Fresh%20Green.cube?v=bcf08c7c1861e44d",
+   "size": 103208,
+   "cover": "assets/luts/Everyday/Fresh%20Green.webp?v=6a40a4c60b49b4f8",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-lut-everyday-golden-hour",
+   "kind": "lut",
+   "category": "Everyday",
+   "name": "Golden Hour",
+   "url": "assets/luts/Everyday/Golden%20Hour.cube?v=d92b27c26a9f1e19",
+   "size": 103208,
+   "cover": "assets/luts/Everyday/Golden%20Hour.webp?v=9fbd3d43aee5ef9e",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-lut-film-faded-film",
+   "kind": "lut",
+   "category": "Film",
+   "name": "Faded Film",
+   "url": "assets/luts/Film/Faded%20Film.cube?v=ba73bd1a9a06e060",
+   "size": 103207,
+   "cover": "assets/luts/Film/Faded%20Film.webp?v=5aec7dce1bab02de",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-lut-film-pink-dusk",
+   "kind": "lut",
+   "category": "Film",
+   "name": "Pink Dusk",
+   "url": "assets/luts/Film/Pink%20Dusk.cube?v=6b529ad9d1cd15af",
+   "size": 103206,
+   "cover": "assets/luts/Film/Pink%20Dusk.webp?v=542a941a09e51cb2",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-lut-film-warm-print",
+   "kind": "lut",
+   "category": "Film",
+   "name": "Warm Print",
+   "url": "assets/luts/Film/Warm%20Print.cube?v=cb3eb83577131e43",
+   "size": 103207,
+   "cover": "assets/luts/Film/Warm%20Print.webp?v=ef32e64b81e249be",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-music-calm-still-water",
+   "kind": "music",
+   "category": "Calm",
+   "name": "Still Water",
+   "url": "assets/music/Calm/Still%20Water.m4a?v=4744c821493209e3",
+   "size": 592584,
+   "meta": {
+    "duration": 36.02
+   },
+   "added": "2026-12-30"
+  },
+  {
    "id": "hub-music-cinematic-slow-dawn",
    "kind": "music",
    "category": "Cinematic",
@@ -256,6 +666,18 @@
    "size": 527736,
    "meta": {
     "duration": 32.02
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-music-dance-midnight-trap",
+   "kind": "music",
+   "category": "Dance",
+   "name": "Midnight Trap",
+   "url": "assets/music/Dance/Midnight%20Trap.m4a?v=117d80213c4ce655",
+   "size": 458532,
+   "meta": {
+    "duration": 27.02
    },
    "added": "2026-12-30"
   },
@@ -271,6 +693,54 @@
     "artist": "PineMaster",
     "license": "Free to use in videos made with PineMaster",
     "featured": true
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-music-epic-summit",
+   "kind": "music",
+   "category": "Epic",
+   "name": "Summit",
+   "url": "assets/music/Epic/Summit.m4a?v=2d17092e2a7c2019",
+   "size": 485659,
+   "meta": {
+    "duration": 30.02
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-music-happy-hop-along",
+   "kind": "music",
+   "category": "Happy",
+   "name": "Hop Along",
+   "url": "assets/music/Happy/Hop%20Along.m4a?v=23eeef28d0be5376",
+   "size": 386295,
+   "meta": {
+    "duration": 24.02
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-music-lo-fi-rainy-desk",
+   "kind": "music",
+   "category": "Lo-Fi",
+   "name": "Rainy Desk",
+   "url": "assets/music/Lo-Fi/Rainy%20Desk.m4a?v=5d38b97e9c361588",
+   "size": 483612,
+   "meta": {
+    "duration": 29.02
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-music-nepali-pahad-ko-bato",
+   "kind": "music",
+   "category": "Nepali",
+   "name": "Pahad ko Bato",
+   "url": "assets/music/Nepali/Pahad%20ko%20Bato.m4a?v=2c5bea985302885f",
+   "size": 434690,
+   "meta": {
+    "duration": 26.52
    },
    "added": "2026-12-30"
   },
@@ -339,6 +809,42 @@
    "added": "2026-12-30"
   },
   {
+   "id": "hub-sfx-alert-countdown",
+   "kind": "sfx",
+   "category": "Alert",
+   "name": "Countdown",
+   "url": "assets/sfx/Alert/Countdown.m4a?v=23c96845dab588f6",
+   "size": 20711,
+   "meta": {
+    "duration": 3.72
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sfx-alert-notification",
+   "kind": "sfx",
+   "category": "Alert",
+   "name": "Notification",
+   "url": "assets/sfx/Alert/Notification.m4a?v=d48e3d37d8840f03",
+   "size": 15684,
+   "meta": {
+    "duration": 1.12
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sfx-alert-wrong-buzz",
+   "kind": "sfx",
+   "category": "Alert",
+   "name": "Wrong Buzz",
+   "url": "assets/sfx/Alert/Wrong%20Buzz.m4a?v=0492e9550484ca6b",
+   "size": 10764,
+   "meta": {
+    "duration": 0.62
+   },
+   "added": "2026-12-30"
+  },
+  {
    "id": "hub-sfx-bell-ding",
    "kind": "sfx",
    "category": "Bell",
@@ -363,6 +869,102 @@
    "added": "2026-12-30"
   },
   {
+   "id": "hub-sfx-camera-focus-beep",
+   "kind": "sfx",
+   "category": "Camera",
+   "name": "Focus Beep",
+   "url": "assets/sfx/Camera/Focus%20Beep.m4a?v=4d832e39c625deaa",
+   "size": 5206,
+   "meta": {
+    "duration": 0.52
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sfx-camera-shutter",
+   "kind": "sfx",
+   "category": "Camera",
+   "name": "Shutter",
+   "url": "assets/sfx/Camera/Shutter.m4a?v=20dc618c0ef42ab4",
+   "size": 5269,
+   "meta": {
+    "duration": 0.44
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sfx-click-mouse-click",
+   "kind": "sfx",
+   "category": "Click",
+   "name": "Mouse Click",
+   "url": "assets/sfx/Click/Mouse%20Click.m4a?v=e1c58d7683346d15",
+   "size": 2902,
+   "meta": {
+    "duration": 0.22
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sfx-click-typing",
+   "kind": "sfx",
+   "category": "Click",
+   "name": "Typing",
+   "url": "assets/sfx/Click/Typing.m4a?v=2a329955965c2445",
+   "size": 25090,
+   "meta": {
+    "duration": 1.62
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sfx-crowd-applause",
+   "kind": "sfx",
+   "category": "Crowd",
+   "name": "Applause",
+   "url": "assets/sfx/Crowd/Applause.m4a?v=73ca208e9ecc449b",
+   "size": 39373,
+   "meta": {
+    "duration": 2.62
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sfx-funny-boing",
+   "kind": "sfx",
+   "category": "Funny",
+   "name": "Boing",
+   "url": "assets/sfx/Funny/Boing.m4a?v=15f80b1000232a74",
+   "size": 13943,
+   "meta": {
+    "duration": 0.92
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sfx-funny-drum-joke",
+   "kind": "sfx",
+   "category": "Funny",
+   "name": "Drum Joke",
+   "url": "assets/sfx/Funny/Drum%20Joke.m4a?v=f08f2b2644e01d78",
+   "size": 28062,
+   "meta": {
+    "duration": 1.72
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sfx-funny-sad-slide",
+   "kind": "sfx",
+   "category": "Funny",
+   "name": "Sad Slide",
+   "url": "assets/sfx/Funny/Sad%20Slide.m4a?v=78047f2bbb5e1eee",
+   "size": 36013,
+   "meta": {
+    "duration": 2.22
+   },
+   "added": "2026-12-30"
+  },
+  {
    "id": "hub-sfx-hit-deep-boom",
    "kind": "sfx",
    "category": "Hit",
@@ -375,6 +977,18 @@
    "added": "2026-12-30"
   },
   {
+   "id": "hub-sfx-hit-heartbeat",
+   "kind": "sfx",
+   "category": "Hit",
+   "name": "Heartbeat",
+   "url": "assets/sfx/Hit/Heartbeat.m4a?v=fa31b4d7dca4f005",
+   "size": 19145,
+   "meta": {
+    "duration": 2.32
+   },
+   "added": "2026-12-30"
+  },
+  {
    "id": "hub-sfx-hit-riser",
    "kind": "sfx",
    "category": "Hit",
@@ -383,6 +997,66 @@
    "size": 33422,
    "meta": {
     "duration": 2.02
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sfx-magic-level-up",
+   "kind": "sfx",
+   "category": "Magic",
+   "name": "Level Up",
+   "url": "assets/sfx/Magic/Level%20Up.m4a?v=64eaa63699b17692",
+   "size": 22251,
+   "meta": {
+    "duration": 1.52
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sfx-magic-sparkle",
+   "kind": "sfx",
+   "category": "Magic",
+   "name": "Sparkle",
+   "url": "assets/sfx/Magic/Sparkle.m4a?v=c37c3f284cb6cd40",
+   "size": 29724,
+   "meta": {
+    "duration": 1.82
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sfx-nature-birds",
+   "kind": "sfx",
+   "category": "Nature",
+   "name": "Birds",
+   "url": "assets/sfx/Nature/Birds.m4a?v=9abd657a262906d4",
+   "size": 32002,
+   "meta": {
+    "duration": 3.02
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sfx-nature-rain",
+   "kind": "sfx",
+   "category": "Nature",
+   "name": "Rain",
+   "url": "assets/sfx/Nature/Rain.m4a?v=76300c45faffc785",
+   "size": 98394,
+   "meta": {
+    "duration": 6.02
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sfx-nature-thunder",
+   "kind": "sfx",
+   "category": "Nature",
+   "name": "Thunder",
+   "url": "assets/sfx/Nature/Thunder.m4a?v=e2220c3f39c345c3",
+   "size": 65730,
+   "meta": {
+    "duration": 4.02
    },
    "added": "2026-12-30"
   },
@@ -419,6 +1093,18 @@
    "size": 6739,
    "meta": {
     "duration": 0.37
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sfx-whoosh-glitch",
+   "kind": "sfx",
+   "category": "Whoosh",
+   "name": "Glitch",
+   "url": "assets/sfx/Whoosh/Glitch.m4a?v=14504f4b086d3b44",
+   "size": 11097,
+   "meta": {
+    "duration": 0.72
    },
    "added": "2026-12-30"
   },
@@ -523,6 +1209,72 @@
    "added": "2026-12-30"
   },
   {
+   "id": "hub-sticker-creator-like",
+   "kind": "sticker",
+   "category": "Creator",
+   "name": "Like",
+   "url": "assets/stickers/Creator/Like.png?v=51dfb6d2fa808545",
+   "size": 18540,
+   "cover": "thumbs/hub-sticker-creator-like.webp?v=90cd8905114feb0a",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-creator-live-badge",
+   "kind": "sticker",
+   "category": "Creator",
+   "name": "Live Badge",
+   "url": "assets/stickers/Creator/Live%20Badge.png?v=1eb72f2f678059fb",
+   "size": 12845,
+   "cover": "thumbs/hub-sticker-creator-live-badge.webp?v=7731987e6fb3f57a",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-creator-new-video",
+   "kind": "sticker",
+   "category": "Creator",
+   "name": "New Video",
+   "url": "assets/stickers/Creator/New%20Video.png?v=8666ecaf128aee37",
+   "size": 31982,
+   "cover": "thumbs/hub-sticker-creator-new-video.webp?v=bad2533b436e2528",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-creator-sale-tag",
+   "kind": "sticker",
+   "category": "Creator",
+   "name": "Sale Tag",
+   "url": "assets/stickers/Creator/Sale%20Tag.png?v=afed925271cb04d7",
+   "size": 42563,
+   "cover": "thumbs/hub-sticker-creator-sale-tag.webp?v=8d208d335a635ea5",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-creator-subscribe-bell",
+   "kind": "sticker",
+   "category": "Creator",
+   "name": "Subscribe Bell",
+   "url": "assets/stickers/Creator/Subscribe%20Bell.png?v=e29fccd0af21a71a",
+   "size": 19066,
+   "cover": "thumbs/hub-sticker-creator-subscribe-bell.webp?v=22f7b400149f6528",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-creator-swipe-up",
+   "kind": "sticker",
+   "category": "Creator",
+   "name": "Swipe Up",
+   "url": "assets/stickers/Creator/Swipe%20Up.png?v=471681d5d3de8dab",
+   "size": 20962,
+   "cover": "thumbs/hub-sticker-creator-swipe-up.webp?v=1bb0d16e16b51a58",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
    "id": "hub-sticker-cute-friends-happy-cloud",
    "kind": "sticker",
    "category": "Cute Friends",
@@ -589,6 +1341,204 @@
    "url": "assets/stickers/Cute%20Friends/Sunny.png?v=69c12eac8b9aec62",
    "size": 20984,
    "cover": "thumbs/hub-sticker-cute-friends-sunny.webp?v=80ac961bfc0e143a",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-nepal-dhaka-topi",
+   "kind": "sticker",
+   "category": "Nepal",
+   "name": "Dhaka Topi",
+   "url": "assets/stickers/Nepal/Dhaka%20Topi.png?v=8d6907a3f1464968",
+   "size": 21497,
+   "cover": "thumbs/hub-sticker-nepal-dhaka-topi.webp?v=95c83cac26d044a2",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-nepal-dhanyabad",
+   "kind": "sticker",
+   "category": "Nepal",
+   "name": "Dhanyabad",
+   "url": "assets/stickers/Nepal/Dhanyabad.png?v=d3ec639f04d57142",
+   "size": 19345,
+   "cover": "thumbs/hub-sticker-nepal-dhanyabad.webp?v=9772eb2c4ac7074f",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-nepal-himal-sticker",
+   "kind": "sticker",
+   "category": "Nepal",
+   "name": "Himal Sticker",
+   "url": "assets/stickers/Nepal/Himal%20Sticker.png?v=ba62535b89893437",
+   "size": 33095,
+   "cover": "thumbs/hub-sticker-nepal-himal-sticker.webp?v=46824803c1b0e90a",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-nepal-jhakkas",
+   "kind": "sticker",
+   "category": "Nepal",
+   "name": "Jhakkas",
+   "url": "assets/stickers/Nepal/Jhakkas.png?v=f97d7fc238e9c756",
+   "size": 52541,
+   "cover": "thumbs/hub-sticker-nepal-jhakkas.webp?v=970f2fe9958ba384",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-nepal-laligurans-flower",
+   "kind": "sticker",
+   "category": "Nepal",
+   "name": "Laligurans Flower",
+   "url": "assets/stickers/Nepal/Laligurans%20Flower.png?v=0eb3333723814659",
+   "size": 30346,
+   "cover": "thumbs/hub-sticker-nepal-laligurans-flower.webp?v=967f046592d7bfbb",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-nepal-momo-plate",
+   "kind": "sticker",
+   "category": "Nepal",
+   "name": "Momo Plate",
+   "url": "assets/stickers/Nepal/Momo%20Plate.png?v=367d32e2926e2020",
+   "size": 28353,
+   "cover": "thumbs/hub-sticker-nepal-momo-plate.webp?v=1ee5d941fd16b50f",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-party-balloon-bunch",
+   "kind": "sticker",
+   "category": "Party",
+   "name": "Balloon Bunch",
+   "url": "assets/stickers/Party/Balloon%20Bunch.png?v=32373443b4434192",
+   "size": 28550,
+   "cover": "thumbs/hub-sticker-party-balloon-bunch.webp?v=00f7811e565ffd35",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-party-birthday-cake",
+   "kind": "sticker",
+   "category": "Party",
+   "name": "Birthday Cake",
+   "url": "assets/stickers/Party/Birthday%20Cake.png?v=cd4d874935f10669",
+   "size": 8239,
+   "cover": "thumbs/hub-sticker-party-birthday-cake.webp?v=8042e6144e537564",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-party-crown",
+   "kind": "sticker",
+   "category": "Party",
+   "name": "Crown",
+   "url": "assets/stickers/Party/Crown.png?v=86f1a624fd12aee4",
+   "size": 24674,
+   "cover": "thumbs/hub-sticker-party-crown.webp?v=358e9b57924115ee",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-party-gift-box",
+   "kind": "sticker",
+   "category": "Party",
+   "name": "Gift Box",
+   "url": "assets/stickers/Party/Gift%20Box.png?v=ecd6d24a8afc27a1",
+   "size": 15199,
+   "cover": "thumbs/hub-sticker-party-gift-box.webp?v=1a121fa9d155709a",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-party-party-popper",
+   "kind": "sticker",
+   "category": "Party",
+   "name": "Party Popper",
+   "url": "assets/stickers/Party/Party%20Popper.png?v=712cfc8507a032ea",
+   "size": 28785,
+   "cover": "thumbs/hub-sticker-party-party-popper.webp?v=36bb7d02d5bc0d9c",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-party-trophy",
+   "kind": "sticker",
+   "category": "Party",
+   "name": "Trophy",
+   "url": "assets/stickers/Party/Trophy.png?v=9f34d9e8c93b4e7a",
+   "size": 18585,
+   "cover": "thumbs/hub-sticker-party-trophy.webp?v=f9ec6d265f8283e8",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-reactions-cool",
+   "kind": "sticker",
+   "category": "Reactions",
+   "name": "Cool",
+   "url": "assets/stickers/Reactions/Cool.png?v=ec37175fe223006f",
+   "size": 23429,
+   "cover": "thumbs/hub-sticker-reactions-cool.webp?v=7c90a30fe9d606f2",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-reactions-crying",
+   "kind": "sticker",
+   "category": "Reactions",
+   "name": "Crying",
+   "url": "assets/stickers/Reactions/Crying.png?v=af6ee78c485b2eca",
+   "size": 24257,
+   "cover": "thumbs/hub-sticker-reactions-crying.webp?v=6609fa9bd29a84b8",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-reactions-heart-eyes",
+   "kind": "sticker",
+   "category": "Reactions",
+   "name": "Heart Eyes",
+   "url": "assets/stickers/Reactions/Heart%20Eyes.png?v=73c8bf1fdbf5b303",
+   "size": 21986,
+   "cover": "thumbs/hub-sticker-reactions-heart-eyes.webp?v=01467decb59b4bc9",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-reactions-laughing",
+   "kind": "sticker",
+   "category": "Reactions",
+   "name": "Laughing",
+   "url": "assets/stickers/Reactions/Laughing.png?v=33651522261650e1",
+   "size": 24872,
+   "cover": "thumbs/hub-sticker-reactions-laughing.webp?v=6713d73818563240",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-reactions-on-fire",
+   "kind": "sticker",
+   "category": "Reactions",
+   "name": "On Fire",
+   "url": "assets/stickers/Reactions/On%20Fire.png?v=989b5b8b855d7d2c",
+   "size": 23166,
+   "cover": "thumbs/hub-sticker-reactions-on-fire.webp?v=4f903c182a113cbe",
+   "meta": {},
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-sticker-reactions-shocked",
+   "kind": "sticker",
+   "category": "Reactions",
+   "name": "Shocked",
+   "url": "assets/stickers/Reactions/Shocked.png?v=db8e6142fb60e8cc",
+   "size": 23648,
+   "cover": "thumbs/hub-sticker-reactions-shocked.webp?v=bb27e6096f06dafd",
    "meta": {},
    "added": "2026-12-30"
   },
@@ -706,6 +1656,715 @@
     "duration": 10,
     "film": "assets/templates/City/City%20Lights/film.mp4?v=7235d09794d3ed57",
     "music": "assets/templates/City/City%20Lights/music.m4a?v=1cf8defefef65d66"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-textstyle-metal-fire",
+   "kind": "textstyle",
+   "category": "Metal",
+   "name": "Fire",
+   "size": 0,
+   "cover": "assets/textstyles/Metal/Fire.webp?v=f1a837459b2ab927",
+   "meta": {
+    "style": {
+     "font": "Anton",
+     "color": "#FF8A1E",
+     "gradient": "#FFF7B0,#FFC021,#FF5A14,#B3140B",
+     "glowOn": true,
+     "glowColor": "#FF4A0A",
+     "glowSize": 20,
+     "glowSpread": 10,
+     "outlineOn": true,
+     "outlineColor": "#5A0E05",
+     "outlineWeight": 7
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-textstyle-metal-gold",
+   "kind": "textstyle",
+   "category": "Metal",
+   "name": "Gold",
+   "size": 0,
+   "cover": "assets/textstyles/Metal/Gold.webp?v=503ad2609216d12e",
+   "meta": {
+    "style": {
+     "font": "Abril Fatface",
+     "color": "#F2C14E",
+     "gradient": "#FFF6C9,#F2C14E,#A8670B,#FFE08A",
+     "outlineOn": true,
+     "outlineColor": "#5B3403",
+     "outlineWeight": 8,
+     "extrude": 3,
+     "extrudeColor": "#5B3403",
+     "shadowOn": true,
+     "shadowColor": "#80000000",
+     "shadowDistance": 8,
+     "shadowSize": 8
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-textstyle-metal-ice",
+   "kind": "textstyle",
+   "category": "Metal",
+   "name": "Ice",
+   "size": 0,
+   "cover": "assets/textstyles/Metal/Ice.webp?v=a6b39d34a1e34c29",
+   "meta": {
+    "style": {
+     "font": "Russo One",
+     "color": "#9FE4FF",
+     "gradient": "#FFFFFF,#BDEBFF,#4BA8F0,#E3F7FF",
+     "outlineOn": true,
+     "outlineColor": "#0D3C73",
+     "outlineWeight": 9,
+     "glowOn": true,
+     "glowColor": "#7FD4FF",
+     "glowSize": 16,
+     "glowSpread": 4
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-textstyle-metal-silver",
+   "kind": "textstyle",
+   "category": "Metal",
+   "name": "Silver",
+   "size": 0,
+   "cover": "assets/textstyles/Metal/Silver.webp?v=74ae806bf014ee85",
+   "meta": {
+    "style": {
+     "font": "Playfair Display",
+     "bold": true,
+     "color": "#D7DEE6",
+     "gradient": "#FFFFFF,#C2CCD6,#6E7B88,#F2F6FA",
+     "outlineOn": true,
+     "outlineColor": "#2B343D",
+     "outlineWeight": 7,
+     "extrude": 3,
+     "extrudeColor": "#2B343D"
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-textstyle-neon-neon-blue",
+   "kind": "textstyle",
+   "category": "Neon",
+   "name": "Neon Blue",
+   "size": 0,
+   "cover": "assets/textstyles/Neon/Neon%20Blue.webp?v=8649ad97ee0d2d5b",
+   "meta": {
+    "style": {
+     "font": "Righteous",
+     "color": "#E8FBFF",
+     "glowOn": true,
+     "glowColor": "#18B8FF",
+     "glowSize": 26,
+     "glowSpread": 22,
+     "outlineOn": true,
+     "outlineColor": "#66D9FF",
+     "outlineWeight": 4
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-textstyle-neon-neon-green",
+   "kind": "textstyle",
+   "category": "Neon",
+   "name": "Neon Green",
+   "size": 0,
+   "cover": "assets/textstyles/Neon/Neon%20Green.webp?v=d7b41bcfc94a960c",
+   "meta": {
+    "style": {
+     "font": "Pacifico",
+     "color": "#F1FFF8",
+     "glowOn": true,
+     "glowColor": "#2BF59A",
+     "glowSize": 28,
+     "glowSpread": 22
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-textstyle-neon-neon-pink",
+   "kind": "textstyle",
+   "category": "Neon",
+   "name": "Neon Pink",
+   "size": 0,
+   "cover": "assets/textstyles/Neon/Neon%20Pink.webp?v=ff2b948707f6cefa",
+   "meta": {
+    "style": {
+     "font": "Monoton",
+     "color": "#FFE3F4",
+     "glowOn": true,
+     "glowColor": "#FF2E9A",
+     "glowSize": 30,
+     "glowSpread": 20
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-textstyle-nepali-dashain",
+   "kind": "textstyle",
+   "category": "Nepali",
+   "name": "Dashain",
+   "size": 0,
+   "cover": "assets/textstyles/Nepali/Dashain.webp?v=3a60ae1b7eec7e35",
+   "meta": {
+    "style": {
+     "font": "Tillana Nepali",
+     "bold": true,
+     "color": "#FFD23F",
+     "gradient": "#FFF3B0,#FFB01F,#E0401B",
+     "outlineOn": true,
+     "outlineColor": "#7A0E12",
+     "outlineWeight": 16,
+     "extrude": 5,
+     "extrudeColor": "#7A0E12"
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-textstyle-nepali-himal",
+   "kind": "textstyle",
+   "category": "Nepali",
+   "name": "Himal",
+   "size": 0,
+   "cover": "assets/textstyles/Nepali/Himal.webp?v=4bcfec91a81473d8",
+   "meta": {
+    "style": {
+     "font": "Yatra One Nepali",
+     "color": "#8CC9FF",
+     "gradient": "#FFFFFF,#CFEAFF,#4E8FD8",
+     "outlineOn": true,
+     "outlineColor": "#0E2C57",
+     "outlineWeight": 12,
+     "extrude": 4,
+     "extrudeColor": "#0E2C57"
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-textstyle-nepali-laligurans",
+   "kind": "textstyle",
+   "category": "Nepali",
+   "name": "Laligurans",
+   "size": 0,
+   "cover": "assets/textstyles/Nepali/Laligurans.webp?v=f616088925528e82",
+   "meta": {
+    "style": {
+     "font": "Rozha One Nepali",
+     "color": "#FF3D6E",
+     "gradient": "#FFC2D1,#FF3D6E,#A80C3A",
+     "outlineOn": true,
+     "outlineColor": "#FFFFFF",
+     "outlineWeight": 10,
+     "outline2": 12,
+     "outline2Color": "#5E0A25"
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-textstyle-party-birthday",
+   "kind": "textstyle",
+   "category": "Party",
+   "name": "Birthday",
+   "size": 0,
+   "cover": "assets/textstyles/Party/Birthday.webp?v=5a9f32c5d4f61746",
+   "meta": {
+    "style": {
+     "font": "Lobster",
+     "color": "#FFC83D",
+     "gradient": "#FFF3A6,#FFC83D,#FF7A2F",
+     "outlineOn": true,
+     "outlineColor": "#4B1E78",
+     "outlineWeight": 20,
+     "extrude": 6,
+     "extrudeColor": "#A63BE0"
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-textstyle-party-candy-pop",
+   "kind": "textstyle",
+   "category": "Party",
+   "name": "Candy Pop",
+   "size": 0,
+   "cover": "assets/textstyles/Party/Candy%20Pop.webp?v=78b80f7680271f7e",
+   "meta": {
+    "style": {
+     "font": "Luckiest Guy",
+     "color": "#FF5FA2",
+     "gradient": "#FFD1E8,#FF5FA2,#E0218A",
+     "outlineOn": true,
+     "outlineColor": "#FFFFFF",
+     "outlineWeight": 16,
+     "outline2": 8,
+     "outline2Color": "#7A1560",
+     "extrude": 5,
+     "extrudeColor": "#7A1560"
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-textstyle-party-mint-bubble",
+   "kind": "textstyle",
+   "category": "Party",
+   "name": "Mint Bubble",
+   "size": 0,
+   "cover": "assets/textstyles/Party/Mint%20Bubble.webp?v=b6f0c5f64159e264",
+   "meta": {
+    "style": {
+     "font": "Fredoka",
+     "bold": true,
+     "color": "#3FE6A6",
+     "gradient": "#E9FFF6,#86F8C9,#22B67F",
+     "outlineOn": true,
+     "outlineColor": "#063B28",
+     "outlineWeight": 18,
+     "outline2": 14,
+     "outline2Color": "#FFFFFF"
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-textstyle-title-block-3d",
+   "kind": "textstyle",
+   "category": "Title",
+   "name": "Block 3D",
+   "size": 0,
+   "cover": "assets/textstyles/Title/Block%203D.webp?v=fda5371024693268",
+   "meta": {
+    "style": {
+     "font": "Bungee",
+     "color": "#FFFFFF",
+     "gradient": "#FFFFFF,#DDE7EE",
+     "extrude": 11,
+     "extrudeColor": "#1E6BFF",
+     "outlineOn": true,
+     "outlineColor": "#0B2A6B",
+     "outlineWeight": 6
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-textstyle-title-comic-hit",
+   "kind": "textstyle",
+   "category": "Title",
+   "name": "Comic Hit",
+   "size": 0,
+   "cover": "assets/textstyles/Title/Comic%20Hit.webp?v=06a3807a95275a27",
+   "meta": {
+    "style": {
+     "font": "Bangers",
+     "color": "#FFE14A",
+     "gradient": "#FFF27A,#FFC21A",
+     "outlineOn": true,
+     "outlineColor": "#111111",
+     "outlineWeight": 20,
+     "extrude": 7,
+     "extrudeColor": "#E5262B",
+     "letterSpacing": 8
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-textstyle-title-film-title",
+   "kind": "textstyle",
+   "category": "Title",
+   "name": "Film Title",
+   "size": 0,
+   "cover": "assets/textstyles/Title/Film%20Title.webp?v=10bc9747b04797f0",
+   "meta": {
+    "style": {
+     "font": "Cormorant Garamond",
+     "bold": true,
+     "color": "#F6EAD2",
+     "letterSpacing": 26,
+     "shadowOn": true,
+     "shadowColor": "#B3000000",
+     "shadowDistance": 4,
+     "shadowSize": 12
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-textstyle-title-retro-80s",
+   "kind": "textstyle",
+   "category": "Title",
+   "name": "Retro 80s",
+   "size": 0,
+   "cover": "assets/textstyles/Title/Retro%2080s.webp?v=938ab97051d8f503",
+   "meta": {
+    "style": {
+     "font": "Black Ops One",
+     "color": "#FF6AD5",
+     "gradient": "#2DE2FF,#7A5CFF,#FF4FC3,#FFC371",
+     "outlineOn": true,
+     "outlineColor": "#FFFFFF",
+     "outlineWeight": 6,
+     "outline2": 9,
+     "outline2Color": "#2A0A52",
+     "glowOn": true,
+     "glowColor": "#A83CFF",
+     "glowSize": 18,
+     "glowSpread": 4
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-textstyle-title-sticker-white",
+   "kind": "textstyle",
+   "category": "Title",
+   "name": "Sticker White",
+   "size": 0,
+   "cover": "assets/textstyles/Title/Sticker%20White.webp?v=1698724b3d927b02",
+   "meta": {
+    "style": {
+     "font": "Poppins",
+     "bold": true,
+     "color": "#14242E",
+     "outline2": 34,
+     "outline2Color": "#FFFFFF",
+     "shadowOn": true,
+     "shadowColor": "#66000000",
+     "shadowDistance": 5,
+     "shadowSize": 8,
+     "outlineOn": true,
+     "outlineColor": "#14242E",
+     "outlineWeight": 1
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-transition-camera-aperture",
+   "kind": "transition",
+   "category": "Camera",
+   "name": "Aperture",
+   "size": 0,
+   "cover": "assets/transitions/Camera/Aperture.webp?v=c8c1e092e39b2353",
+   "meta": {
+    "glsl": "vec3 design(vec2 uv) {\n  float open = abs(k - 0.5) * 2.0; open = open * open * (3.0 - 2.0 * open); vec2 v = (uv - 0.5) * vec2(ratio, 1.0); float a = atan(v.y, v.x) + (1.0 - open) * 1.2; float seg = PI * 2.0 / 7.0; float m = mod(a, seg) - seg * 0.5;\n  float d = length(v) * cos(m) - open * length(vec2(ratio, 1.0)) * 0.56; vec3 c = k < 0.5 ? A(uv) : B(uv); if (d < 0.0 || k <= 0.0 || k >= 1.0) return c * (1.0 - 0.45 * smoothstep(-0.12, 0.0, d) * (1.0 - open));\n  float edge = smoothstep(0.006, 0.0, abs(length(v) * sin(m) - d * 0.75)); return mix(vec3(0.09, 0.1, 0.12) + 0.06 * m, vec3(0.32, 0.35, 0.4), edge); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-transition-camera-camera-whip",
+   "kind": "transition",
+   "category": "Camera",
+   "name": "Camera Whip",
+   "size": 0,
+   "cover": "assets/transitions/Camera/Camera%20Whip.webp?v=3eff747e6a32a273",
+   "meta": {
+    "glsl": "vec3 design(vec2 uv) {\n  float e = sm(sm(k)); float v = sin(k * PI); float bl = v * v * 0.2; vec3 c = vec3(0.0);\n  for (int i = 0; i < 14; i++) { float x = uv.x + e * 3.0 + (float(i) / 13.0 - 0.5) * bl; float n = floor(x); float f = x - n; f = mod(n, 2.0) < 0.5 ? f : 1.0 - f; vec2 q = vec2(n > 2.5 ? x - 3.0 : f, uv.y); q.x = clamp(q.x, 0.0, 1.0); c += x < 1.5 ? A(q) : B(n > 2.5 ? q : vec2(1.0 - abs(1.0 - mod(3.0 - x, 2.0)), uv.y)); }\n  return k <= 0.0 ? A(uv) : k >= 1.0 ? B(uv) : c / 14.0; }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-transition-camera-rush-in",
+   "kind": "transition",
+   "category": "Camera",
+   "name": "Rush In",
+   "size": 0,
+   "cover": "assets/transitions/Camera/Rush%20In.webp?v=1e07671de12cf1f4",
+   "meta": {
+    "glsl": "vec3 design(vec2 uv) {\n  float e = sm(k); float v = sin(k * PI); vec2 d = uv - 0.5; vec3 c = vec3(0.0); for (int i = 0; i < 16; i++) { float s = float(i) / 15.0 * v * 0.42; vec2 qa = 0.5 + d * (1.0 - e * 0.62) * (1.0 - s); vec2 qb = 0.5 + d * (1.45 - 0.45 * e) * (1.0 - s); qb = 1.0 - abs(1.0 - abs(qb)); c += mix(A(qa), B(clamp(qb, 0.0, 1.0)), smoothstep(0.38, 0.62, k)); }\n  return k <= 0.0 ? A(uv) : k >= 1.0 ? B(uv) : clamp(c / 16.0 + v * v * v * 0.1, 0.0, 1.0); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-transition-camera-sun-sweep",
+   "kind": "transition",
+   "category": "Camera",
+   "name": "Sun Sweep",
+   "size": 0,
+   "cover": "assets/transitions/Camera/Sun%20Sweep.webp?v=7ea4bbdd37bc1457",
+   "meta": {
+    "glsl": "vec3 design(vec2 uv) {\n  float e = k * 1.9 - 0.45; float x = uv.x + (uv.y - 0.5) * 0.35; float d = x - e; vec3 c = mix(B(uv), A(uv), smoothstep(-0.12, 0.12, d)); float l = exp(-d * d * 26.0) + exp(-d * d * 3.5) * 0.4; l *= sin(k * PI); return clamp(1.0 - (1.0 - c) * (1.0 - clamp(l * vec3(1.15, 0.86, 0.5), 0.0, 1.0)), 0.0, 1.0); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-transition-digital-glitch-cut",
+   "kind": "transition",
+   "category": "Digital",
+   "name": "Glitch Cut",
+   "size": 0,
+   "cover": "assets/transitions/Digital/Glitch%20Cut.webp?v=706c0425261e5f85",
+   "meta": {
+    "glsl": "vec3 design(vec2 uv) {\n  float v = sin(k * PI); float fr = floor(k * 13.0); float row = floor(uv.y * 14.0); float n = seeded(row + fr * 31.0); float sh = (seeded(row * 3.0 + fr * 17.0) - 0.5) * 0.5 * v * step(0.45, n); vec2 q = vec2(fract(uv.x + sh), uv.y); float use = step(seeded(floor(uv.y * 8.0) + fr * 7.0) * 0.7 + 0.15, k); float o = 0.03 * v;\n  vec3 a = vec3(A(clamp(q + vec2(o, 0.0), 0.0, 1.0)).r, A(q).g, A(clamp(q - vec2(o, 0.0), 0.0, 1.0)).b); vec3 b2 = vec3(B(clamp(q + vec2(o, 0.0), 0.0, 1.0)).r, B(q).g, B(clamp(q - vec2(o, 0.0), 0.0, 1.0)).b); vec3 c = mix(a, b2, use); c += step(0.93, seeded(floor(uv.y * 70.0) + fr * 3.0)) * v * vec3(0.1, 0.5, 0.4);\n  return k <= 0.0 ? A(uv) : k >= 1.0 ? B(uv) : clamp(c, 0.0, 1.0); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-transition-digital-honeycomb",
+   "kind": "transition",
+   "category": "Digital",
+   "name": "Honeycomb",
+   "size": 0,
+   "cover": "assets/transitions/Digital/Honeycomb.webp?v=dfe6d9e9070a48b2",
+   "meta": {
+    "glsl": "vec3 design(vec2 uv) {\n  vec2 q = vec2(uv.x * ratio, uv.y) * 6.0; vec2 s = vec2(1.0, 1.7320508); vec2 a = mod(q, s) - s * 0.5; vec2 b2 = mod(q - s * 0.5, s) - s * 0.5; vec2 g = dot(a, a) < dot(b2, b2) ? a : b2; vec2 id = q - g; vec2 cuv = id / 6.0 / vec2(ratio, 1.0);\n  float own = sub(k, clamp(cuv.x * 0.45 + cuv.y * 0.2 + seeded(floor(id.x * 2.0 + 0.5) * 3.0 + floor(id.y * 2.0 + 0.5) * 7.0) * 0.08, 0.0, 0.62), clamp(cuv.x * 0.45 + cuv.y * 0.2 + 0.33, 0.3, 1.0)); g = abs(g); float d = max(dot(g, vec2(0.5, 0.8660254)), g.x); float r = sm(own) * 0.54;\n  vec3 c = d < r ? B(uv) : A(uv); float rim = smoothstep(0.045, 0.0, abs(d - r)) * step(0.001, own) * step(own, 0.999); return mix(c, vec3(0.525, 0.973, 0.788), rim); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-transition-digital-liquid-swirl",
+   "kind": "transition",
+   "category": "Digital",
+   "name": "Liquid Swirl",
+   "size": 0,
+   "cover": "assets/transitions/Digital/Liquid%20Swirl.webp?v=7078ce0b1be23c29",
+   "meta": {
+    "glsl": "vec3 design(vec2 uv) {\n  vec2 v = (uv - 0.5) * vec2(ratio, 1.0); float d = length(v); float e = sin(k * PI); float a = e * e * 4.2 * exp(-d * 1.7); vec2 q = rot(v, k < 0.5 ? a : -a); q = q / vec2(ratio, 1.0) + 0.5; q = 1.0 - abs(1.0 - abs(q)); q = clamp(q, 0.0, 1.0); return mix(A(q), B(q), smoothstep(0.4, 0.6, k)); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-transition-digital-pixel-rain",
+   "kind": "transition",
+   "category": "Digital",
+   "name": "Pixel Rain",
+   "size": 0,
+   "cover": "assets/transitions/Digital/Pixel%20Rain.webp?v=5bd5321590346cba",
+   "meta": {
+    "glsl": "vec3 design(vec2 uv) {\n  float n = floor(26.0 * ratio); float col = floor(uv.x * n); float st = seeded(col) * 0.42; float e = sub(k, st, st + 0.56); e = e * e; float cell = 1.0 / 26.0; float y = floor(uv.y / cell) * cell; float front = e * 1.12; if (uv.y < front) { float near = smoothstep(0.32, 0.0, front - uv.y) * step(e, 0.999); vec3 b2 = B(uv); vec3 px2 = B(vec2((col + 0.5) / n, clamp(y + cell * 0.5, 0.0, 1.0))); return mix(b2, px2 * 0.7 + vec3(0.1, 0.34, 0.24), near); }\n  return A(vec2(uv.x, clamp(uv.y - e * 0.2, 0.0, 1.0))); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-transition-digital-prism-split",
+   "kind": "transition",
+   "category": "Digital",
+   "name": "Prism Split",
+   "size": 0,
+   "cover": "assets/transitions/Digital/Prism%20Split.webp?v=04f113043c7bcbd4",
+   "meta": {
+    "glsl": "vec3 design(vec2 uv) {\n  float v = sin(k * PI); float m = sm(k); vec2 d = vec2(0.16, 0.05) * v; float a = v * 0.12; vec2 r1 = rot((uv - 0.5) * vec2(ratio, 1.0), a) / vec2(ratio, 1.0) + 0.5; vec2 r2 = rot((uv - 0.5) * vec2(ratio, 1.0), -a) / vec2(ratio, 1.0) + 0.5; vec2 qr = clamp(r1 + d, 0.0, 1.0); vec2 qb = clamp(r2 - d, 0.0, 1.0);\n  float mr = sub(k, 0.15, 0.65); float mb = sub(k, 0.35, 0.85); return vec3(mix(A(qr).r, B(qr).r, sm(mr)), mix(A(uv).g, B(uv).g, m), mix(A(qb).b, B(qb).b, sm(mb))); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-transition-nature-himal-rise",
+   "kind": "transition",
+   "category": "Nature",
+   "name": "Himal Rise",
+   "size": 0,
+   "cover": "assets/transitions/Nature/Himal%20Rise.webp?v=da8487f9e5eda9e3",
+   "meta": {
+    "glsl": "float h2(vec2 q) { return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); }\nfloat vn(vec2 q) { vec2 i = floor(q); vec2 f = fract(q); f = f * f * (3.0 - 2.0 * f);\n  return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y); }\nfloat fbm(vec2 q) { return vn(q) * 0.5 + vn(q * 2.03 + 7.1) * 0.27 + vn(q * 4.1 + 3.7) * 0.15 + vn(q * 8.2) * 0.08; }\nvec3 design(vec2 uv) {\n  float e = sm(k) * 1.75 - 0.2; vec3 c = A(uv);\n  for (int i = 0; i < 3; i++) { float f = float(i); float x = uv.x * ratio * (1.6 + f * 0.5) + f * 5.3; float n = floor(x); float r = mix(h2(vec2(n, f)), h2(vec2(n + 1.0, f)), fract(x));\n    float top = 1.0 - (e - f * 0.16) + (0.5 - r) * 0.34 - 0.1; if (uv.y > top) { if (i == 2) { c = B(uv); } else { vec3 far = i == 0 ? vec3(0.5, 0.62, 0.78) : vec3(0.2, 0.3, 0.44); float snow = step(uv.y - top, 0.045 + 0.02 * sin(x * 21.0)); c = mix(far, vec3(0.95, 0.97, 1.0), snow); } } }\n  return k >= 0.999 ? B(uv) : c; }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-transition-nature-pine-forest",
+   "kind": "transition",
+   "category": "Nature",
+   "name": "Pine Forest",
+   "size": 0,
+   "cover": "assets/transitions/Nature/Pine%20Forest.webp?v=eb869a01fdd83938",
+   "meta": {
+    "glsl": "float h2(vec2 q) { return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); }\nfloat vn(vec2 q) { vec2 i = floor(q); vec2 f = fract(q); f = f * f * (3.0 - 2.0 * f);\n  return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y); }\nfloat fbm(vec2 q) { return vn(q) * 0.5 + vn(q * 2.03 + 7.1) * 0.27 + vn(q * 4.1 + 3.7) * 0.15 + vn(q * 8.2) * 0.08; }\nfloat tree(vec2 q, float h) { float o = 0.0; for (int i = 0; i < 4; i++) { float f = float(i); float a = h * (1.0 - f * 0.23); float b2 = a - h * 0.42; if (q.y < a && q.y > b2 && abs(q.x) < (a - q.y) * 0.52 * (1.0 - f * 0.12) + 0.0) o = 1.0; } if (abs(q.x) < h * 0.03 && q.y < h * 0.25) o = 1.0; return o; }\nvec3 design(vec2 uv) {\n  float pan = sm(k); vec3 c = k < 0.5 ? A(uv) : B(uv); float dens = sin(k * PI);\n  for (int l = 0; l < 3; l++) { float f = float(l); float x = uv.x * ratio + pan * (1.2 + f * 1.1) + f * 3.0; float w = 0.26 - f * 0.03; float hit = 0.0;\n    for (int s = -2; s <= 2; s++) { float id = floor(x / w) + float(s); float h = (0.75 + 0.45 * h2(vec2(id, f))) * (0.5 + f * 0.32) * dens * 1.25; hit = max(hit, tree(vec2(x - (id + 0.5) * w, 1.02 - uv.y), h)); }\n    vec3 ink = l == 0 ? vec3(0.16, 0.4, 0.36) : l == 1 ? vec3(0.08, 0.25, 0.23) : vec3(0.03, 0.12, 0.12); c = mix(c, ink, hit); }\n  float full = smoothstep(0.34, 0.47, k) * smoothstep(0.66, 0.53, k); return mix(c, vec3(0.03, 0.12, 0.12), full); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-transition-nature-smoke",
+   "kind": "transition",
+   "category": "Nature",
+   "name": "Smoke",
+   "size": 0,
+   "cover": "assets/transitions/Nature/Smoke.webp?v=51279ae4800e088b",
+   "meta": {
+    "glsl": "float h2(vec2 q) { return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); }\nfloat vn(vec2 q) { vec2 i = floor(q); vec2 f = fract(q); f = f * f * (3.0 - 2.0 * f);\n  return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y); }\nfloat fbm(vec2 q) { return vn(q) * 0.5 + vn(q * 2.03 + 7.1) * 0.27 + vn(q * 4.1 + 3.7) * 0.15 + vn(q * 8.2) * 0.08; }\nvec3 design(vec2 uv) {\n  vec2 q = vec2(uv.x * ratio, uv.y) * 2.6; float n = fbm(q + vec2(0.0, k * 1.4) + fbm(q + 3.0) * 1.3); float e = k * 1.5 - 0.25; float m = smoothstep(e + 0.16, e - 0.16, n + (uv.y - 0.5) * -0.25);\n  float s = 1.0 - abs(m * 2.0 - 1.0); vec2 push = vec2(0.0, -0.05) * s; vec3 c = mix(A(clamp(uv + push, 0.0, 1.0)), B(clamp(uv - push, 0.0, 1.0)), m); vec3 o = mix(c, vec3(0.86, 0.88, 0.92), s * 0.72); return k <= 0.0 ? A(uv) : k >= 1.0 ? B(uv) : o; }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-transition-nature-water-drop",
+   "kind": "transition",
+   "category": "Nature",
+   "name": "Water Drop",
+   "size": 0,
+   "cover": "assets/transitions/Nature/Water%20Drop.webp?v=ecea45edf88d72cf",
+   "meta": {
+    "glsl": "vec3 design(vec2 uv) {\n  vec2 v = (uv - 0.5) * vec2(ratio, 1.0); float d = length(v); float r = k * (length(vec2(ratio, 1.0)) * 0.5 + 0.35); float w = d - r; float a = exp(-w * w * 60.0) * (1.0 - k * 0.6);\n  vec2 q = uv + v / max(d, 0.001) / vec2(ratio, 1.0) * sin(w * 42.0) * 0.05 * a; q = clamp(q, 0.0, 1.0); float m = smoothstep(0.03, -0.03, w + 0.16); return clamp(mix(A(q), B(q), k >= 1.0 ? 1.0 : m) + a * max(0.0, cos(w * 42.0)) * 0.18 * step(0.001, k), 0.0, 1.0); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-transition-paper-and-ink-film-roll",
+   "kind": "transition",
+   "category": "Paper and Ink",
+   "name": "Film Roll",
+   "size": 0,
+   "cover": "assets/transitions/Paper%20and%20Ink/Film%20Roll.webp?v=4cfefbbaf3fac063",
+   "meta": {
+    "glsl": "vec3 design(vec2 uv) {\n  float e = sm(sm(k)); float z = 1.0 - 0.24 * sm(sub(k, 0.0, 0.22)) * (1.0 - sm(sub(k, 0.78, 1.0))); vec2 v = (uv - 0.5) / z + 0.5; float g = 1.1; float y = v.y + e * g * 3.0; float n = floor(y / g); float f = y - n * g;\n  float side = abs(v.x - 0.5); if (k <= 0.0) return A(uv); if (k >= 1.0) return B(uv); if (side > 0.5) { float hole = step(0.53, side) * step(side, 0.572) * step(0.28, fract(y * 7.0)) * step(fract(y * 7.0), 0.72); return mix(vec3(0.05), vec3(0.85, 0.83, 0.78), hole); }\n  if (f > 1.0) return vec3(0.05); vec2 q = vec2(v.x, f); float blur = sin(k * PI) * 0.045; vec3 c = vec3(0.0); for (int i = -2; i <= 2; i++) { vec2 s = clamp(q + vec2(0.0, float(i) * blur * 0.5), 0.0, 1.0); c += n < 1.5 ? A(s) : B(s); } return c / 5.0; }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-transition-paper-and-ink-ink-spread",
+   "kind": "transition",
+   "category": "Paper and Ink",
+   "name": "Ink Spread",
+   "size": 0,
+   "cover": "assets/transitions/Paper%20and%20Ink/Ink%20Spread.webp?v=a164cbb9f03fe3a3",
+   "meta": {
+    "glsl": "float h2(vec2 q) { return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); }\nfloat vn(vec2 q) { vec2 i = floor(q); vec2 f = fract(q); f = f * f * (3.0 - 2.0 * f);\n  return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y); }\nfloat fbm(vec2 q) { return vn(q) * 0.5 + vn(q * 2.03 + 7.1) * 0.27 + vn(q * 4.1 + 3.7) * 0.15 + vn(q * 8.2) * 0.08; }\nvec3 design(vec2 uv) {\n  vec2 v = (uv - vec2(0.46, 0.5)) * vec2(ratio, 1.0); float n = fbm(v * 4.0 + 5.0) * 0.6 + fbm(v * 13.0) * 0.16; float r = k * (length(vec2(ratio, 1.0)) * 0.5 + 0.62) - 0.02; float d = length(v) + n * 0.55 - r;\n  float inside = smoothstep(0.012, -0.012, d); float rim = smoothstep(0.1, 0.0, abs(d + 0.03)); vec3 c = mix(A(uv), B(uv), inside); return k >= 1.0 ? B(uv) : k <= 0.0 ? A(uv) : mix(c, vec3(0.05, 0.06, 0.13), rim * 0.88); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-transition-paper-and-ink-paint-brush",
+   "kind": "transition",
+   "category": "Paper and Ink",
+   "name": "Paint Brush",
+   "size": 0,
+   "cover": "assets/transitions/Paper%20and%20Ink/Paint%20Brush.webp?v=713df3a70dc509d3",
+   "meta": {
+    "glsl": "float h2(vec2 q) { return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); }\nfloat vn(vec2 q) { vec2 i = floor(q); vec2 f = fract(q); f = f * f * (3.0 - 2.0 * f);\n  return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y); }\nfloat fbm(vec2 q) { return vn(q) * 0.5 + vn(q * 2.03 + 7.1) * 0.27 + vn(q * 4.1 + 3.7) * 0.15 + vn(q * 8.2) * 0.08; }\nvec3 design(vec2 uv) {\n  float rows = 5.0; float y = uv.y * rows; float id = floor(y); float dir = mod(id, 2.0) < 0.5 ? 1.0 : -1.0; float x = dir > 0.0 ? uv.x : 1.0 - uv.x; float own = sub(k, id * 0.11, 0.52 + id * 0.11);\n  float hair = vn(vec2(uv.y * 190.0, id * 3.0 + x * 2.0)) * 0.14 + vn(vec2(uv.y * 40.0, id)) * 0.1; float e = sm(own) * 1.35 - 0.05; float m = smoothstep(0.015, -0.015, x + hair - e);\n  float wet = smoothstep(0.12, 0.0, abs(x + hair - e)) * step(0.001, own) * step(own, 0.999); vec3 b2 = B(uv); return mix(mix(A(uv), b2, m), b2 * 0.55 + vec3(0.22, 0.5, 0.42), wet * m * 0.7); }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-transition-paper-and-ink-paper-tear",
+   "kind": "transition",
+   "category": "Paper and Ink",
+   "name": "Paper Tear",
+   "size": 0,
+   "cover": "assets/transitions/Paper%20and%20Ink/Paper%20Tear.webp?v=bf7c84e6d1c9f8f4",
+   "meta": {
+    "glsl": "float h2(vec2 q) { return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); }\nfloat vn(vec2 q) { vec2 i = floor(q); vec2 f = fract(q); f = f * f * (3.0 - 2.0 * f);\n  return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y); }\nfloat fbm(vec2 q) { return vn(q) * 0.5 + vn(q * 2.03 + 7.1) * 0.27 + vn(q * 4.1 + 3.7) * 0.15 + vn(q * 8.2) * 0.08; }\nvec3 design(vec2 uv) {\n  float e = sm(k) * 1.4 - 0.2; float n = fbm(vec2(uv.y * 6.0, 2.0)) * 0.12 + vn(vec2(uv.y * 60.0, 1.0)) * 0.012; float x = uv.x + n - 0.09 + (uv.y - 0.5) * 0.12; float d = x - e;\n  vec3 b2 = B(uv); b2 *= 1.0 - 0.5 * smoothstep(-0.09, 0.0, d) * step(d, 0.0) * step(0.001, k); float fiber = 0.022 + 0.014 * vn(vec2(uv.y * 34.0, 8.0)); \n  if (d > fiber) return A(clamp(uv + vec2(0.0, 0.0), 0.0, 1.0)); if (d > 0.0) return vec3(0.96, 0.94, 0.9) * (0.9 + 0.1 * vn(uv * size * 0.4)); return b2; }"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-video-backgrounds-aurora-flow",
+   "kind": "video",
+   "category": "Backgrounds",
+   "name": "Aurora Flow",
+   "url": "assets/videos/Backgrounds/Aurora%20Flow.mp4?v=358f4629e1d62fd6",
+   "size": 522671,
+   "cover": "thumbs/hub-video-backgrounds-aurora-flow.webp?v=c7f48231d22e991b",
+   "meta": {
+    "duration": 6.0
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-video-backgrounds-ink-clouds",
+   "kind": "video",
+   "category": "Backgrounds",
+   "name": "Ink Clouds",
+   "url": "assets/videos/Backgrounds/Ink%20Clouds.mp4?v=29f1d8607d2f8582",
+   "size": 861030,
+   "cover": "thumbs/hub-video-backgrounds-ink-clouds.webp?v=330e0fcdf2b8da13",
+   "meta": {
+    "duration": 6.0
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-video-backgrounds-neon-grid",
+   "kind": "video",
+   "category": "Backgrounds",
+   "name": "Neon Grid",
+   "url": "assets/videos/Backgrounds/Neon%20Grid.mp4?v=bfaa72bee171b90b",
+   "size": 615021,
+   "cover": "thumbs/hub-video-backgrounds-neon-grid.webp?v=365dd8ad8581f58b",
+   "meta": {
+    "duration": 6.0
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-video-backgrounds-soft-waves",
+   "kind": "video",
+   "category": "Backgrounds",
+   "name": "Soft Waves",
+   "url": "assets/videos/Backgrounds/Soft%20Waves.mp4?v=4b981b89a7018ec3",
+   "size": 328517,
+   "cover": "thumbs/hub-video-backgrounds-soft-waves.webp?v=5699459db6d9a20b",
+   "meta": {
+    "duration": 6.0
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-video-overlays-confetti",
+   "kind": "video",
+   "category": "Overlays",
+   "name": "Confetti",
+   "url": "assets/videos/Overlays/Confetti.mp4?v=95888f60aa69faf7",
+   "size": 2835713,
+   "cover": "thumbs/hub-video-overlays-confetti.webp?v=3583e76f64cc4ad0",
+   "meta": {
+    "duration": 6.0,
+    "blend": "Screen"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-video-overlays-gold-dust",
+   "kind": "video",
+   "category": "Overlays",
+   "name": "Gold Dust",
+   "url": "assets/videos/Overlays/Gold%20Dust.mp4?v=3c8388244511892f",
+   "size": 1306617,
+   "cover": "thumbs/hub-video-overlays-gold-dust.webp?v=49cc144c0f46be9a",
+   "meta": {
+    "duration": 6.0,
+    "blend": "Screen"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-video-overlays-light-leak",
+   "kind": "video",
+   "category": "Overlays",
+   "name": "Light Leak",
+   "url": "assets/videos/Overlays/Light%20Leak.mp4?v=d662fe2d591123e5",
+   "size": 631535,
+   "cover": "thumbs/hub-video-overlays-light-leak.webp?v=1572d7105fbeeef4",
+   "meta": {
+    "duration": 6.0,
+    "blend": "Screen"
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-video-overlays-snow",
+   "kind": "video",
+   "category": "Overlays",
+   "name": "Snow",
+   "url": "assets/videos/Overlays/Snow.mp4?v=8451f75ac0b016ef",
+   "size": 1908914,
+   "cover": "thumbs/hub-video-overlays-snow.webp?v=af6b29fb1ebcc44f",
+   "meta": {
+    "duration": 6.0,
+    "blend": "Screen"
    },
    "added": "2026-12-30"
   }
