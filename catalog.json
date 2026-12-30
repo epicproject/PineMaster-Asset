@@ -769,6 +769,392 @@
    "added": "2026-12-30"
   },
   {
+   "id": "hub-object-animals-happy-dog",
+   "kind": "object",
+   "category": "Animals",
+   "name": "Happy dog",
+   "url": "assets/object/Animals/Happy%20dog.webp?v=dc4ee90307fdf7cd",
+   "size": 13944,
+   "cover": "thumbs/hub-object-animals-happy-dog.webp?v=d67b2ce9e72b709f",
+   "meta": {
+    "motion": {
+     "kind": "Alive",
+     "power": 50,
+     "pace": 70,
+     "detail": 50,
+     "seed": 1,
+     "limbs": "0.8400,0.4500,0.9700,0.0800"
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-object-animals-swimming-fish",
+   "kind": "object",
+   "category": "Animals",
+   "name": "Swimming fish",
+   "url": "assets/object/Animals/Swimming%20fish.webp?v=57a74440dc799031",
+   "size": 21784,
+   "cover": "thumbs/hub-object-animals-swimming-fish.webp?v=558806f824e491ef",
+   "meta": {
+    "motion": {
+     "kind": "Swim",
+     "power": 70,
+     "pace": 50,
+     "detail": 30,
+     "seed": 1
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-object-nature-autumn-sway",
+   "kind": "object",
+   "category": "Nature",
+   "name": "Autumn sway",
+   "url": "assets/object/Nature/Autumn%20sway.webp?v=e5955286dc240ac0",
+   "size": 17814,
+   "cover": "thumbs/hub-object-nature-autumn-sway.webp?v=66eaf6dc0af91e2c",
+   "meta": {
+    "motion": {
+     "kind": "Wind",
+     "power": 48,
+     "pace": 45,
+     "detail": 75,
+     "seed": 7
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-object-nature-blossom-breeze",
+   "kind": "object",
+   "category": "Nature",
+   "name": "Blossom breeze",
+   "url": "assets/object/Nature/Blossom%20breeze.webp?v=fbe373f4541017fa",
+   "size": 19082,
+   "cover": "thumbs/hub-object-nature-blossom-breeze.webp?v=4627471ce10df64c",
+   "meta": {
+    "motion": {
+     "kind": "Wind",
+     "power": 42,
+     "pace": 42,
+     "detail": 70,
+     "seed": 3
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-object-nature-dancing-sunflower",
+   "kind": "object",
+   "category": "Nature",
+   "name": "Dancing sunflower",
+   "url": "assets/object/Nature/Dancing%20sunflower.webp?v=d1d56a4d21181de2",
+   "size": 25612,
+   "cover": "thumbs/hub-object-nature-dancing-sunflower.webp?v=841c3581991c9ad3",
+   "meta": {
+    "motion": {
+     "kind": "Wind",
+     "power": 45,
+     "pace": 50,
+     "detail": 40,
+     "seed": 9
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-object-nature-palm-in-the-wind",
+   "kind": "object",
+   "category": "Nature",
+   "name": "Palm in the wind",
+   "url": "assets/object/Nature/Palm%20in%20the%20wind.webp?v=2cf59471698fe062",
+   "size": 27438,
+   "cover": "thumbs/hub-object-nature-palm-in-the-wind.webp?v=730a3f6cdb3c907f",
+   "meta": {
+    "motion": {
+     "kind": "Wind",
+     "power": 78,
+     "pace": 55,
+     "detail": 55,
+     "seed": 4
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-object-nature-rolling-stone",
+   "kind": "object",
+   "category": "Nature",
+   "name": "Rolling stone",
+   "url": "assets/object/Nature/Rolling%20stone.webp?v=c943893a95e30fd4",
+   "size": 12096,
+   "cover": "thumbs/hub-object-nature-rolling-stone.webp?v=781dfb8e20d8f91b",
+   "meta": {
+    "motion": {
+     "kind": "Roll",
+     "power": 30,
+     "pace": 50,
+     "detail": 50,
+     "seed": 1
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-object-nature-windy-tree",
+   "kind": "object",
+   "category": "Nature",
+   "name": "Windy tree",
+   "url": "assets/object/Nature/Windy%20tree.webp?v=c8f7cc06c7c90db6",
+   "size": 17026,
+   "cover": "thumbs/hub-object-nature-windy-tree.webp?v=013ec7ebfc4c42a5",
+   "meta": {
+    "motion": {
+     "kind": "Wind",
+     "power": 55,
+     "pace": 50,
+     "detail": 60,
+     "seed": 1
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-object-nepal-nepal-flag",
+   "kind": "object",
+   "category": "Nepal",
+   "name": "Nepal flag",
+   "url": "assets/object/Nepal/Nepal%20flag.webp?v=a24f1ec9fbbea1cb",
+   "size": 17964,
+   "cover": "thumbs/hub-object-nepal-nepal-flag.webp?v=ea77de471cf80dc1",
+   "meta": {
+    "motion": {
+     "kind": "Flag",
+     "power": 65,
+     "pace": 50,
+     "detail": 50,
+     "seed": 1
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-object-nepal-temple-bell",
+   "kind": "object",
+   "category": "Nepal",
+   "name": "Temple bell",
+   "url": "assets/object/Nepal/Temple%20bell.webp?v=130be8f0282e4969",
+   "size": 14388,
+   "cover": "thumbs/hub-object-nepal-temple-bell.webp?v=6178f6dfa893db71",
+   "meta": {
+    "motion": {
+     "kind": "Swing",
+     "power": 60,
+     "pace": 50,
+     "detail": 45,
+     "seed": 1
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-object-people-waving-boy",
+   "kind": "object",
+   "category": "People",
+   "name": "Waving boy",
+   "url": "assets/object/People/Waving%20boy.webp?v=e161013a10dd648d",
+   "size": 14682,
+   "cover": "thumbs/hub-object-people-waving-boy.webp?v=e12d68455e8daa0d",
+   "meta": {
+    "motion": {
+     "kind": "Alive",
+     "power": 55,
+     "pace": 60,
+     "detail": 50,
+     "seed": 1,
+     "limbs": "0.8122,0.3383,0.9174,0.1094"
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-object-play-flying-balloons",
+   "kind": "object",
+   "category": "Play",
+   "name": "Flying balloons",
+   "url": "assets/object/Play/Flying%20balloons.webp?v=49b1500b38e7609c",
+   "size": 22736,
+   "cover": "thumbs/hub-object-play-flying-balloons.webp?v=c8c6b8a2759600a3",
+   "meta": {
+    "motion": {
+     "kind": "Float",
+     "power": 70,
+     "pace": 50,
+     "detail": 30,
+     "seed": 1
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-object-play-flying-kite",
+   "kind": "object",
+   "category": "Play",
+   "name": "Flying kite",
+   "url": "assets/object/Play/Flying%20kite.webp?v=5573edcb4c892862",
+   "size": 15658,
+   "cover": "thumbs/hub-object-play-flying-kite.webp?v=c1b20246e9d7a407",
+   "meta": {
+    "motion": {
+     "kind": "Float",
+     "power": 85,
+     "pace": 55,
+     "detail": 20,
+     "seed": 1
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-object-play-hanging-lantern",
+   "kind": "object",
+   "category": "Play",
+   "name": "Hanging lantern",
+   "url": "assets/object/Play/Hanging%20lantern.webp?v=bf652d398386f587",
+   "size": 17542,
+   "cover": "thumbs/hub-object-play-hanging-lantern.webp?v=f714f4dbdb21ad2a",
+   "meta": {
+    "motion": {
+     "kind": "Swing",
+     "power": 40,
+     "pace": 45,
+     "detail": 60,
+     "seed": 1
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-object-play-rolling-ball",
+   "kind": "object",
+   "category": "Play",
+   "name": "Rolling ball",
+   "url": "assets/object/Play/Rolling%20ball.webp?v=68f83cd900b91754",
+   "size": 23478,
+   "cover": "thumbs/hub-object-play-rolling-ball.webp?v=a93a45a46af23556",
+   "meta": {
+    "motion": {
+     "kind": "Roll",
+     "power": 45,
+     "pace": 50,
+     "detail": 50,
+     "seed": 1
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-object-travel-city-bus",
+   "kind": "object",
+   "category": "Travel",
+   "name": "City bus",
+   "url": "assets/object/Travel/City%20bus.webp?v=f351c38a263c3741",
+   "size": 15494,
+   "cover": "thumbs/hub-object-travel-city-bus.webp?v=5f3111ada4ddcb05",
+   "meta": {
+    "motion": {
+     "kind": "Wheels",
+     "power": 55,
+     "pace": 50,
+     "detail": 55,
+     "seed": 1,
+     "wheels": "0.2051,0.8438,0.0769;0.7692,0.8438,0.0769"
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-object-travel-driving-car",
+   "kind": "object",
+   "category": "Travel",
+   "name": "Driving car",
+   "url": "assets/object/Travel/Driving%20car.webp?v=c795fd3c820c4226",
+   "size": 13226,
+   "cover": "thumbs/hub-object-travel-driving-car.webp?v=f9869377aad7924b",
+   "meta": {
+    "motion": {
+     "kind": "Wheels",
+     "power": 65,
+     "pace": 50,
+     "detail": 40,
+     "seed": 1,
+     "wheels": "0.2090,0.7745,0.0970;0.7910,0.7745,0.0970"
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-object-travel-riding-cycle",
+   "kind": "object",
+   "category": "Travel",
+   "name": "Riding cycle",
+   "url": "assets/object/Travel/Riding%20cycle.webp?v=7fd654bca74cce64",
+   "size": 44990,
+   "cover": "thumbs/hub-object-travel-riding-cycle.webp?v=d1c567f633270135",
+   "meta": {
+    "motion": {
+     "kind": "Wheels",
+     "power": 45,
+     "pace": 50,
+     "detail": 20,
+     "seed": 1,
+     "wheels": "0.2036,0.6473,0.2062;0.7964,0.6473,0.2062"
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-object-travel-sailing-boat",
+   "kind": "object",
+   "category": "Travel",
+   "name": "Sailing boat",
+   "url": "assets/object/Travel/Sailing%20boat.webp?v=6e735701902d2a5c",
+   "size": 16982,
+   "cover": "thumbs/hub-object-travel-sailing-boat.webp?v=36366fb81dff5331",
+   "meta": {
+    "motion": {
+     "kind": "Float",
+     "power": 55,
+     "pace": 42,
+     "detail": 10,
+     "seed": 1
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
+   "id": "hub-object-travel-truck-on-the-road",
+   "kind": "object",
+   "category": "Travel",
+   "name": "Truck on the road",
+   "url": "assets/object/Travel/Truck%20on%20the%20road.webp?v=ca620056d8f200b6",
+   "size": 16518,
+   "cover": "thumbs/hub-object-travel-truck-on-the-road.webp?v=b8ba4eeec58ff662",
+   "meta": {
+    "motion": {
+     "kind": "Wheels",
+     "power": 55,
+     "pace": 50,
+     "detail": 65,
+     "seed": 1,
+     "wheels": "0.1572,0.8259,0.0837;0.3665,0.8259,0.0837;0.8165,0.8259,0.0837"
+    }
+   },
+   "added": "2026-12-30"
+  },
+  {
    "id": "hub-png-animals-bird",
    "kind": "png",
    "category": "Animals",
