@@ -8723,6 +8723,26 @@
   }
  ],
  "models": {
+  "cut-eye": {
+   "url": "models/cut-eye.onnx",
+   "size": 19714477,
+   "sha256": "7e51461902dafcc09dd98567861f955f9850220d66d5ec2a5ef6bb4997c515a8"
+  },
+  "cut-hand": {
+   "url": "models/cut-hand.onnx",
+   "size": 21162136,
+   "sha256": "c3b36e61049bded8514b2899c2df6eff365266533ff8a8d482623a169dc228bb"
+  },
+  "find-say": {
+   "url": "models/find-say.onnx",
+   "size": 38146491,
+   "sha256": "1929010d50de417264ae1eb931764c44049c90e183a958936ff4c1bba029f51a"
+  },
+  "find-see": {
+   "url": "models/find-see.onnx",
+   "size": 45250742,
+   "sha256": "9ca337c0e70e43a4e3ebbc06da189c00589b2c04888d57939417bf6089158bce"
+  },
   "joints-animal": {
    "url": "models/joints-animal.onnx",
    "size": 27252850,
