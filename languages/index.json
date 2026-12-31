@@ -1,0 +1,20 @@
+{
+ "languages": [
+  {
+   "code": "ne",
+   "name": "नेपाली",
+   "english": "Nepali",
+   "hello": "नमस्ते",
+   "version": 1,
+   "size": 126777
+  },
+  {
+   "code": "hi",
+   "name": "हिन्दी",
+   "english": "Hindi",
+   "hello": "नमस्कार",
+   "version": 1,
+   "size": 126474
+  }
+ ]
+}

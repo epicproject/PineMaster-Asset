@@ -33,6 +33,7 @@ The file's name is the name people see, the folder's name is its category.
 | `assets/seeds/<Category>/` | `.pine`, made by PineMaster's own program | 1 MB | Seed |
 | `assets/templates/<Category>/<Name>/` | `template.json` `film.mp4` `music.m4a` `cover.jpg` | | Templates |
 | `models/` | `.onnx` | 95 MB | AI models, not shown in the Store |
+| `languages/` | `<code>.json` | 4 MB | What the app says in other languages, chosen in Settings > Language |
 
 To change one, upload a file with the same name. To take one away, delete it; phones that have it keep it.
 
@@ -84,6 +85,13 @@ colour; `shade` makes a face darker (down to -1) or lighter (up to 1) than it. `
 
 A Seed is PineMaster's own kind of media: not a picture, video, sound or sticker, but something that grows over the video and
 moves with its music. A `.pine` file is locked, and only PineMaster can open it. Everything else here is ordinary files.
+
+### Languages
+
+`languages/<code>.json` holds `"words"`: the English text on the left, the translation on the right. `{0}`, `{1}` are the parts that
+change (a number, a name) and must be in the translation too, in any order; `{0:t}` also translates that part. To correct a word,
+change it there and make `version` one higher both in that file and in `languages/index.json`, which lists the languages with their own name, their
+hello and the file's size in bytes. Phones that use the language get the newer version the next time Settings > Language is opened.
 
 ## What must not be put here
 
