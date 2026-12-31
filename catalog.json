@@ -2,6 +2,2206 @@
  "version": 1,
  "assets": [
   {
+   "id": "hub-light-electric-blue-plasma",
+   "kind": "light",
+   "category": "Electric",
+   "name": "Blue plasma",
+   "size": 0,
+   "cover": "assets/lights/Electric/Blue%20plasma.webp?v=65c5287df89d9eb0",
+   "meta": {
+    "light": {
+     "kind": "Plasma",
+     "color": "#5C8CFF",
+     "color2": "#B266FF",
+     "power": 62,
+     "size": 42,
+     "detail": 65,
+     "speed": 36,
+     "flash": 25,
+     "seed": 712
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-electric-dark-vortex",
+   "kind": "light",
+   "category": "Electric",
+   "name": "Dark vortex",
+   "size": 0,
+   "cover": "assets/lights/Electric/Dark%20vortex.webp?v=f362464c287f4af5",
+   "meta": {
+    "light": {
+     "kind": "Vortex",
+     "color": "#5A2EFF",
+     "color2": "#FF2E5A",
+     "power": 47,
+     "size": 55,
+     "detail": 70,
+     "speed": 36,
+     "flash": 55,
+     "seed": 593
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-electric-fine-current",
+   "kind": "light",
+   "category": "Electric",
+   "name": "Fine current",
+   "size": 0,
+   "cover": "assets/lights/Electric/Fine%20current.webp?v=fa79f7b09fc9d66d",
+   "meta": {
+    "light": {
+     "kind": "Arc",
+     "color": "#9FC4FF",
+     "color2": "#C7A0FF",
+     "power": 62,
+     "size": 10,
+     "detail": 90,
+     "speed": 36,
+     "flash": 40,
+     "seed": 603
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-electric-fine-energy-beam",
+   "kind": "light",
+   "category": "Electric",
+   "name": "Fine energy beam",
+   "size": 0,
+   "cover": "assets/lights/Electric/Fine%20energy%20beam.webp?v=7777c937ee8c3b72",
+   "meta": {
+    "light": {
+     "kind": "Energy",
+     "color": "#9FC4FF",
+     "color2": "#C7A0FF",
+     "power": 62,
+     "size": 10,
+     "detail": 90,
+     "speed": 40,
+     "flash": 35,
+     "seed": 811
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-electric-giant-current",
+   "kind": "light",
+   "category": "Electric",
+   "name": "Giant current",
+   "size": 0,
+   "cover": "assets/lights/Electric/Giant%20current.webp?v=5ed34d25070302c9",
+   "meta": {
+    "light": {
+     "kind": "Arc",
+     "color": "#7FA6FF",
+     "color2": "#FF7AE0",
+     "power": 62,
+     "size": 100,
+     "detail": 35,
+     "speed": 52,
+     "flash": 25,
+     "seed": 799
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-electric-giant-plasma",
+   "kind": "light",
+   "category": "Electric",
+   "name": "Giant plasma",
+   "size": 0,
+   "cover": "assets/lights/Electric/Giant%20plasma.webp?v=32fc9a32f62d5e7a",
+   "meta": {
+    "light": {
+     "kind": "Plasma",
+     "color": "#7FA6FF",
+     "color2": "#FF7AE0",
+     "power": 62,
+     "size": 100,
+     "detail": 35,
+     "speed": 32,
+     "flash": 25,
+     "seed": 380
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-electric-golden-energy-beam",
+   "kind": "light",
+   "category": "Electric",
+   "name": "Golden energy beam",
+   "size": 0,
+   "cover": "assets/lights/Electric/Golden%20energy%20beam.webp?v=22c440763821056c",
+   "meta": {
+    "light": {
+     "kind": "Energy",
+     "color": "#FFC24A",
+     "color2": "#FF7A2E",
+     "power": 62,
+     "size": 50,
+     "detail": 55,
+     "speed": 36,
+     "flash": 40,
+     "seed": 885
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-electric-golden-vortex",
+   "kind": "light",
+   "category": "Electric",
+   "name": "Golden vortex",
+   "size": 0,
+   "cover": "assets/lights/Electric/Golden%20vortex.webp?v=6a277136b5478b07",
+   "meta": {
+    "light": {
+     "kind": "Vortex",
+     "color": "#FFC24A",
+     "color2": "#FF7A2E",
+     "power": 62,
+     "size": 50,
+     "detail": 35,
+     "speed": 40,
+     "flash": 40,
+     "seed": 507
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-electric-green-current",
+   "kind": "light",
+   "category": "Electric",
+   "name": "Green current",
+   "size": 0,
+   "cover": "assets/lights/Electric/Green%20current.webp?v=28a0ad3163cd9aca",
+   "meta": {
+    "light": {
+     "kind": "Arc",
+     "color": "#36FF8A",
+     "color2": "#2FD6FF",
+     "power": 62,
+     "size": 55,
+     "detail": 65,
+     "speed": 40,
+     "flash": 55,
+     "seed": 202
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-electric-green-frame",
+   "kind": "light",
+   "category": "Electric",
+   "name": "Green frame",
+   "size": 0,
+   "cover": "assets/lights/Electric/Green%20frame.webp?v=c4890b6f5f3f0f12",
+   "meta": {
+    "light": {
+     "kind": "Border",
+     "color": "#36FF8A",
+     "color2": "#2FD6FF",
+     "power": 62,
+     "size": 55,
+     "detail": 65,
+     "speed": 40,
+     "flash": 55,
+     "seed": 630
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-electric-green-ring",
+   "kind": "light",
+   "category": "Electric",
+   "name": "Green ring",
+   "size": 0,
+   "cover": "assets/lights/Electric/Green%20ring.webp?v=0aba95c33ec516a0",
+   "meta": {
+    "light": {
+     "kind": "Ring",
+     "color": "#36FF8A",
+     "color2": "#2FD6FF",
+     "power": 62,
+     "size": 50,
+     "detail": 65,
+     "speed": 44,
+     "flash": 40,
+     "seed": 261
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-electric-green-vortex",
+   "kind": "light",
+   "category": "Electric",
+   "name": "Green vortex",
+   "size": 0,
+   "cover": "assets/lights/Electric/Green%20vortex.webp?v=5a570c0acee8bb9b",
+   "meta": {
+    "light": {
+     "kind": "Vortex",
+     "color": "#36FF8A",
+     "color2": "#2FD6FF",
+     "power": 62,
+     "size": 42,
+     "detail": 80,
+     "speed": 32,
+     "flash": 25,
+     "seed": 331
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-electric-icy-frame",
+   "kind": "light",
+   "category": "Electric",
+   "name": "Icy frame",
+   "size": 0,
+   "cover": "assets/lights/Electric/Icy%20frame.webp?v=aa62fc9191ec72ba",
+   "meta": {
+    "light": {
+     "kind": "Border",
+     "color": "#A8E8FF",
+     "color2": "#5CA8FF",
+     "power": 62,
+     "size": 30,
+     "detail": 80,
+     "speed": 28,
+     "flash": 35,
+     "seed": 797
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-electric-icy-plasma",
+   "kind": "light",
+   "category": "Electric",
+   "name": "Icy plasma",
+   "size": 0,
+   "cover": "assets/lights/Electric/Icy%20plasma.webp?v=e5afdcbffbaf208e",
+   "meta": {
+    "light": {
+     "kind": "Plasma",
+     "color": "#A8E8FF",
+     "color2": "#5CA8FF",
+     "power": 62,
+     "size": 30,
+     "detail": 80,
+     "speed": 28,
+     "flash": 35,
+     "seed": 807
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-electric-icy-ring",
+   "kind": "light",
+   "category": "Electric",
+   "name": "Icy ring",
+   "size": 0,
+   "cover": "assets/lights/Electric/Icy%20ring.webp?v=62b541c5192e60ab",
+   "meta": {
+    "light": {
+     "kind": "Ring",
+     "color": "#A8E8FF",
+     "color2": "#5CA8FF",
+     "power": 62,
+     "size": 30,
+     "detail": 80,
+     "speed": 28,
+     "flash": 35,
+     "seed": 511
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-electric-magic-vortex",
+   "kind": "light",
+   "category": "Electric",
+   "name": "Magic vortex",
+   "size": 0,
+   "cover": "assets/lights/Electric/Magic%20vortex.webp?v=07ed19638d056e35",
+   "meta": {
+    "light": {
+     "kind": "Vortex",
+     "color": "#FF6BE6",
+     "color2": "#5CF0FF",
+     "power": 62,
+     "size": 35,
+     "detail": 75,
+     "speed": 32,
+     "flash": 35,
+     "seed": 752
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-electric-pink-current",
+   "kind": "light",
+   "category": "Electric",
+   "name": "Pink current",
+   "size": 0,
+   "cover": "assets/lights/Electric/Pink%20current.webp?v=7cc6f6761a7aa557",
+   "meta": {
+    "light": {
+     "kind": "Arc",
+     "color": "#FF5CB8",
+     "color2": "#8A5CFF",
+     "power": 62,
+     "size": 35,
+     "detail": 55,
+     "speed": 32,
+     "flash": 35,
+     "seed": 705
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-electric-pink-energy-beam",
+   "kind": "light",
+   "category": "Electric",
+   "name": "Pink energy beam",
+   "size": 0,
+   "cover": "assets/lights/Electric/Pink%20energy%20beam.webp?v=2091d663dad058c8",
+   "meta": {
+    "light": {
+     "kind": "Energy",
+     "color": "#FF5CB8",
+     "color2": "#8A5CFF",
+     "power": 62,
+     "size": 55,
+     "detail": 80,
+     "speed": 44,
+     "flash": 55,
+     "seed": 845
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-electric-pink-plasma",
+   "kind": "light",
+   "category": "Electric",
+   "name": "Pink plasma",
+   "size": 0,
+   "cover": "assets/lights/Electric/Pink%20plasma.webp?v=f7e91b3d49d80285",
+   "meta": {
+    "light": {
+     "kind": "Plasma",
+     "color": "#FF5CB8",
+     "color2": "#8A5CFF",
+     "power": 62,
+     "size": 65,
+     "detail": 80,
+     "speed": 40,
+     "flash": 40,
+     "seed": 325
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-electric-red-current",
+   "kind": "light",
+   "category": "Electric",
+   "name": "Red current",
+   "size": 0,
+   "cover": "assets/lights/Electric/Red%20current.webp?v=ae2f989624b4a976",
+   "meta": {
+    "light": {
+     "kind": "Arc",
+     "color": "#FF2E3E",
+     "color2": "#FF8A2E",
+     "power": 62,
+     "size": 42,
+     "detail": 50,
+     "speed": 44,
+     "flash": 25,
+     "seed": 544
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-electric-red-frame",
+   "kind": "light",
+   "category": "Electric",
+   "name": "Red frame",
+   "size": 0,
+   "cover": "assets/lights/Electric/Red%20frame.webp?v=ca17916ae92a6947",
+   "meta": {
+    "light": {
+     "kind": "Border",
+     "color": "#FF2E3E",
+     "color2": "#FF8A2E",
+     "power": 62,
+     "size": 50,
+     "detail": 80,
+     "speed": 52,
+     "flash": 40,
+     "seed": 810
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-electric-red-ring",
+   "kind": "light",
+   "category": "Electric",
+   "name": "Red ring",
+   "size": 0,
+   "cover": "assets/lights/Electric/Red%20ring.webp?v=fdb25b51ced2bdb0",
+   "meta": {
+    "light": {
+     "kind": "Ring",
+     "color": "#FF2E3E",
+     "color2": "#FF8A2E",
+     "power": 62,
+     "size": 42,
+     "detail": 55,
+     "speed": 40,
+     "flash": 25,
+     "seed": 426
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-electric-royal-plasma",
+   "kind": "light",
+   "category": "Electric",
+   "name": "Royal plasma",
+   "size": 0,
+   "cover": "assets/lights/Electric/Royal%20plasma.webp?v=cfca32eaeaf71821",
+   "meta": {
+    "light": {
+     "kind": "Plasma",
+     "color": "#8A5CFF",
+     "color2": "#FFC24A",
+     "power": 62,
+     "size": 60,
+     "detail": 70,
+     "speed": 52,
+     "flash": 55,
+     "seed": 580
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-electric-toxic-energy-beam",
+   "kind": "light",
+   "category": "Electric",
+   "name": "Toxic energy beam",
+   "size": 0,
+   "cover": "assets/lights/Electric/Toxic%20energy%20beam.webp?v=2ca88250b4980270",
+   "meta": {
+    "light": {
+     "kind": "Energy",
+     "color": "#A6FF1F",
+     "color2": "#1FFF9A",
+     "power": 62,
+     "size": 42,
+     "detail": 85,
+     "speed": 56,
+     "flash": 25,
+     "seed": 769
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-electric-violet-frame",
+   "kind": "light",
+   "category": "Electric",
+   "name": "Violet frame",
+   "size": 0,
+   "cover": "assets/lights/Electric/Violet%20frame.webp?v=9d892b11ef410e01",
+   "meta": {
+    "light": {
+     "kind": "Border",
+     "color": "#A05CFF",
+     "color2": "#FF66D0",
+     "power": 62,
+     "size": 42,
+     "detail": 50,
+     "speed": 44,
+     "flash": 25,
+     "seed": 160
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-electric-wild-ring",
+   "kind": "light",
+   "category": "Electric",
+   "name": "Wild ring",
+   "size": 0,
+   "cover": "assets/lights/Electric/Wild%20ring.webp?v=773ce95f4dfb6d21",
+   "meta": {
+    "light": {
+     "kind": "Ring",
+     "color": "#C05CFF",
+     "color2": "#2FD6FF",
+     "power": 62,
+     "size": 45,
+     "detail": 100,
+     "speed": 84,
+     "flash": 55,
+     "seed": 333
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-fire-blue-fireworks",
+   "kind": "light",
+   "category": "Fire",
+   "name": "Blue fireworks",
+   "size": 0,
+   "cover": "assets/lights/Fire/Blue%20fireworks.webp?v=918b8039de7c6f19",
+   "meta": {
+    "light": {
+     "kind": "Fireworks",
+     "color": "#5C8CFF",
+     "color2": "#B266FF",
+     "power": 62,
+     "size": 50,
+     "detail": 35,
+     "speed": 40,
+     "flash": 40,
+     "seed": 880
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-fire-golden-shockwave",
+   "kind": "light",
+   "category": "Fire",
+   "name": "Golden shockwave",
+   "size": 0,
+   "cover": "assets/lights/Fire/Golden%20shockwave.webp?v=75d5e03cffb1f2ed",
+   "meta": {
+    "light": {
+     "kind": "Shock",
+     "color": "#FFC24A",
+     "color2": "#FF7A2E",
+     "power": 62,
+     "size": 50,
+     "detail": 80,
+     "speed": 52,
+     "flash": 40,
+     "seed": 105
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-fire-green-embers",
+   "kind": "light",
+   "category": "Fire",
+   "name": "Green embers",
+   "size": 0,
+   "cover": "assets/lights/Fire/Green%20embers.webp?v=306cff74eb2600c6",
+   "meta": {
+    "light": {
+     "kind": "Fire",
+     "color": "#36FF8A",
+     "color2": "#2FD6FF",
+     "power": 62,
+     "size": 50,
+     "detail": 65,
+     "speed": 44,
+     "flash": 40,
+     "seed": 757
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-fire-green-fireworks",
+   "kind": "light",
+   "category": "Fire",
+   "name": "Green fireworks",
+   "size": 0,
+   "cover": "assets/lights/Fire/Green%20fireworks.webp?v=75adabda01d3830c",
+   "meta": {
+    "light": {
+     "kind": "Fireworks",
+     "color": "#36FF8A",
+     "color2": "#2FD6FF",
+     "power": 62,
+     "size": 42,
+     "detail": 80,
+     "speed": 32,
+     "flash": 25,
+     "seed": 109
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-fire-green-shockwave",
+   "kind": "light",
+   "category": "Fire",
+   "name": "Green shockwave",
+   "size": 0,
+   "cover": "assets/lights/Fire/Green%20shockwave.webp?v=a4c4ecc25ebce765",
+   "meta": {
+    "light": {
+     "kind": "Shock",
+     "color": "#36FF8A",
+     "color2": "#2FD6FF",
+     "power": 62,
+     "size": 42,
+     "detail": 50,
+     "speed": 44,
+     "flash": 25,
+     "seed": 22
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-fire-green-sparks",
+   "kind": "light",
+   "category": "Fire",
+   "name": "Green sparks",
+   "size": 0,
+   "cover": "assets/lights/Fire/Green%20sparks.webp?v=87a29f8dcbf361fc",
+   "meta": {
+    "light": {
+     "kind": "Sparks",
+     "color": "#36FF8A",
+     "color2": "#2FD6FF",
+     "power": 62,
+     "size": 50,
+     "detail": 55,
+     "speed": 36,
+     "flash": 40,
+     "seed": 322
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-fire-magic-shockwave",
+   "kind": "light",
+   "category": "Fire",
+   "name": "Magic shockwave",
+   "size": 0,
+   "cover": "assets/lights/Fire/Magic%20shockwave.webp?v=0112e9863fe0ed04",
+   "meta": {
+    "light": {
+     "kind": "Shock",
+     "color": "#FF6BE6",
+     "color2": "#5CF0FF",
+     "power": 62,
+     "size": 35,
+     "detail": 75,
+     "speed": 32,
+     "flash": 35,
+     "seed": 331
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-fire-pink-fireworks",
+   "kind": "light",
+   "category": "Fire",
+   "name": "Pink fireworks",
+   "size": 0,
+   "cover": "assets/lights/Fire/Pink%20fireworks.webp?v=a805b80b9fd82b07",
+   "meta": {
+    "light": {
+     "kind": "Fireworks",
+     "color": "#FF5CB8",
+     "color2": "#8A5CFF",
+     "power": 62,
+     "size": 55,
+     "detail": 50,
+     "speed": 36,
+     "flash": 55,
+     "seed": 445
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-fire-red-embers",
+   "kind": "light",
+   "category": "Fire",
+   "name": "Red embers",
+   "size": 0,
+   "cover": "assets/lights/Fire/Red%20embers.webp?v=12321f44fb3d40c9",
+   "meta": {
+    "light": {
+     "kind": "Fire",
+     "color": "#FF2E3E",
+     "color2": "#FF8A2E",
+     "power": 62,
+     "size": 35,
+     "detail": 80,
+     "speed": 36,
+     "flash": 35,
+     "seed": 391
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-fire-red-sparks",
+   "kind": "light",
+   "category": "Fire",
+   "name": "Red sparks",
+   "size": 0,
+   "cover": "assets/lights/Fire/Red%20sparks.webp?v=bb639fa1a584c011",
+   "meta": {
+    "light": {
+     "kind": "Sparks",
+     "color": "#FF2E3E",
+     "color2": "#FF8A2E",
+     "power": 62,
+     "size": 42,
+     "detail": 35,
+     "speed": 52,
+     "flash": 25,
+     "seed": 335
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-fire-royal-fireworks",
+   "kind": "light",
+   "category": "Fire",
+   "name": "Royal fireworks",
+   "size": 0,
+   "cover": "assets/lights/Fire/Royal%20fireworks.webp?v=8f3fd5208056be14",
+   "meta": {
+    "light": {
+     "kind": "Fireworks",
+     "color": "#8A5CFF",
+     "color2": "#FFC24A",
+     "power": 62,
+     "size": 60,
+     "detail": 70,
+     "speed": 52,
+     "flash": 35,
+     "seed": 753
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-fire-slow-embers",
+   "kind": "light",
+   "category": "Fire",
+   "name": "Slow embers",
+   "size": 0,
+   "cover": "assets/lights/Fire/Slow%20embers.webp?v=a5c59329367bc99f",
+   "meta": {
+    "light": {
+     "kind": "Fire",
+     "color": "#6FD8FF",
+     "color2": "#FFB05C",
+     "power": 62,
+     "size": 65,
+     "detail": 35,
+     "speed": 14,
+     "flash": 55,
+     "seed": 13
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-fire-violet-embers",
+   "kind": "light",
+   "category": "Fire",
+   "name": "Violet embers",
+   "size": 0,
+   "cover": "assets/lights/Fire/Violet%20embers.webp?v=2749930f27a9d5f8",
+   "meta": {
+    "light": {
+     "kind": "Fire",
+     "color": "#A05CFF",
+     "color2": "#FF66D0",
+     "power": 62,
+     "size": 42,
+     "detail": 55,
+     "speed": 40,
+     "flash": 25,
+     "seed": 715
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-fire-violet-sparks",
+   "kind": "light",
+   "category": "Fire",
+   "name": "Violet sparks",
+   "size": 0,
+   "cover": "assets/lights/Fire/Violet%20sparks.webp?v=7ec5eab49334f4df",
+   "meta": {
+    "light": {
+     "kind": "Sparks",
+     "color": "#A05CFF",
+     "color2": "#FF66D0",
+     "power": 62,
+     "size": 35,
+     "detail": 50,
+     "speed": 40,
+     "flash": 35,
+     "seed": 281
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-fire-white-shockwave",
+   "kind": "light",
+   "category": "Fire",
+   "name": "White shockwave",
+   "size": 0,
+   "cover": "assets/lights/Fire/White%20shockwave.webp?v=c3267267e29b2787",
+   "meta": {
+    "light": {
+     "kind": "Shock",
+     "color": "#E8EEFF",
+     "color2": "#9FB8FF",
+     "power": 62,
+     "size": 55,
+     "detail": 65,
+     "speed": 40,
+     "flash": 55,
+     "seed": 541
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-fire-white-sparks",
+   "kind": "light",
+   "category": "Fire",
+   "name": "White sparks",
+   "size": 0,
+   "cover": "assets/lights/Fire/White%20sparks.webp?v=deb8f2cd5fc8fa43",
+   "meta": {
+    "light": {
+     "kind": "Sparks",
+     "color": "#E8EEFF",
+     "color2": "#9FB8FF",
+     "power": 62,
+     "size": 55,
+     "detail": 80,
+     "speed": 44,
+     "flash": 55,
+     "seed": 78
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-light-cyan-sun-rays",
+   "kind": "light",
+   "category": "Light",
+   "name": "Cyan sun rays",
+   "size": 0,
+   "cover": "assets/lights/Light/Cyan%20sun%20rays.webp?v=ae9ed7401143582f",
+   "meta": {
+    "light": {
+     "kind": "Rays",
+     "color": "#2FD6FF",
+     "color2": "#4D7BFF",
+     "power": 62,
+     "size": 50,
+     "detail": 50,
+     "speed": 32,
+     "flash": 40,
+     "seed": 102
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-light-fine-lens-flare",
+   "kind": "light",
+   "category": "Light",
+   "name": "Fine lens flare",
+   "size": 0,
+   "cover": "assets/lights/Light/Fine%20lens%20flare.webp?v=f4feadcf5b1b8791",
+   "meta": {
+    "light": {
+     "kind": "Flare",
+     "color": "#9FC4FF",
+     "color2": "#C7A0FF",
+     "power": 62,
+     "size": 10,
+     "detail": 90,
+     "speed": 36,
+     "flash": 35,
+     "seed": 267
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-light-fine-sun-rays",
+   "kind": "light",
+   "category": "Light",
+   "name": "Fine sun rays",
+   "size": 0,
+   "cover": "assets/lights/Light/Fine%20sun%20rays.webp?v=38e25eb402d01579",
+   "meta": {
+    "light": {
+     "kind": "Rays",
+     "color": "#9FC4FF",
+     "color2": "#C7A0FF",
+     "power": 62,
+     "size": 10,
+     "detail": 90,
+     "speed": 52,
+     "flash": 55,
+     "seed": 186
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-light-giant-bokeh",
+   "kind": "light",
+   "category": "Light",
+   "name": "Giant bokeh",
+   "size": 0,
+   "cover": "assets/lights/Light/Giant%20bokeh.webp?v=a09c5fa76c2dcdd8",
+   "meta": {
+    "light": {
+     "kind": "Bokeh",
+     "color": "#7FA6FF",
+     "color2": "#FF7AE0",
+     "power": 62,
+     "size": 100,
+     "detail": 35,
+     "speed": 36,
+     "flash": 55,
+     "seed": 223
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-light-giant-lens-flare",
+   "kind": "light",
+   "category": "Light",
+   "name": "Giant lens flare",
+   "size": 0,
+   "cover": "assets/lights/Light/Giant%20lens%20flare.webp?v=35ac3b61705f1eb8",
+   "meta": {
+    "light": {
+     "kind": "Flare",
+     "color": "#7FA6FF",
+     "color2": "#FF7AE0",
+     "power": 62,
+     "size": 100,
+     "detail": 35,
+     "speed": 32,
+     "flash": 55,
+     "seed": 820
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-light-giant-sun-rays",
+   "kind": "light",
+   "category": "Light",
+   "name": "Giant sun rays",
+   "size": 0,
+   "cover": "assets/lights/Light/Giant%20sun%20rays.webp?v=b194ebff50a723e0",
+   "meta": {
+    "light": {
+     "kind": "Rays",
+     "color": "#7FA6FF",
+     "color2": "#FF7AE0",
+     "power": 62,
+     "size": 100,
+     "detail": 35,
+     "speed": 44,
+     "flash": 35,
+     "seed": 676
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-light-green-bokeh",
+   "kind": "light",
+   "category": "Light",
+   "name": "Green bokeh",
+   "size": 0,
+   "cover": "assets/lights/Light/Green%20bokeh.webp?v=85be165e4947b509",
+   "meta": {
+    "light": {
+     "kind": "Bokeh",
+     "color": "#36FF8A",
+     "color2": "#2FD6FF",
+     "power": 62,
+     "size": 50,
+     "detail": 35,
+     "speed": 40,
+     "flash": 40,
+     "seed": 700
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-light-green-lens-flare",
+   "kind": "light",
+   "category": "Light",
+   "name": "Green lens flare",
+   "size": 0,
+   "cover": "assets/lights/Light/Green%20lens%20flare.webp?v=8e30e2edeb88dcf8",
+   "meta": {
+    "light": {
+     "kind": "Flare",
+     "color": "#36FF8A",
+     "color2": "#2FD6FF",
+     "power": 62,
+     "size": 42,
+     "detail": 55,
+     "speed": 40,
+     "flash": 25,
+     "seed": 547
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-light-magic-light-leak",
+   "kind": "light",
+   "category": "Light",
+   "name": "Magic light leak",
+   "size": 0,
+   "cover": "assets/lights/Light/Magic%20light%20leak.webp?v=9310ebc69588ab24",
+   "meta": {
+    "light": {
+     "kind": "Leak",
+     "color": "#FF6BE6",
+     "color2": "#5CF0FF",
+     "power": 62,
+     "size": 55,
+     "detail": 75,
+     "speed": 26,
+     "flash": 55,
+     "seed": 246
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-light-ocean-light-leak",
+   "kind": "light",
+   "category": "Light",
+   "name": "Ocean light leak",
+   "size": 0,
+   "cover": "assets/lights/Light/Ocean%20light%20leak.webp?v=de8668f9ae4beeb1",
+   "meta": {
+    "light": {
+     "kind": "Leak",
+     "color": "#1FA8FF",
+     "color2": "#2FFFC8",
+     "power": 62,
+     "size": 60,
+     "detail": 55,
+     "speed": 19,
+     "flash": 40,
+     "seed": 432
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-light-pink-sun-rays",
+   "kind": "light",
+   "category": "Light",
+   "name": "Pink sun rays",
+   "size": 0,
+   "cover": "assets/lights/Light/Pink%20sun%20rays.webp?v=b76650159f35f3c8",
+   "meta": {
+    "light": {
+     "kind": "Rays",
+     "color": "#FF5CB8",
+     "color2": "#8A5CFF",
+     "power": 62,
+     "size": 42,
+     "detail": 65,
+     "speed": 36,
+     "flash": 25,
+     "seed": 270
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-light-red-light-leak",
+   "kind": "light",
+   "category": "Light",
+   "name": "Red light leak",
+   "size": 0,
+   "cover": "assets/lights/Light/Red%20light%20leak.webp?v=a003ebf18ac3b017",
+   "meta": {
+    "light": {
+     "kind": "Leak",
+     "color": "#FF2E3E",
+     "color2": "#FF8A2E",
+     "power": 62,
+     "size": 42,
+     "detail": 35,
+     "speed": 42,
+     "flash": 25,
+     "seed": 374
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-light-slow-light-leak",
+   "kind": "light",
+   "category": "Light",
+   "name": "Slow light leak",
+   "size": 0,
+   "cover": "assets/lights/Light/Slow%20light%20leak.webp?v=3e6c3451459138cf",
+   "meta": {
+    "light": {
+     "kind": "Leak",
+     "color": "#6FD8FF",
+     "color2": "#FFB05C",
+     "power": 62,
+     "size": 65,
+     "detail": 50,
+     "speed": 11,
+     "flash": 35,
+     "seed": 191
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-light-sunset-bokeh",
+   "kind": "light",
+   "category": "Light",
+   "name": "Sunset bokeh",
+   "size": 0,
+   "cover": "assets/lights/Light/Sunset%20bokeh.webp?v=cf3a00620e83e2df",
+   "meta": {
+    "light": {
+     "kind": "Bokeh",
+     "color": "#FF7A3C",
+     "color2": "#FF3C8E",
+     "power": 62,
+     "size": 35,
+     "detail": 65,
+     "speed": 24,
+     "flash": 35,
+     "seed": 595
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-light-violet-lens-flare",
+   "kind": "light",
+   "category": "Light",
+   "name": "Violet lens flare",
+   "size": 0,
+   "cover": "assets/lights/Light/Violet%20lens%20flare.webp?v=485744621f19aab9",
+   "meta": {
+    "light": {
+     "kind": "Flare",
+     "color": "#A05CFF",
+     "color2": "#FF66D0",
+     "power": 62,
+     "size": 50,
+     "detail": 65,
+     "speed": 44,
+     "flash": 40,
+     "seed": 574
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-light-white-bokeh",
+   "kind": "light",
+   "category": "Light",
+   "name": "White bokeh",
+   "size": 0,
+   "cover": "assets/lights/Light/White%20bokeh.webp?v=8113e4e7e2a15390",
+   "meta": {
+    "light": {
+     "kind": "Bokeh",
+     "color": "#E8EEFF",
+     "color2": "#9FB8FF",
+     "power": 62,
+     "size": 42,
+     "detail": 80,
+     "speed": 32,
+     "flash": 25,
+     "seed": 107
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-lightning-dark-strike",
+   "kind": "light",
+   "category": "Lightning",
+   "name": "Dark strike",
+   "size": 0,
+   "cover": "assets/lights/Lightning/Dark%20strike.webp?v=35a55015f383107f",
+   "meta": {
+    "light": {
+     "kind": "Strike",
+     "color": "#5A2EFF",
+     "color2": "#FF2E5A",
+     "power": 47,
+     "size": 50,
+     "detail": 70,
+     "speed": 44,
+     "flash": 25,
+     "seed": 5
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-lightning-fine-strike",
+   "kind": "light",
+   "category": "Lightning",
+   "name": "Fine strike",
+   "size": 0,
+   "cover": "assets/lights/Lightning/Fine%20strike.webp?v=319b2165b9b0b9a1",
+   "meta": {
+    "light": {
+     "kind": "Strike",
+     "color": "#9FC4FF",
+     "color2": "#C7A0FF",
+     "power": 62,
+     "size": 10,
+     "detail": 90,
+     "speed": 36,
+     "flash": 35,
+     "seed": 183
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-lightning-ghostly-storm",
+   "kind": "light",
+   "category": "Lightning",
+   "name": "Ghostly storm",
+   "size": 0,
+   "cover": "assets/lights/Lightning/Ghostly%20storm.webp?v=5e747b60ff124806",
+   "meta": {
+    "light": {
+     "kind": "Storm",
+     "color": "#B8FFE0",
+     "color2": "#7FA0FF",
+     "power": 41,
+     "size": 35,
+     "detail": 50,
+     "speed": 20,
+     "flash": 35,
+     "seed": 538
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-lightning-giant-strike",
+   "kind": "light",
+   "category": "Lightning",
+   "name": "Giant strike",
+   "size": 0,
+   "cover": "assets/lights/Lightning/Giant%20strike.webp?v=64932211e6a361da",
+   "meta": {
+    "light": {
+     "kind": "Strike",
+     "color": "#7FA6FF",
+     "color2": "#FF7AE0",
+     "power": 62,
+     "size": 100,
+     "detail": 35,
+     "speed": 52,
+     "flash": 40,
+     "seed": 418
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-lightning-golden-cracks",
+   "kind": "light",
+   "category": "Lightning",
+   "name": "Golden cracks",
+   "size": 0,
+   "cover": "assets/lights/Lightning/Golden%20cracks.webp?v=2bd0346ba3aad263",
+   "meta": {
+    "light": {
+     "kind": "Web",
+     "color": "#FFC24A",
+     "color2": "#FF7A2E",
+     "power": 62,
+     "size": 50,
+     "detail": 35,
+     "speed": 40,
+     "flash": 40,
+     "seed": 457
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-lightning-golden-strike",
+   "kind": "light",
+   "category": "Lightning",
+   "name": "Golden strike",
+   "size": 0,
+   "cover": "assets/lights/Lightning/Golden%20strike.webp?v=4c5a19a7a7dc899d",
+   "meta": {
+    "light": {
+     "kind": "Strike",
+     "color": "#FFC24A",
+     "color2": "#FF7A2E",
+     "power": 62,
+     "size": 42,
+     "detail": 55,
+     "speed": 40,
+     "flash": 25,
+     "seed": 184
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-lightning-green-strike",
+   "kind": "light",
+   "category": "Lightning",
+   "name": "Green strike",
+   "size": 0,
+   "cover": "assets/lights/Lightning/Green%20strike.webp?v=1a83eaa71aa9ec9e",
+   "meta": {
+    "light": {
+     "kind": "Strike",
+     "color": "#36FF8A",
+     "color2": "#2FD6FF",
+     "power": 62,
+     "size": 55,
+     "detail": 35,
+     "speed": 32,
+     "flash": 55,
+     "seed": 127
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-lightning-icy-cracks",
+   "kind": "light",
+   "category": "Lightning",
+   "name": "Icy cracks",
+   "size": 0,
+   "cover": "assets/lights/Lightning/Icy%20cracks.webp?v=ebd72cfffe2c1e5f",
+   "meta": {
+    "light": {
+     "kind": "Web",
+     "color": "#A8E8FF",
+     "color2": "#5CA8FF",
+     "power": 62,
+     "size": 30,
+     "detail": 80,
+     "speed": 28,
+     "flash": 25,
+     "seed": 820
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-lightning-icy-storm",
+   "kind": "light",
+   "category": "Lightning",
+   "name": "Icy storm",
+   "size": 0,
+   "cover": "assets/lights/Lightning/Icy%20storm.webp?v=73ef197469cd879d",
+   "meta": {
+    "light": {
+     "kind": "Storm",
+     "color": "#A8E8FF",
+     "color2": "#5CA8FF",
+     "power": 62,
+     "size": 30,
+     "detail": 80,
+     "speed": 28,
+     "flash": 25,
+     "seed": 677
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-lightning-mighty-storm",
+   "kind": "light",
+   "category": "Lightning",
+   "name": "Mighty storm",
+   "size": 0,
+   "cover": "assets/lights/Lightning/Mighty%20storm.webp?v=257c6218ccf0ba58",
+   "meta": {
+    "light": {
+     "kind": "Storm",
+     "color": "#6F9BFF",
+     "color2": "#FFFFFF",
+     "power": 100,
+     "size": 85,
+     "detail": 80,
+     "speed": 36,
+     "flash": 25,
+     "seed": 551
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-lightning-pink-cracks",
+   "kind": "light",
+   "category": "Lightning",
+   "name": "Pink cracks",
+   "size": 0,
+   "cover": "assets/lights/Lightning/Pink%20cracks.webp?v=1844f680eb368c11",
+   "meta": {
+    "light": {
+     "kind": "Web",
+     "color": "#FF5CB8",
+     "color2": "#8A5CFF",
+     "power": 62,
+     "size": 35,
+     "detail": 65,
+     "speed": 52,
+     "flash": 35,
+     "seed": 108
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-lightning-red-storm",
+   "kind": "light",
+   "category": "Lightning",
+   "name": "Red storm",
+   "size": 0,
+   "cover": "assets/lights/Lightning/Red%20storm.webp?v=c4f6d43a752f9467",
+   "meta": {
+    "light": {
+     "kind": "Storm",
+     "color": "#FF2E3E",
+     "color2": "#FF8A2E",
+     "power": 62,
+     "size": 55,
+     "detail": 80,
+     "speed": 44,
+     "flash": 55,
+     "seed": 539
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-lightning-toxic-cracks",
+   "kind": "light",
+   "category": "Lightning",
+   "name": "Toxic cracks",
+   "size": 0,
+   "cover": "assets/lights/Lightning/Toxic%20cracks.webp?v=a5894ca29e6772b0",
+   "meta": {
+    "light": {
+     "kind": "Web",
+     "color": "#A6FF1F",
+     "color2": "#1FFF9A",
+     "power": 62,
+     "size": 55,
+     "detail": 85,
+     "speed": 56,
+     "flash": 55,
+     "seed": 120
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-lightning-toxic-storm",
+   "kind": "light",
+   "category": "Lightning",
+   "name": "Toxic storm",
+   "size": 0,
+   "cover": "assets/lights/Lightning/Toxic%20storm.webp?v=ee71b0bebfb97319",
+   "meta": {
+    "light": {
+     "kind": "Storm",
+     "color": "#A6FF1F",
+     "color2": "#1FFF9A",
+     "power": 62,
+     "size": 65,
+     "detail": 85,
+     "speed": 56,
+     "flash": 40,
+     "seed": 276
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-sky-blue-stars",
+   "kind": "light",
+   "category": "Sky",
+   "name": "Blue stars",
+   "size": 0,
+   "cover": "assets/lights/Sky/Blue%20stars.webp?v=b9b6a2517f5dcf73",
+   "meta": {
+    "light": {
+     "kind": "Stars",
+     "color": "#5C8CFF",
+     "color2": "#B266FF",
+     "power": 62,
+     "size": 42,
+     "detail": 50,
+     "speed": 44,
+     "flash": 25,
+     "seed": 8
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-sky-giant-meteors",
+   "kind": "light",
+   "category": "Sky",
+   "name": "Giant meteors",
+   "size": 0,
+   "cover": "assets/lights/Sky/Giant%20meteors.webp?v=ceb9756d0ac64409",
+   "meta": {
+    "light": {
+     "kind": "Meteors",
+     "color": "#7FA6FF",
+     "color2": "#FF7AE0",
+     "power": 62,
+     "size": 100,
+     "detail": 35,
+     "speed": 44,
+     "flash": 35,
+     "seed": 531
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-sky-giant-stars",
+   "kind": "light",
+   "category": "Sky",
+   "name": "Giant stars",
+   "size": 0,
+   "cover": "assets/lights/Sky/Giant%20stars.webp?v=89e286f1bc2eef0e",
+   "meta": {
+    "light": {
+     "kind": "Stars",
+     "color": "#7FA6FF",
+     "color2": "#FF7AE0",
+     "power": 62,
+     "size": 100,
+     "detail": 35,
+     "speed": 40,
+     "flash": 55,
+     "seed": 740
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-sky-golden-meteors",
+   "kind": "light",
+   "category": "Sky",
+   "name": "Golden meteors",
+   "size": 0,
+   "cover": "assets/lights/Sky/Golden%20meteors.webp?v=7f31693b7c9eeafb",
+   "meta": {
+    "light": {
+     "kind": "Meteors",
+     "color": "#FFC24A",
+     "color2": "#FF7A2E",
+     "power": 62,
+     "size": 50,
+     "detail": 50,
+     "speed": 32,
+     "flash": 40,
+     "seed": 586
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-sky-green-meteors",
+   "kind": "light",
+   "category": "Sky",
+   "name": "Green meteors",
+   "size": 0,
+   "cover": "assets/lights/Sky/Green%20meteors.webp?v=43c1a2fc4c93cfd7",
+   "meta": {
+    "light": {
+     "kind": "Meteors",
+     "color": "#36FF8A",
+     "color2": "#2FD6FF",
+     "power": 62,
+     "size": 42,
+     "detail": 65,
+     "speed": 36,
+     "flash": 25,
+     "seed": 599
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-sky-icy-aurora",
+   "kind": "light",
+   "category": "Sky",
+   "name": "Icy aurora",
+   "size": 0,
+   "cover": "assets/lights/Sky/Icy%20aurora.webp?v=ee3e6c56647fd2fe",
+   "meta": {
+    "light": {
+     "kind": "Aurora",
+     "color": "#A8E8FF",
+     "color2": "#8A5CFF",
+     "power": 62,
+     "size": 30,
+     "detail": 80,
+     "speed": 28,
+     "flash": 25,
+     "seed": 135
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-sky-magic-aurora",
+   "kind": "light",
+   "category": "Sky",
+   "name": "Magic aurora",
+   "size": 0,
+   "cover": "assets/lights/Sky/Magic%20aurora.webp?v=b02e9c3578175d44",
+   "meta": {
+    "light": {
+     "kind": "Aurora",
+     "color": "#FF6BE6",
+     "color2": "#5C5CFF",
+     "power": 62,
+     "size": 35,
+     "detail": 75,
+     "speed": 32,
+     "flash": 35,
+     "seed": 241
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-sky-pink-stars",
+   "kind": "light",
+   "category": "Sky",
+   "name": "Pink stars",
+   "size": 0,
+   "cover": "assets/lights/Sky/Pink%20stars.webp?v=456f03d789f86628",
+   "meta": {
+    "light": {
+     "kind": "Stars",
+     "color": "#FF5CB8",
+     "color2": "#8A5CFF",
+     "power": 62,
+     "size": 50,
+     "detail": 80,
+     "speed": 52,
+     "flash": 40,
+     "seed": 863
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-sky-royal-aurora",
+   "kind": "light",
+   "category": "Sky",
+   "name": "Royal aurora",
+   "size": 0,
+   "cover": "assets/lights/Sky/Royal%20aurora.webp?v=99deeb78fac0dc08",
+   "meta": {
+    "light": {
+     "kind": "Aurora",
+     "color": "#8A5CFF",
+     "color2": "#FF66D0",
+     "power": 62,
+     "size": 60,
+     "detail": 70,
+     "speed": 40,
+     "flash": 40,
+     "seed": 383
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-sky-slow-aurora",
+   "kind": "light",
+   "category": "Sky",
+   "name": "Slow aurora",
+   "size": 0,
+   "cover": "assets/lights/Sky/Slow%20aurora.webp?v=ac5e9b15eeea8f70",
+   "meta": {
+    "light": {
+     "kind": "Aurora",
+     "color": "#6FD8FF",
+     "color2": "#36FF8A",
+     "power": 62,
+     "size": 65,
+     "detail": 50,
+     "speed": 14,
+     "flash": 55,
+     "seed": 760
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-sky-violet-meteors",
+   "kind": "light",
+   "category": "Sky",
+   "name": "Violet meteors",
+   "size": 0,
+   "cover": "assets/lights/Sky/Violet%20meteors.webp?v=b6c751f1934d74cc",
+   "meta": {
+    "light": {
+     "kind": "Meteors",
+     "color": "#A05CFF",
+     "color2": "#FF66D0",
+     "power": 62,
+     "size": 55,
+     "detail": 55,
+     "speed": 52,
+     "flash": 55,
+     "seed": 877
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-sky-violet-stars",
+   "kind": "light",
+   "category": "Sky",
+   "name": "Violet stars",
+   "size": 0,
+   "cover": "assets/lights/Sky/Violet%20stars.webp?v=3ceefe558b36e095",
+   "meta": {
+    "light": {
+     "kind": "Stars",
+     "color": "#A05CFF",
+     "color2": "#FF66D0",
+     "power": 62,
+     "size": 35,
+     "detail": 55,
+     "speed": 32,
+     "flash": 35,
+     "seed": 616
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-stage-blue-neon",
+   "kind": "light",
+   "category": "Stage",
+   "name": "Blue neon",
+   "size": 0,
+   "cover": "assets/lights/Stage/Blue%20neon.webp?v=d6a7c432126338b6",
+   "meta": {
+    "light": {
+     "kind": "Neon",
+     "color": "#5C8CFF",
+     "color2": "#B266FF",
+     "power": 62,
+     "size": 55,
+     "detail": 35,
+     "speed": 32,
+     "flash": 55,
+     "seed": 69
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-stage-fine-lasers",
+   "kind": "light",
+   "category": "Stage",
+   "name": "Fine lasers",
+   "size": 0,
+   "cover": "assets/lights/Stage/Fine%20lasers.webp?v=831ba98d61dcef64",
+   "meta": {
+    "light": {
+     "kind": "Laser",
+     "color": "#9FC4FF",
+     "color2": "#C7A0FF",
+     "power": 62,
+     "size": 10,
+     "detail": 90,
+     "speed": 44,
+     "flash": 35,
+     "seed": 40
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-stage-golden-lasers",
+   "kind": "light",
+   "category": "Stage",
+   "name": "Golden lasers",
+   "size": 0,
+   "cover": "assets/lights/Stage/Golden%20lasers.webp?v=fdf4d96b80c63b2f",
+   "meta": {
+    "light": {
+     "kind": "Laser",
+     "color": "#FFC24A",
+     "color2": "#FF7A2E",
+     "power": 62,
+     "size": 42,
+     "detail": 65,
+     "speed": 36,
+     "flash": 25,
+     "seed": 483
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-stage-green-siren",
+   "kind": "light",
+   "category": "Stage",
+   "name": "Green siren",
+   "size": 0,
+   "cover": "assets/lights/Stage/Green%20siren.webp?v=f9aa6c718fdf3751",
+   "meta": {
+    "light": {
+     "kind": "Siren",
+     "color": "#36FF8A",
+     "color2": "#E8EEFF",
+     "power": 62,
+     "size": 42,
+     "detail": 35,
+     "speed": 52,
+     "flash": 25,
+     "seed": 448
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-stage-green-stage-lights",
+   "kind": "light",
+   "category": "Stage",
+   "name": "Green stage lights",
+   "size": 0,
+   "cover": "assets/lights/Stage/Green%20stage%20lights.webp?v=c9117d0c29d9da8d",
+   "meta": {
+    "light": {
+     "kind": "Beams",
+     "color": "#36FF8A",
+     "color2": "#2FD6FF",
+     "power": 62,
+     "size": 42,
+     "detail": 50,
+     "speed": 44,
+     "flash": 25,
+     "seed": 863
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-stage-magic-neon",
+   "kind": "light",
+   "category": "Stage",
+   "name": "Magic neon",
+   "size": 0,
+   "cover": "assets/lights/Stage/Magic%20neon.webp?v=04f5c5c66bb8249e",
+   "meta": {
+    "light": {
+     "kind": "Neon",
+     "color": "#FF6BE6",
+     "color2": "#5CF0FF",
+     "power": 62,
+     "size": 35,
+     "detail": 75,
+     "speed": 32,
+     "flash": 35,
+     "seed": 238
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-stage-orange-neon",
+   "kind": "light",
+   "category": "Stage",
+   "name": "Orange neon",
+   "size": 0,
+   "cover": "assets/lights/Stage/Orange%20neon.webp?v=9a7b9d792ae5cbfa",
+   "meta": {
+    "light": {
+     "kind": "Neon",
+     "color": "#FF8424",
+     "color2": "#FFD24A",
+     "power": 62,
+     "size": 50,
+     "detail": 65,
+     "speed": 44,
+     "flash": 40,
+     "seed": 287
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-stage-pink-lasers",
+   "kind": "light",
+   "category": "Stage",
+   "name": "Pink lasers",
+   "size": 0,
+   "cover": "assets/lights/Stage/Pink%20lasers.webp?v=9162b39f33347ba6",
+   "meta": {
+    "light": {
+     "kind": "Laser",
+     "color": "#FF5CB8",
+     "color2": "#8A5CFF",
+     "power": 62,
+     "size": 50,
+     "detail": 50,
+     "speed": 32,
+     "flash": 40,
+     "seed": 112
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-stage-red-neon",
+   "kind": "light",
+   "category": "Stage",
+   "name": "Red neon",
+   "size": 0,
+   "cover": "assets/lights/Stage/Red%20neon.webp?v=854356ea44eca6f7",
+   "meta": {
+    "light": {
+     "kind": "Neon",
+     "color": "#FF2E3E",
+     "color2": "#FF8A2E",
+     "power": 62,
+     "size": 42,
+     "detail": 55,
+     "speed": 40,
+     "flash": 25,
+     "seed": 376
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-stage-red-stage-lights",
+   "kind": "light",
+   "category": "Stage",
+   "name": "Red stage lights",
+   "size": 0,
+   "cover": "assets/lights/Stage/Red%20stage%20lights.webp?v=93339b7ddcff9d59",
+   "meta": {
+    "light": {
+     "kind": "Beams",
+     "color": "#FF2E3E",
+     "color2": "#FF8A2E",
+     "power": 62,
+     "size": 55,
+     "detail": 65,
+     "speed": 40,
+     "flash": 55,
+     "seed": 27
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-stage-slow-siren",
+   "kind": "light",
+   "category": "Stage",
+   "name": "Slow siren",
+   "size": 0,
+   "cover": "assets/lights/Stage/Slow%20siren.webp?v=0eb9efe8f3c68420",
+   "meta": {
+    "light": {
+     "kind": "Siren",
+     "color": "#6FD8FF",
+     "color2": "#FF3C5A",
+     "power": 62,
+     "size": 65,
+     "detail": 80,
+     "speed": 14,
+     "flash": 55,
+     "seed": 188
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-stage-slow-stage-lights",
+   "kind": "light",
+   "category": "Stage",
+   "name": "Slow stage lights",
+   "size": 0,
+   "cover": "assets/lights/Stage/Slow%20stage%20lights.webp?v=4cc4c91acf6c0924",
+   "meta": {
+    "light": {
+     "kind": "Beams",
+     "color": "#6FD8FF",
+     "color2": "#FFB05C",
+     "power": 62,
+     "size": 65,
+     "detail": 55,
+     "speed": 14,
+     "flash": 35,
+     "seed": 857
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-stage-violet-lasers",
+   "kind": "light",
+   "category": "Stage",
+   "name": "Violet lasers",
+   "size": 0,
+   "cover": "assets/lights/Stage/Violet%20lasers.webp?v=74c3ae5e3059045a",
+   "meta": {
+    "light": {
+     "kind": "Laser",
+     "color": "#A05CFF",
+     "color2": "#FF66D0",
+     "power": 62,
+     "size": 55,
+     "detail": 55,
+     "speed": 52,
+     "flash": 55,
+     "seed": 630
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-stage-violet-siren",
+   "kind": "light",
+   "category": "Stage",
+   "name": "Violet siren",
+   "size": 0,
+   "cover": "assets/lights/Stage/Violet%20siren.webp?v=584feef33bd66c59",
+   "meta": {
+    "light": {
+     "kind": "Siren",
+     "color": "#A05CFF",
+     "color2": "#2FD6FF",
+     "power": 62,
+     "size": 50,
+     "detail": 55,
+     "speed": 36,
+     "flash": 40,
+     "seed": 799
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-stage-violet-stage-lights",
+   "kind": "light",
+   "category": "Stage",
+   "name": "Violet stage lights",
+   "size": 0,
+   "cover": "assets/lights/Stage/Violet%20stage%20lights.webp?v=1bb4ea3662a42797",
+   "meta": {
+    "light": {
+     "kind": "Beams",
+     "color": "#A05CFF",
+     "color2": "#FF66D0",
+     "power": 62,
+     "size": 50,
+     "detail": 80,
+     "speed": 52,
+     "flash": 40,
+     "seed": 593
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-light-stage-white-siren",
+   "kind": "light",
+   "category": "Stage",
+   "name": "White siren",
+   "size": 0,
+   "cover": "assets/lights/Stage/White%20siren.webp?v=cbe47902cb3cd4e9",
+   "meta": {
+    "light": {
+     "kind": "Siren",
+     "color": "#E8EEFF",
+     "color2": "#FF2E3E",
+     "power": 62,
+     "size": 35,
+     "detail": 50,
+     "speed": 40,
+     "flash": 35,
+     "seed": 410
+    }
+   },
+   "added": "2026-12-31"
+  },
+  {
    "id": "hub-music-epic-pine-master",
    "kind": "music",
    "category": "Epic",

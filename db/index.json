@@ -1,6 +1,6 @@
 {
  "version": 2,
- "count": 555,
+ "count": 655,
  "bytes": 158348150,
  "kinds": {
   "effect": {
@@ -38,6 +38,21 @@
    "categories": {
     "Backgrounds": 6,
     "Places": 8
+   }
+  },
+  "light": {
+   "file": "db/light-d375246a38591fce.json",
+   "sha256": "d375246a38591fce362233d3d6dcc69fd4fba7bb652777d4be4dddcf535c393a",
+   "size": 32010,
+   "count": 100,
+   "newest": "2026-12-31",
+   "categories": {
+    "Electric": 26,
+    "Fire": 16,
+    "Light": 16,
+    "Lightning": 14,
+    "Sky": 12,
+    "Stage": 16
    }
   },
   "lut": {
@@ -278,5 +293,5 @@
    "sha256": "75da6c8d2f8096ec743d071951be73b4a8bc7b3e51d9a6625d63644f90ffeedb"
   }
  },
- "revision": "dcdf0165b6b4836a"
+ "revision": "5395b732991a9579"
 }
