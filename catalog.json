@@ -2,6 +2,205 @@
  "version": 1,
  "assets": [
   {
+   "id": "hub-music-epic-pine-master",
+   "kind": "music",
+   "category": "Epic",
+   "name": "Pine Master",
+   "url": "assets/music/Epic/Pine%20Master.m4a?v=a079f129161cc2f4",
+   "size": 2377423,
+   "meta": {
+    "duration": 96.0,
+    "tags": [
+     "trailer",
+     "action",
+     "film",
+     "chase"
+    ],
+    "bpm": 120.0
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-sfx-animal-wolf-howl-far",
+   "kind": "sfx",
+   "category": "Animal",
+   "name": "Wolf Howl Far",
+   "url": "assets/sfx/Animal/Wolf%20Howl%20Far.m4a?v=fe422cc0112b66b9",
+   "size": 107373,
+   "meta": {
+    "duration": 6.6,
+    "tags": [
+     "wolf",
+     "night",
+     "forest",
+     "horror"
+    ]
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-sfx-hit-big-explosion",
+   "kind": "sfx",
+   "category": "Hit",
+   "name": "Big Explosion",
+   "url": "assets/sfx/Hit/Big%20Explosion.m4a?v=123aea168fcaf9bc",
+   "size": 81425,
+   "meta": {
+    "duration": 5.0,
+    "tags": [
+     "blast",
+     "bomb",
+     "action",
+     "debris"
+    ]
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-sfx-hit-double-explosion",
+   "kind": "sfx",
+   "category": "Hit",
+   "name": "Double Explosion",
+   "url": "assets/sfx/Hit/Double%20Explosion.m4a?v=81ac9336aba2cdae",
+   "size": 94999,
+   "meta": {
+    "duration": 6.0,
+    "tags": [
+     "blast",
+     "bomb",
+     "action",
+     "war"
+    ]
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-sfx-hit-gunshot-echo",
+   "kind": "sfx",
+   "category": "Hit",
+   "name": "Gunshot Echo",
+   "url": "assets/sfx/Hit/Gunshot%20Echo.m4a?v=fb9bf0fd991daa76",
+   "size": 38314,
+   "meta": {
+    "duration": 2.5,
+    "tags": [
+     "gun",
+     "shot",
+     "action",
+     "war"
+    ]
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-sfx-hit-machine-gun",
+   "kind": "sfx",
+   "category": "Hit",
+   "name": "Machine Gun",
+   "url": "assets/sfx/Hit/Machine%20Gun.m4a?v=b9179c4e6c88117d",
+   "size": 41700,
+   "meta": {
+    "duration": 2.8,
+    "tags": [
+     "gun",
+     "shots",
+     "action",
+     "war"
+    ]
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-sfx-hit-title-slam",
+   "kind": "sfx",
+   "category": "Hit",
+   "name": "Title Slam",
+   "url": "assets/sfx/Hit/Title%20Slam.m4a?v=2df6c1d3eefbfd4d",
+   "size": 92465,
+   "meta": {
+    "duration": 5.6,
+    "tags": [
+     "trailer",
+     "title",
+     "logo",
+     "impact"
+    ]
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-sfx-nature-avalanche-rumble",
+   "kind": "sfx",
+   "category": "Nature",
+   "name": "Avalanche Rumble",
+   "url": "assets/sfx/Nature/Avalanche%20Rumble.m4a?v=dc73f411a52ca61f",
+   "size": 81774,
+   "meta": {
+    "duration": 5.0,
+    "tags": [
+     "snow",
+     "rocks",
+     "earthquake",
+     "landslide"
+    ]
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-sfx-vehicle-drift-screech",
+   "kind": "sfx",
+   "category": "Vehicle",
+   "name": "Drift Screech",
+   "url": "assets/sfx/Vehicle/Drift%20Screech.m4a?v=11640d7e43eefd9b",
+   "size": 34802,
+   "meta": {
+    "duration": 2.1,
+    "tags": [
+     "brake",
+     "drift",
+     "chase",
+     "car"
+    ]
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-sfx-vehicle-fighter-jet-pass",
+   "kind": "sfx",
+   "category": "Vehicle",
+   "name": "Fighter Jet Pass",
+   "url": "assets/sfx/Vehicle/Fighter%20Jet%20Pass.m4a?v=af2a750fbc7076e2",
+   "size": 96140,
+   "meta": {
+    "duration": 5.9,
+    "tags": [
+     "plane",
+     "war",
+     "fly",
+     "action"
+    ]
+   },
+   "added": "2026-12-31"
+  },
+  {
+   "id": "hub-sfx-vehicle-muscle-car-roar",
+   "kind": "sfx",
+   "category": "Vehicle",
+   "name": "Muscle Car Roar",
+   "url": "assets/sfx/Vehicle/Muscle%20Car%20Roar.m4a?v=a492d3d1980c5778",
+   "size": 79621,
+   "meta": {
+    "duration": 4.9,
+    "tags": [
+     "engine",
+     "race",
+     "chase",
+     "car"
+    ]
+   },
+   "added": "2026-12-31"
+  },
+  {
    "id": "hub-effect-art-halftone-pop",
    "kind": "effect",
    "category": "Art",
