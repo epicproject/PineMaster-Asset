@@ -38,9 +38,10 @@ KINDS = {  # folder: (kind in the app, allowed endings, largest size in MB)
     "textstyles": ("textstyle", {".json"}, 1),
     "luts": ("lut", {".cube"}, 4),
     "shapes": ("shape", {".json"}, 1),
+    "lights": ("light", {".json"}, 1),
 }
-COVERED = {"effect", "transition", "textstyle", "lut", "shape"}  # each has its picture beside it: <Name>.webp
-IN_LIST = {"filter", "effect", "transition", "textstyle", "shape"}  # what they are is in the list itself, there is no file to download
+COVERED = {"effect", "transition", "textstyle", "lut", "shape", "light"}  # each has its picture beside it: <Name>.webp
+IN_LIST = {"filter", "effect", "transition", "textstyle", "shape", "light"}  # what they are is in the list itself, there is no file to download
 OPENING = {"effect": "vec3 fx(vec2 uv) {", "transition": "vec3 design(vec2 uv) {"}
 LOOP = re.compile(r"for \(int (\w+) = (-?\d+); \1 (<=?) (-?\d+); \1\+\+\)")
 STYLE = {  # what a text effect may set, and what it must be
@@ -51,6 +52,10 @@ STYLE = {  # what a text effect may set, and what it must be
 }
 PARTS = ("Arm", "Leg", "Tail", "Wing", "Head", "Other")
 MOTIONS = ("Wind", "Wheels", "Roll", "Float", "Swim", "Flag", "Swing", "Alive", "Walk")  # the order of the app's own list
+LIGHTS = (  # what the app's light engine can draw
+    "Strike", "Storm", "Arc", "Plasma", "Ring", "Sparks", "Rays", "Flare", "Beams", "Aurora", "Fire", "Bokeh",
+    "Web", "Energy", "Vortex", "Border", "Laser", "Neon", "Fireworks", "Stars", "Meteors", "Leak", "Siren", "Shock",
+)
 COLOUR = re.compile(r"^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$")
 TEMPLATE_FILES = ("template.json", "film.mp4", "music.m4a", "cover.jpg")
 FONT_GROUPS = {"sans", "serif", "display", "hand", "ne", "ar", "ko", "ja", "zh-s", "zh-t"}
@@ -213,6 +218,24 @@ def outline(data):
     return {"faces": out, **({"corners": True} if data.get("corners") is True else {})}
 
 
+def light(data):
+    """A light: which kind, its colour or two, and its dials from 0 to 100."""
+    if data.get("kind") not in LIGHTS:
+        raise ValueError(f"kind must be one of {', '.join(LIGHTS)}")
+    out = {"kind": data["kind"]}
+    for key in ("color", "color2"):
+        value = data.get(key, data.get("color"))
+        if not isinstance(value, str) or not re.fullmatch(r"#[0-9A-Fa-f]{6}", value):
+            raise ValueError(f"{key} must be a colour such as #FFC24A")
+        out[key] = value
+    for key, most in (("power", 100), ("size", 100), ("detail", 100), ("speed", 100), ("flash", 100), ("seed", 99999)):
+        value = data.get(key)
+        if not isinstance(value, int) or isinstance(value, bool) or not 0 <= value <= most:
+            raise ValueError(f"{key} must be a whole number from 0 to {most}")
+        out[key] = value
+    return out
+
+
 def motion(data):
     """How a living object moves: one of MOTIONS, its sliders from 0 to 100, and its points as fractions of the picture."""
     if not isinstance(data, dict) or data.get("kind") not in MOTIONS:
@@ -302,6 +325,8 @@ def one(path, kind, endings, limit, category):
                 data = {}
             elif kind == "shape":
                 meta["shape"] = outline(data)
+            elif kind == "light":
+                meta["light"] = light(data)
             else:
                 meta["glsl"] = shader(data.get("glsl", ""), kind)
             entry["size"] = 0

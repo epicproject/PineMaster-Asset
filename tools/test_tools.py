@@ -93,6 +93,13 @@ class Rules(unittest.TestCase):
             with self.assertRaises(ValueError):
                 build_catalog.motion(wrong)
 
+    def test_light(self):
+        good = {"kind": "Strike", "color": "#FFC24A", "power": 62, "size": 42, "detail": 55, "speed": 40, "flash": 25, "seed": 184}
+        self.assertEqual(build_catalog.light(good)["color2"], "#FFC24A")
+        for wrong in ({"kind": "Moon"}, {"color": "red"}, {"power": 101}, {"speed": True}, {"seed": -1}):
+            with self.assertRaises(ValueError):
+                build_catalog.light({**good, **wrong})
+
     def test_tags(self):
         self.assertEqual(["rain", "loop"], build_catalog.tags({"tags": ["Rain", "loop", "rain"]}))
         self.assertEqual(["rain", "loop"], build_catalog.tags({"tags": "rain, loop"}))
