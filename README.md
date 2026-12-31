@@ -141,3 +141,13 @@ fixed: do not move or change it, give another model a new name.
 AP-10K, 17 points of animals) of [MMPose](https://github.com/open-mmlab/mmpose/tree/main/projects/rtmpose) (Apache License 2.0, in `models/LICENSE-mmpose.txt`),
 as OpenMMLab publishes them for ONNX, changed only by storing their numbers in half precision, which makes them half as large. The
 animal one was taught with the pictures of [AP-10K](https://github.com/AlexTheBad/AP-10K) (CC BY 4.0).
+
+`models/cut-eye.onnx` (20 MB, SHA-256 `7e51461902dafcc09dd98567861f955f9850220d66d5ec2a5ef6bb4997c515a8`) and `models/cut-hand.onnx` (21 MB, SHA-256
+`c3b36e61049bded8514b2899c2df6eff365266533ff8a8d482623a169dc228bb`) cut out the thing that is tapped (Cut Out). They are [EdgeTAM](https://github.com/facebookresearch/EdgeTAM)
+of Meta (Apache License 2.0, in `models/LICENSE-EdgeTAM.txt`), exported to ONNX in two parts and stored in smaller numbers.
+
+`models/find-see.onnx` (45 MB, SHA-256 `9ca337c0e70e43a4e3ebbc06da189c00589b2c04888d57939417bf6089158bce`), `models/find-say.onnx` (38 MB, SHA-256
+`1929010d50de417264ae1eb931764c44049c90e183a958936ff4c1bba029f51a`) and `models/find-words.bin` (0.3 MB, SHA-256 `589a874d55886a30a7a270b7457a3fad5cae98355ddce8896f9b61a24fad4260`) find
+a moment in footage by what is seen in it (Find). They are [TinyCLIP](https://github.com/microsoft/Cream/tree/main/TinyCLIP) ViT-40M/32 Text-19M of Microsoft
+(MIT License, in `models/LICENSE-TinyCLIP.txt`; [weights](https://huggingface.co/wkcn/TinyCLIP-ViT-40M-32-Text-19M-LAION400M)), exported to ONNX in two parts and stored in 8 and 4 bits. The word list is
+made by `tools/find_words.py` from the model's tokenizer and `tools/find_words.txt`.
