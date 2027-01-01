@@ -180,6 +180,239 @@
    "added": "2027-01-01"
   },
   {
+   "id": "hub-pen-magic-embroidery",
+   "kind": "pen",
+   "category": "Magic",
+   "name": "Embroidery",
+   "size": 0,
+   "cover": "assets/pens/Magic/Embroidery.webp?v=b5079559030624fc",
+   "meta": {
+    "pen": {
+     "kind": "Stitch",
+     "color": "#FF7B54",
+     "color2": "#D43D51",
+     "size": 18,
+     "detail": 50
+    },
+    "tags": [
+     "thread",
+     "stitch",
+     "needle",
+     "sewing"
+    ]
+   },
+   "added": "2027-01-01"
+  },
+  {
+   "id": "hub-pen-magic-fairy-lights",
+   "kind": "pen",
+   "category": "Magic",
+   "name": "Fairy lights",
+   "size": 0,
+   "cover": "assets/pens/Magic/Fairy%20lights.webp?v=652273df7fa5ab5c",
+   "meta": {
+    "pen": {
+     "kind": "Bulbs",
+     "color": "#FFD24A",
+     "color2": "#FF4D6D",
+     "size": 18,
+     "detail": 50
+    },
+    "tags": [
+     "lights",
+     "lamps",
+     "party",
+     "bulbs"
+    ]
+   },
+   "added": "2027-01-01"
+  },
+  {
+   "id": "hub-pen-magic-flower-vine",
+   "kind": "pen",
+   "category": "Magic",
+   "name": "Flower vine",
+   "size": 0,
+   "cover": "assets/pens/Magic/Flower%20vine.webp?v=6db76a09e1bc7817",
+   "meta": {
+    "pen": {
+     "kind": "Vine",
+     "color": "#FF6FA3",
+     "color2": "#FFD34D",
+     "size": 26,
+     "detail": 55
+    },
+    "tags": [
+     "flowers",
+     "leaves",
+     "garden",
+     "vine"
+    ]
+   },
+   "added": "2027-01-01"
+  },
+  {
+   "id": "hub-pen-magic-galaxy-pen",
+   "kind": "pen",
+   "category": "Magic",
+   "name": "Galaxy pen",
+   "size": 0,
+   "cover": "assets/pens/Magic/Galaxy%20pen.webp?v=3cbcaeba621c6bb0",
+   "meta": {
+    "pen": {
+     "kind": "Galaxy",
+     "color": "#6A4DFF",
+     "color2": "#FF5CC8",
+     "size": 24,
+     "detail": 60
+    },
+    "tags": [
+     "galaxy",
+     "stars",
+     "space",
+     "sky"
+    ]
+   },
+   "added": "2027-01-01"
+  },
+  {
+   "id": "hub-pen-magic-glass-pen",
+   "kind": "pen",
+   "category": "Magic",
+   "name": "Glass pen",
+   "size": 0,
+   "cover": "assets/pens/Magic/Glass%20pen.webp?v=2b1c3ce630c73c73",
+   "meta": {
+    "pen": {
+     "kind": "Glass",
+     "color": "#5CE0FF",
+     "color2": "#B58CFF",
+     "size": 18,
+     "detail": 50
+    },
+    "tags": [
+     "glass",
+     "crystal",
+     "clear"
+    ]
+   },
+   "added": "2027-01-01"
+  },
+  {
+   "id": "hub-pen-magic-lightning-pen",
+   "kind": "pen",
+   "category": "Magic",
+   "name": "Lightning pen",
+   "size": 0,
+   "cover": "assets/pens/Magic/Lightning%20pen.webp?v=d4f738b92c29ce49",
+   "meta": {
+    "pen": {
+     "kind": "Bolt",
+     "color": "#4FA8FF",
+     "color2": "#8A5CFF",
+     "size": 18,
+     "detail": 50
+    },
+    "tags": [
+     "lightning",
+     "electric",
+     "bolt"
+    ]
+   },
+   "added": "2027-01-01"
+  },
+  {
+   "id": "hub-pen-magic-liquid-gold",
+   "kind": "pen",
+   "category": "Magic",
+   "name": "Liquid gold",
+   "size": 0,
+   "cover": "assets/pens/Magic/Liquid%20gold.webp?v=79ef262b6fe45700",
+   "meta": {
+    "pen": {
+     "kind": "Metal",
+     "color": "#FFCB45",
+     "color2": "#8A4B08",
+     "size": 16,
+     "detail": 50
+    },
+    "tags": [
+     "gold",
+     "metal",
+     "shiny"
+    ]
+   },
+   "added": "2027-01-01"
+  },
+  {
+   "id": "hub-pen-magic-rope",
+   "kind": "pen",
+   "category": "Magic",
+   "name": "Rope",
+   "size": 0,
+   "cover": "assets/pens/Magic/Rope.webp?v=4c9b425034b0120b",
+   "meta": {
+    "pen": {
+     "kind": "Rope",
+     "color": "#D9A866",
+     "color2": "#6B4220",
+     "size": 16,
+     "detail": 50
+    },
+    "tags": [
+     "rope",
+     "string"
+    ]
+   },
+   "added": "2027-01-01"
+  },
+  {
+   "id": "hub-pen-magic-silk-ribbon",
+   "kind": "pen",
+   "category": "Magic",
+   "name": "Silk ribbon",
+   "size": 0,
+   "cover": "assets/pens/Magic/Silk%20ribbon.webp?v=a6a03ed0c408963e",
+   "meta": {
+    "pen": {
+     "kind": "Ribbon",
+     "color": "#E8304A",
+     "color2": "#8E1230",
+     "size": 24,
+     "detail": 45
+    },
+    "tags": [
+     "ribbon",
+     "silk",
+     "gift"
+    ]
+   },
+   "added": "2027-01-01"
+  },
+  {
+   "id": "hub-pen-magic-smoke",
+   "kind": "pen",
+   "category": "Magic",
+   "name": "Smoke",
+   "size": 0,
+   "cover": "assets/pens/Magic/Smoke.webp?v=f7f55b22ae13a7fd",
+   "meta": {
+    "pen": {
+     "kind": "Smoke",
+     "color": "#E9EEF2",
+     "color2": "#77838D",
+     "size": 24,
+     "detail": 50
+    },
+    "tags": [
+     "smoke",
+     "fog",
+     "cloud"
+    ]
+   },
+   "added": "2027-01-01"
+  },
+  {
    "id": "hub-light-electric-blue-plasma",
    "kind": "light",
    "category": "Electric",
