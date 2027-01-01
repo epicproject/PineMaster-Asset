@@ -1,6 +1,6 @@
 {
 "code": "hi",
-"version": 5,
+"version": 6,
 "words": {
 "+ Arm": "+ हाथ",
 "+ Leg": "+ टाँग",
@@ -1777,6 +1777,7 @@
 "The microphone is not allowed for PineMaster": "PineMaster को माइक की अनुमति नहीं है",
 "The microphone stopped ({0})": "माइक रुक गया ({0})",
 "The music library cannot be reached": "संगीत लाइब्रेरी नहीं मिल रही",
+"The new one is shorter, so this clip is shorter now": "नया छोटा है, इसलिए यह क्लिप भी छोटी हो गई",
 "The number is how many semitones higher (+) or lower (−) it makes the voice.": "संख्या बताती है आवाज़ कितने सेमीटोन ऊपर (+) या नीचे (−) होगी।",
 "The phone's speech recogniser needs the microphone permission": "फ़ोन की बोली पहचान को माइक की अनुमति चाहिए",
 "The phone's voice failed": "फ़ोन की आवाज़ नहीं चली",

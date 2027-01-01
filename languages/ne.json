@@ -1,6 +1,6 @@
 {
 "code": "ne",
-"version": 5,
+"version": 6,
 "words": {
 "+ Arm": "+ हात",
 "+ Leg": "+ खुट्टा",
@@ -1777,6 +1777,7 @@
 "The microphone is not allowed for PineMaster": "PineMaster लाई माइकको अनुमति छैन",
 "The microphone stopped ({0})": "माइक रोकियो ({0})",
 "The music library cannot be reached": "संगीत संग्रह भेटिएन",
+"The new one is shorter, so this clip is shorter now": "नयाँ छोटो भएकाले यो क्लिप पनि छोटो भयो",
 "The number is how many semitones higher (+) or lower (−) it makes the voice.": "अङ्कले आवाज कति सेमिटोन माथि (+) वा तल (−) हुने देखाउँछ।",
 "The phone's speech recogniser needs the microphone permission": "फोनको बोली चिन्ने सुविधालाई माइकको अनुमति चाहिन्छ",
 "The phone's voice failed": "फोनको आवाज चलेन",
