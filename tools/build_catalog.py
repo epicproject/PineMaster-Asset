@@ -39,9 +39,10 @@ KINDS = {  # folder: (kind in the app, allowed endings, largest size in MB)
     "luts": ("lut", {".cube"}, 4),
     "shapes": ("shape", {".json"}, 1),
     "lights": ("light", {".json"}, 1),
+    "pens": ("pen", {".json"}, 1),
 }
-COVERED = {"effect", "transition", "textstyle", "lut", "shape", "light"}  # each has its picture beside it: <Name>.webp
-IN_LIST = {"filter", "effect", "transition", "textstyle", "shape", "light"}  # what they are is in the list itself, there is no file to download
+COVERED = {"effect", "transition", "textstyle", "lut", "shape", "light", "pen"}  # each has its picture beside it: <Name>.webp
+IN_LIST = {"filter", "effect", "transition", "textstyle", "shape", "light", "pen"}  # what they are is in the list itself, there is no file to download
 OPENING = {"effect": "vec3 fx(vec2 uv) {", "transition": "vec3 design(vec2 uv) {"}
 LOOP = re.compile(r"for \(int (\w+) = (-?\d+); \1 (<=?) (-?\d+); \1\+\+\)")
 STYLE = {  # what a text effect may set, and what it must be
@@ -236,6 +237,31 @@ def light(data):
     return out
 
 
+PENS = (  # what the app's ink engine can draw (pine::ink::Kind)
+    "Pencil", "Soft", "Colour", "Rainbow", "Charcoal", "Pen", "Ball", "Gel", "Fountain", "Calligraphy", "Marker", "Highlighter", "Chisel",
+    "Crayon", "Chalk", "Pastel", "Water", "Flat", "Brush", "Oil", "Spray", "Neon", "Glitter", "Fire",
+    "Galaxy", "Bolt", "Metal", "Glass", "Vine", "Ribbon", "Stitch", "Rope", "Smoke", "Bulbs",
+)
+
+
+def pen(data):
+    """A pen of the drawing page: what it leaves, its colour or two, how thick it starts and how much is in it (0 to 100)."""
+    if data.get("kind") not in PENS:
+        raise ValueError(f"kind must be one of {', '.join(PENS)}")
+    out = {"kind": data["kind"]}
+    for key in ("color", "color2"):
+        value = data.get(key, data.get("color"))
+        if not isinstance(value, str) or not re.fullmatch(r"#[0-9A-Fa-f]{6}", value):
+            raise ValueError(f"{key} must be a colour such as #FFC24A")
+        out[key] = value
+    for key, least, most in (("size", 1, 60), ("detail", 0, 100)):
+        value = data.get(key)
+        if not isinstance(value, int) or isinstance(value, bool) or not least <= value <= most:
+            raise ValueError(f"{key} must be a whole number from {least} to {most}")
+        out[key] = value
+    return out
+
+
 def motion(data):
     """How a living object moves: one of MOTIONS, its sliders from 0 to 100, and its points as fractions of the picture."""
     if not isinstance(data, dict) or data.get("kind") not in MOTIONS:
@@ -337,6 +363,8 @@ def one(path, kind, endings, limit, category):
                 meta["shape"] = outline(data)
             elif kind == "light":
                 meta["light"] = light(data)
+            elif kind == "pen":
+                meta["pen"] = pen(data)
             else:
                 meta["glsl"] = shader(data.get("glsl", ""), kind)
             entry["size"] = 0

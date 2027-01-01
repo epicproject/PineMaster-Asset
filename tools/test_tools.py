@@ -102,6 +102,14 @@ class Rules(unittest.TestCase):
             with self.assertRaises(ValueError):
                 build_catalog.light({**good, **wrong})
 
+    def test_pen(self):
+        good = {"kind": "Galaxy", "color": "#6A4DFF", "color2": "#FF5CC8", "size": 24, "detail": 60}
+        self.assertEqual(build_catalog.pen(good), good)
+        self.assertEqual(build_catalog.pen({k: v for k, v in good.items() if k != "color2"})["color2"], "#6A4DFF")
+        for wrong in ({"kind": "Eraser"}, {"kind": "Moon"}, {"color": "blue"}, {"size": 0}, {"size": 61}, {"detail": True}):
+            with self.assertRaises(ValueError):
+                build_catalog.pen({**good, **wrong})
+
     def test_tags(self):
         self.assertEqual(["rain", "loop"], build_catalog.tags({"tags": ["Rain", "loop", "rain"]}))
         self.assertEqual(["rain", "loop"], build_catalog.tags({"tags": "rain, loop"}))

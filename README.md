@@ -30,6 +30,7 @@ The file's name is the name people see, the folder's name is its category.
 | `assets/textstyles/<Category>/` | `.json` and its picture `.webp` | | Text effects, in Preset |
 | `assets/shapes/<Category>/` | `.json` and its picture `.webp` | | Shapes: each category is a button of the wheel |
 | `assets/lights/<Category>/` | `.json` and its picture `.webp` | | Lightning: each category is a button |
+| `assets/pens/<Category>/` | `.json` and its picture `.webp` | | Drawing: the pens in the wooden box (`Magic`, or a group of the app's own) |
 | `assets/luts/<Category>/` | `.cube` and its picture `.webp` | 4 MB | LUT |
 | `assets/seeds/<Category>/` | `.pine`, made by PineMaster's own program | 1 MB | Seed |
 | `assets/templates/<Category>/<Name>/` | `template.json` `film.mp4` `music.m4a` `cover.jpg` | | Templates |
@@ -84,6 +85,10 @@ A **text effect** sets `font` (one of the app's), `color`, and any of `gradient`
 
 A **light** is `{"kind": "Strike", "color": "#FFC24A", "color2": "#FF7A2E", "power": 62, "size": 42, "detail": 55, "speed": 40, "flash": 25, "seed": 184}`:
 one of the kinds the app's engine draws (`LIGHTS` in `tools/build_catalog.py`), its colours, and dials from 0 to 100. The person can change all of them.
+
+A **pen** is `{"kind": "Galaxy", "color": "#6A4DFF", "color2": "#FF5CC8", "size": 24, "detail": 60}`: what it leaves (`PENS` in
+`tools/build_catalog.py`), its colours, how thick it starts (1 to 60) and how much is in it (0 to 100: more stars, closer leaves).
+Its picture is the pen standing with its tip up, on a clear ground: 3.2 pixels for one unit, the top 130 units of it.
 
 A **shape** is `{"faces": [{"d": "M50 3L97 90H3Z", "shade": 0}]}`: SVG paths in a box 100 × 100, laid one over the other. The person chooses the
 colour; `shade` makes a face darker (down to -1) or lighter (up to 1) than it. `"hole": true` leaves open what is drawn twice, and
@@ -144,7 +149,7 @@ python tools/build_catalog.py --check
 ## Licences
 
 The tunes and sound effects were composed and worked out by PineMaster's own program, with nothing sampled and nothing copied; use them freely (CC0).
-The words and tune of "Happy Birthday to You" are in the public domain. The stickers, PNG cut-outs, living objects, pictures, videos, tunes, sounds, effects, transitions, text effects, shapes, lights, LUTs, filters and templates here now were made for PineMaster. The words on stickers and in
+The words and tune of "Happy Birthday to You" are in the public domain. The stickers, PNG cut-outs, living objects, pictures, videos, tunes, sounds, effects, transitions, text effects, shapes, lights, pens, LUTs, filters and templates here now were made for PineMaster. The words on stickers and in
 pictures are drawn with free fonts: Anton, Pacifico, Bangers, Fredoka, Laila, Baloo 2 and the others the app has (SIL Open Font License, or Apache License 2.0).
 
 Six objects in `object/Travel` (Passenger plane, Plane from above, Helicopter, Propeller plane, Fighter jet, Rocket) are cut out of public domain photos by
