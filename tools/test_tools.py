@@ -89,7 +89,9 @@ class Rules(unittest.TestCase):
     def test_motion(self):
         good = {"kind": "Walk", "power": 60, "pace": 50, "chains": "Leg/twin/0.5,0.5,0.5,0.7,0.5,0.9;Arm/behind/0.5,0.3,0.6,0.5"}
         self.assertEqual(good, build_catalog.motion(good))
-        for wrong in ({"kind": "Fly"}, {"kind": "Walk"}, {**good, "chains": "Fin//0,0,1,1"}, {**good, "chains": "Leg//0,0,2,1"}, {**good, "chains": "Leg//0,0,1"}, {"kind": "Wheels"}):
+        plane = {"kind": "Fly", "turn": "Follow", "props": "0.5,0.2,1.4,0.1,-9,0.06,0.05,4", "flames": "0.5,0.7,0.5,1,0.3"}
+        self.assertEqual(plane, build_catalog.motion(plane))
+        for wrong in ({"kind": "Moonwalk"}, {**plane, "kind": "Float"}, {**plane, "props": "0.5,0.2"}, {**plane, "turn": "Over"}, {"kind": "Walk"}, {**good, "chains": "Fin//0,0,1,1"}, {**good, "chains": "Leg//0,0,2,1"}, {**good, "chains": "Leg//0,0,1"}, {"kind": "Wheels"}):
             with self.assertRaises(ValueError):
                 build_catalog.motion(wrong)
 

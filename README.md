@@ -58,11 +58,15 @@ An object is one still picture; the app's engine moves it. `Driving car.webp` ha
 {"license": "CC0", "motion": {"kind": "Wheels", "power": 65, "pace": 50, "detail": 40, "wheels": "0.21,0.77,0.10;0.79,0.77,0.10"}}
 ```
 
-`kind` is `Wind`, `Wheels`, `Roll`, `Float`, `Swim`, `Flag`, `Swing`, `Alive` or `Walk`. `power` (how strong), `pace` (how fast, 50 is as in life) and `detail` go from
+`kind` is `Wind`, `Wheels`, `Roll`, `Float`, `Swim`, `Flag`, `Swing`, `Alive`, `Walk` or `Fly`. `power` (how strong), `pace` (how fast, 50 is as in life) and `detail` go from
 0 to 100; `"left": true` turns it round. Points are fractions of the picture, x of its width and y of its height: `wheels` are `x,y,radius` (the radius of the
 width), `limbs` are an arm, leg or tail from its joint to its far end, `x,y,x,y`, and `root` is where it stands, `x,y`. Several are parted by `;`.
 `chains` are parts with joints, `Leg/twin/x,y,x,y,x,y`: `Arm`, `Leg`, `Tail`, `Wing`, `Head` or `Other`; then nothing, `twin` (a second one is hidden behind it, as
 in a figure seen from the side) or `behind`; then the joints from the body to the far end. `Walk` needs its legs.
+What can `Fly` may have `props`, propellers the engine draws (the picture must be without them): `x,y,radius,flat,tilt,cone,hole,blades`. Seen from the
+side a propeller is an ellipse: `radius` is half its length (of the picture's width), `tilt` its turn in degrees and `flat` its other half, 0 to 1 of that;
+`cone` is how far its tips stand above the hub, and nothing is drawn within `hole`. `flames` are `x,y,tip x,tip y,width`: that part of the picture licks.
+`turn` is how it goes along a way: `Face` (turned round when it goes back), `Follow` (its nose along the line, for a thing seen from above) or `Keep`.
 
 ### Effects, transitions, text effects, shapes and LUTs
 
@@ -142,6 +146,10 @@ python tools/build_catalog.py --check
 The tunes and sound effects were composed and worked out by PineMaster's own program, with nothing sampled and nothing copied; use them freely (CC0).
 The words and tune of "Happy Birthday to You" are in the public domain. The stickers, PNG cut-outs, living objects, pictures, videos, tunes, sounds, effects, transitions, text effects, shapes, lights, LUTs, filters and templates here now were made for PineMaster. The words on stickers and in
 pictures are drawn with free fonts: Anton, Pacifico, Bangers, Fredoka, Laila, Baloo 2 and the others the app has (SIL Open Font License, or Apache License 2.0).
+
+Six objects in `object/Travel` (Passenger plane, Plane from above, Helicopter, Propeller plane, Fighter jet, Rocket) are cut out of public domain photos by
+NASA, the U.S. Coast Guard, the U.S. Navy and the U.S. Air Force; the `.json` beside each gives its source. Names and emblems were painted over. None of
+them has anything to do with PineMaster or recommends it.
 
 `models/silueta.onnx` (Remove Background, 44 MB, SHA-256 `75da6c8d2f8096ec743d071951be73b4a8bc7b3e51d9a6625d63644f90ffeedb`)
 is a smaller version of [U-2-Net](https://github.com/xuebinqin/U-2-Net) (Apache License 2.0), as published by

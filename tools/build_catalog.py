@@ -51,7 +51,7 @@ STYLE = {  # what a text effect may set, and what it must be
     "gradient": "colours", "font": "font",
 }
 PARTS = ("Arm", "Leg", "Tail", "Wing", "Head", "Other")
-MOTIONS = ("Wind", "Wheels", "Roll", "Float", "Swim", "Flag", "Swing", "Alive", "Walk")  # the order of the app's own list
+MOTIONS = ("Wind", "Wheels", "Roll", "Float", "Swim", "Flag", "Swing", "Alive", "Walk", "Fly")  # the order of the app's own list
 LIGHTS = (  # what the app's light engine can draw
     "Strike", "Storm", "Arc", "Plasma", "Ring", "Sparks", "Rays", "Flare", "Beams", "Aurora", "Fire", "Bokeh",
     "Web", "Energy", "Vortex", "Border", "Laser", "Neon", "Fireworks", "Stars", "Meteors", "Leak", "Siren", "Shock",
@@ -261,6 +261,16 @@ def motion(data):
             points = [[float(n) for n in c[2].split(",")] if len(c) == 3 else [] for c in chains]
             if len(chains) > 8 or any(len(c) != 3 or c[0] not in PARTS or c[1] not in ("", "behind", "twin") or not 4 <= len(p) <= 12 or len(p) % 2 or not all(0 <= n <= 1 for n in p) for c, p in zip(chains, points)):
                 raise ValueError("chains must be parts such as Leg/twin/0.5,0.5,0.5,0.7,0.5,0.9")
+            out[key] = value
+        elif key == "turn":
+            if value not in ("Keep", "Face", "Follow"):
+                raise ValueError("turn must be Keep, Face or Follow")
+            out[key] = value
+        elif key in ("props", "flames"):
+            most = {"props": (1, 1, 3, 1, 180, 1, 0.9, 12), "flames": (1, 1, 1, 1, 1)}[key]
+            groups = [[float(n) for n in g.split(",")] for g in str(value).split(";")]
+            if data["kind"] != "Fly" or len(groups) > 4 or any(len(g) != len(most) or not all((-m if m in (180,) else 0) <= n <= m for n, m in zip(g, most)) for g in groups):
+                raise ValueError("props must be x,y,radius,flat,tilt,cone,hole,blades and flames x,y,tip x,tip y,width, and it must Fly")
             out[key] = value
         elif key != "kind":
             raise ValueError(f"motion has no {key}")
