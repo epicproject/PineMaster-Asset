@@ -5,16 +5,16 @@
    "name": "नेपाली",
    "english": "Nepali",
    "hello": "नमस्ते",
-   "version": 9,
-   "size": 149692
+   "version": 10,
+   "size": 150261
   },
   {
    "code": "hi",
    "name": "हिन्दी",
    "english": "Hindi",
    "hello": "नमस्कार",
-   "version": 9,
-   "size": 149605
+   "version": 10,
+   "size": 150116
   }
  ]
 }
